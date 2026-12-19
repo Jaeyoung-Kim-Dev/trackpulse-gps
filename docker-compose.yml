@@ -1,0 +1,16 @@
+services:
+  sqlserver:
+    image: mcr.microsoft.com/mssql/server:2022-latest
+    container_name: trackpulse-sqlserver
+    platform: linux/amd64
+    environment:
+      ACCEPT_EULA: 'Y'
+      MSSQL_SA_PASSWORD: 'TrackPulse!2026'
+      MSSQL_PID: 'Developer'
+    ports:
+      - '1434:1433'
+    volumes:
+      - trackpulse_sqlserver_data:/var/opt/mssql
+
+volumes:
+  trackpulse_sqlserver_data:
