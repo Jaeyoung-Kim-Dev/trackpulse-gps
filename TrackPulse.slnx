@@ -1,0 +1,6 @@
+<Solution>
+  <Folder Name="/backend/">
+    <Project Path="backend/TrackPulse.Api.Tests/TrackPulse.Api.Tests.csproj" />
+    <Project Path="backend/TrackPulse.Api/TrackPulse.Api.csproj" />
+  </Folder>
+</Solution>

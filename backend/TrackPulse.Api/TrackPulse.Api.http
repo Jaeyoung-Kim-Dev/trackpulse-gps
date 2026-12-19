@@ -1,0 +1,6 @@
+@TrackPulse.Api_HostAddress = http://localhost:5005
+
+GET {{TrackPulse.Api_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###
