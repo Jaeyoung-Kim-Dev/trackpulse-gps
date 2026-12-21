@@ -218,7 +218,11 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
                 </div>
               } @else {
                 @for (a of filteredAlerts(); track a.id) {
-                  <div class="alert-card" [ngClass]="'sev-' + a.severity.toLowerCase()">
+                  <div
+                    class="alert-card"
+                    [ngClass]="'sev-' + a.severity.toLowerCase()"
+                    [class.is-resolved]="a.status === 'Resolved'"
+                  >
                     <div class="row-top">
                       <button class="link-btn" (click)="selectVehicle(a.vehicleId)">
                         <strong>{{ a.vehicleAssetCode }}</strong>

@@ -464,3 +464,13 @@ body {
   .map-panel { height: 52vh; }
   .ai-grid { grid-template-columns: 1fr; }
 }
+
+.alert-card.is-resolved {
+  border-left: 4px solid #16a34a;
+  background: #f8fafc;
+  opacity: 0.65;
+}
+
+.alert-card.is-resolved .alert-msg {
+  color: #64748b;
+}
