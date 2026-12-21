@@ -319,8 +319,18 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
                 Last seen: {{ v.lastSeenUtc | date: 'mediumTime' }}
               </p>
             </div>
-
             <div class="btn-group">
+              <select
+                class="input"
+                style="width: auto;"
+                aria-label="Change vehicle status"
+                [ngModel]="v.status"
+                (ngModelChange)="changeVehicleStatus(v.id, $event)"
+              >
+                <option value="Moving">Moving</option>
+                <option value="Idling">Idling</option>
+                <option value="Offline">Offline</option>
+              </select>
               <button
                 class="btn btn-primary btn-sm"
                 [disabled]="triageLoading()"
@@ -549,5 +559,16 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
   resetAlertFilters(): void {
     this.alertStatusFilter.set('');
     this.alertSeverityFilter.set('');
+  }
+
+  changeVehicleStatus(vehicleId: number, status: VehicleStatus): void {
+    this.api.updateVehicleStatus(vehicleId, status).subscribe({
+      next: (updated) => {
+        this.vehicles.update((list) =>
+          list.map((v) => (v.id === updated.id ? updated : v))
+        );
+      },
+      error: () => this.errorMessage.set('Failed to update vehicle status.'),
+    });
   }
 }

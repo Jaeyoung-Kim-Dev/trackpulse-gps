@@ -33,13 +33,14 @@ public class TelemetrySimulatorService(
         }
     }
 
-    private async Task SimulateTickAsync(CancellationToken ct)
+        private async Task SimulateTickAsync(CancellationToken ct)
     {
         using var scope = scopeFactory.CreateScope();
         var db = scope.ServiceProvider.GetRequiredService<TrackPulseDbContext>();
 
         var vehicles = await db.Vehicles
             .Include(v => v.Alerts)
+            .OrderBy(v => v.AssetCode)
             .ToListAsync(ct);
 
         if (vehicles.Count == 0)
@@ -51,76 +52,76 @@ public class TelemetrySimulatorService(
 
         foreach (var v in vehicles)
         {
-            if (v.Status == VehicleStatus.Offline)
-                continue;
-
-            var corridor = CalgaryRoutes.Corridors[v.RouteIndex % CalgaryRoutes.Corridors.Length];
-            var target = corridor[v.WaypointIndex % corridor.Length];
-
-            double dLat = target.Lat - v.Latitude;
-            double dLon = target.Lon - v.Longitude;
-            double dist = Math.Sqrt(dLat * dLat + dLon * dLon);
-
-            // Advance toward next waypoint along the Calgary corridor
-            if (dist < 0.004)
+            // Only move and record telemetry for non-offline vehicles
+            if (v.Status != VehicleStatus.Offline)
             {
-                v.WaypointIndex = (v.WaypointIndex + 1) % corridor.Length;
-            }
-            else if (v.Status != VehicleStatus.Idling)
-            {
-                double step = 0.0022; // Smooth visual movement on city-scale map
-                v.Latitude += (dLat / dist) * step;
-                v.Longitude += (dLon / dist) * step;
-                v.HeadingDegrees = Math.Round((Math.Atan2(dLon, dLat) * 180 / Math.PI + 360) % 360, 1);
-                v.SpeedKmh = Math.Clamp(v.SpeedKmh + _rng.Next(-6, 8), 35, 114);
-                v.OdometerKm += 1;
-                v.FuelOrBatteryPercent = Math.Max(12, Math.Round(v.FuelOrBatteryPercent - 0.08, 1));
-            }
+                var corridor = CalgaryRoutes.Corridors[v.RouteIndex % CalgaryRoutes.Corridors.Length];
+                var target = corridor[v.WaypointIndex % corridor.Length];
 
-            // Occasionally toggle idling vs moving
-            if (_rng.Next(100) < 4)
-            {
-                bool hasUnresolvedCritical = v.Alerts.Any(a => a.Status != AlertStatus.Resolved && a.Severity == AlertSeverity.Critical);
-                if (!hasUnresolvedCritical)
+                double dLat = target.Lat - v.Latitude;
+                double dLon = target.Lon - v.Longitude;
+                double dist = Math.Sqrt(dLat * dLat + dLon * dLon);
+
+                if (dist < 0.004)
                 {
-                    v.Status = v.Status == VehicleStatus.Idling ? VehicleStatus.Moving : VehicleStatus.Idling;
-                    v.SpeedKmh = v.Status == VehicleStatus.Idling ? 0 : _rng.Next(45, 78);
+                    v.WaypointIndex = (v.WaypointIndex + 1) % corridor.Length;
+                }
+                else if (v.Status != VehicleStatus.Idling)
+                {
+                    double step = 0.0022;
+                    v.Latitude += (dLat / dist) * step;
+                    v.Longitude += (dLon / dist) * step;
+                    v.HeadingDegrees = Math.Round((Math.Atan2(dLon, dLat) * 180 / Math.PI + 360) % 360, 1);
+                    v.SpeedKmh = Math.Clamp(v.SpeedKmh + _rng.Next(-6, 8), 35, 114);
+                    v.OdometerKm += 1;
+                    v.FuelOrBatteryPercent = Math.Max(12, Math.Round(v.FuelOrBatteryPercent - 0.08, 1));
+                }
+
+                if (_rng.Next(100) < 4)
+                {
+                    bool hasUnresolvedCritical = v.Alerts.Any(a =>
+                        a.Status != AlertStatus.Resolved && a.Severity == AlertSeverity.Critical);
+                    if (!hasUnresolvedCritical)
+                    {
+                        v.Status = v.Status == VehicleStatus.Idling ? VehicleStatus.Moving : VehicleStatus.Idling;
+                        v.SpeedKmh = v.Status == VehicleStatus.Idling ? 0 : _rng.Next(45, 78);
+                    }
+                }
+
+                v.LastSeenUtc = now;
+
+                db.TelemetryPoints.Add(new TelemetryPoint
+                {
+                    VehicleId = v.Id,
+                    Latitude = v.Latitude,
+                    Longitude = v.Longitude,
+                    SpeedKmh = v.SpeedKmh,
+                    HeadingDegrees = v.HeadingDegrees,
+                    RecordedAtUtc = now
+                });
+
+                if (_rng.Next(1000) < 12)
+                {
+                    var alert = GenerateRandomAlert(v, now);
+                    db.Alerts.Add(alert);
+                    v.Alerts.Add(alert);
+                    if (alert.Severity == AlertSeverity.Critical)
+                    {
+                        v.Status = VehicleStatus.Alerting;
+                    }
+
+                    await db.SaveChangesAsync(ct);
+
+                    createdAlerts.Add(new AlertDto(
+                        alert.Id, v.Id, v.AssetCode, v.Name,
+                        alert.Type, alert.Severity, alert.Status,
+                        alert.DiagnosticCode, alert.Message,
+                        alert.Latitude, alert.Longitude, alert.CreatedAtUtc
+                    ));
                 }
             }
 
-            v.LastSeenUtc = now;
-
-            db.TelemetryPoints.Add(new TelemetryPoint
-            {
-                VehicleId = v.Id,
-                Latitude = v.Latitude,
-                Longitude = v.Longitude,
-                SpeedKmh = v.SpeedKmh,
-                HeadingDegrees = v.HeadingDegrees,
-                RecordedAtUtc = now
-            });
-
-            // Low-probability realistic alert generation (~1.2% per vehicle per tick)
-            if (_rng.Next(1000) < 12)
-            {
-                var alert = GenerateRandomAlert(v, now);
-                db.Alerts.Add(alert);
-                v.Alerts.Add(alert);
-                if (alert.Severity == AlertSeverity.Critical)
-                {
-                    v.Status = VehicleStatus.Alerting;
-                }
-
-                await db.SaveChangesAsync(ct);
-
-                createdAlerts.Add(new AlertDto(
-                    alert.Id, v.Id, v.AssetCode, v.Name,
-                    alert.Type, alert.Severity, alert.Status,
-                    alert.DiagnosticCode, alert.Message,
-                    alert.Latitude, alert.Longitude, alert.CreatedAtUtc
-                ));
-            }
-
+            // Always include every vehicle (including Offline) in the live snapshot
             int activeAlerts = v.Alerts.Count(a => a.Status != AlertStatus.Resolved);
             updatedDtos.Add(new VehicleDto(
                 v.Id, v.AssetCode, v.Name, v.DriverName, v.FuelType,
@@ -135,7 +136,6 @@ public class TelemetrySimulatorService(
 
         await db.SaveChangesAsync(ct);
 
-        // Broadcast batched telemetry snapshot to all connected Angular dispatch clients
         await hubContext.Clients.All.SendAsync("FleetTelemetryBatch", updatedDtos, ct);
 
         foreach (var alertDto in createdAlerts)
@@ -143,6 +143,7 @@ public class TelemetrySimulatorService(
             await hubContext.Clients.All.SendAsync("AlertCreated", alertDto, ct);
         }
     }
+
 
     private FleetAlert GenerateRandomAlert(Vehicle v, DateTime now)
     {

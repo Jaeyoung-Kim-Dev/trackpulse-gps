@@ -170,4 +170,34 @@ public class FleetController(
         var result = await aiTriageService.AnalyzeVehicleAsync(vehicle, recentAlerts, ct);
         return Ok(result);
     }
+    
+    [HttpPatch("vehicles/{id:int}/status")]
+    public async Task<ActionResult<VehicleDto>> UpdateVehicleStatus(
+        int id,
+        [FromBody] UpdateVehicleStatusRequest request)
+    {
+        var vehicle = await db.Vehicles.Include(v => v.Alerts).FirstOrDefaultAsync(v => v.Id == id);
+        if (vehicle is null)
+            return NotFound(new { message = "Vehicle not found." });
+
+        vehicle.Status = request.Status;
+        vehicle.LastSeenUtc = DateTime.UtcNow;
+        vehicle.SpeedKmh = request.Status == VehicleStatus.Moving
+            ? (vehicle.SpeedKmh > 0 ? vehicle.SpeedKmh : 52)
+            : 0;
+
+        await db.SaveChangesAsync();
+
+        var dto = new VehicleDto(
+            vehicle.Id, vehicle.AssetCode, vehicle.Name, vehicle.DriverName, vehicle.FuelType,
+            Math.Round(vehicle.Latitude, 5), Math.Round(vehicle.Longitude, 5),
+            Math.Round(vehicle.SpeedKmh, 1), vehicle.HeadingDegrees,
+            vehicle.FuelOrBatteryPercent, vehicle.OdometerKm,
+            vehicle.Status, vehicle.LastSeenUtc,
+            vehicle.Alerts.Count(a => a.Status != AlertStatus.Resolved),
+            geoService.CalculateDriverSafetyScore(vehicle.Alerts)
+        );
+
+        return Ok(dto);
+    }
 }
