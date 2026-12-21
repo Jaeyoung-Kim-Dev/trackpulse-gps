@@ -63,4 +63,11 @@ export class FleetApiService {
   updateVehicleStatus(vehicleId: number, status: VehicleStatus): Observable<VehicleDto> {
     return this.http.patch<VehicleDto>(`${this.baseUrl}/vehicles/${vehicleId}/status`, { status });
   }
+
+  resolveAllVehicleAlerts(vehicleId: number): Observable<VehicleDto> {
+    return this.http.post<VehicleDto>(
+      `${this.baseUrl}/vehicles/${vehicleId}/resolve-alerts`,
+      {}
+    );
+  }
 }

@@ -319,14 +319,27 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
                 Last seen: {{ v.lastSeenUtc | date: 'mediumTime' }}
               </p>
             </div>
+            @if (v.status === 'Alerting') {
+              <button
+                class="btn btn-secondary btn-sm"
+                (click)="resolveAllAlertsForVehicle(v.id)"
+              >
+                Resolve All Alerts ({{ v.activeAlertCount }})
+              </button>
+            }
             <div class="btn-group">
               <select
                 class="input"
                 style="width: auto;"
                 aria-label="Change vehicle status"
+                [disabled]="v.status === 'Alerting'"
+                [title]="v.status === 'Alerting' ? 'Resolve all critical alerts for this vehicle first' : 'Change vehicle status'"
                 [ngModel]="v.status"
                 (ngModelChange)="changeVehicleStatus(v.id, $event)"
               >
+                @if (v.status === 'Alerting') {
+                  <option value="Alerting" disabled>Alerting (Resolve Alerts)</option>
+                }
                 <option value="Moving">Moving</option>
                 <option value="Idling">Idling</option>
                 <option value="Offline">Offline</option>
@@ -464,6 +477,12 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
       this.alerts.update((list) => list.map((a) => (a.id === updated.id ? updated : a)));
     });
 
+    this.signalR.vehicleUpdated$.pipe(takeUntilDestroyed()).subscribe((updated) => {
+      this.vehicles.update((list) =>
+        list.map((v) => (v.id === updated.id ? updated : v))
+      );
+    });
+
     this.signalR.reconnected$.pipe(takeUntilDestroyed()).subscribe(() => {
       this.refreshAllSnapshots();
     });
@@ -534,6 +553,18 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
         this.alerts.update((list) => list.map((a) => (a.id === updated.id ? updated : a)));
       },
       error: () => this.errorMessage.set('Failed to update alert status.'),
+    });
+  }
+
+  resolveAllAlertsForVehicle(vehicleId: number): void {
+    this.api.resolveAllVehicleAlerts(vehicleId).subscribe({
+      next: (updated) => {
+        this.vehicles.update((list) =>
+          list.map((v) => (v.id === updated.id ? updated : v))
+        );
+        this.refreshAllSnapshots();
+      },
+      error: () => this.errorMessage.set('Failed to resolve vehicle alerts.'),
     });
   }
 

@@ -82,7 +82,8 @@ public class FleetController(
             query = query.Where(a => a.Severity == severity.Value);
 
         var alerts = await query
-            .OrderByDescending(a => a.CreatedAtUtc)
+            .OrderBy(a => a.Status == AlertStatus.Resolved ? 1 : 0)
+            .ThenByDescending(a => a.CreatedAtUtc)
             .Take(60)
             .Select(a => new AlertDto(
                 a.Id, a.VehicleId,
@@ -107,7 +108,7 @@ public class FleetController(
         alert.Status = request.Status;
         alert.UpdatedAtUtc = DateTime.UtcNow;
 
-        // If all critical alerts for this vehicle are resolved, restore vehicle from Alerting -> Moving
+        // If all critical alerts for this vehicle are resolved, safely transition Alerting -> Idling (0 km/h)
         if (request.Status == AlertStatus.Resolved && alert.Vehicle is not null && alert.Vehicle.Status == VehicleStatus.Alerting)
         {
             bool stillHasCritical = await db.Alerts.AnyAsync(a =>
@@ -118,7 +119,8 @@ public class FleetController(
 
             if (!stillHasCritical)
             {
-                alert.Vehicle.Status = VehicleStatus.Moving;
+                alert.Vehicle.Status = VehicleStatus.Idling;
+                alert.Vehicle.SpeedKmh = 0;
             }
         }
 
@@ -134,9 +136,81 @@ public class FleetController(
         );
 
         await hubContext.Clients.All.SendAsync("AlertUpdated", dto);
+
+        // Broadcast updated vehicle state immediately so UI reflects Idling without waiting 3s
+        if (alert.Vehicle is not null)
+        {
+            var vehicleAlerts = await db.Alerts
+                .AsNoTracking()
+                .Where(a => a.VehicleId == alert.VehicleId)
+                .ToListAsync();
+
+            var vehicleDto = new VehicleDto(
+                alert.Vehicle.Id, alert.Vehicle.AssetCode, alert.Vehicle.Name,
+                alert.Vehicle.DriverName, alert.Vehicle.FuelType,
+                Math.Round(alert.Vehicle.Latitude, 5), Math.Round(alert.Vehicle.Longitude, 5),
+                Math.Round(alert.Vehicle.SpeedKmh, 1), alert.Vehicle.HeadingDegrees,
+                alert.Vehicle.FuelOrBatteryPercent, alert.Vehicle.OdometerKm,
+                alert.Vehicle.Status, alert.Vehicle.LastSeenUtc,
+                vehicleAlerts.Count(a => a.Status != AlertStatus.Resolved),
+                geoService.CalculateDriverSafetyScore(vehicleAlerts)
+            );
+
+            await hubContext.Clients.All.SendAsync("VehicleUpdated", vehicleDto);
+        }
+
         return Ok(dto);
     }
 
+    [HttpPost("vehicles/{id:int}/resolve-alerts")]
+    public async Task<ActionResult<VehicleDto>> ResolveAllVehicleAlerts(int id)
+    {
+        var vehicle = await db.Vehicles.Include(v => v.Alerts).FirstOrDefaultAsync(v => v.Id == id);
+        if (vehicle is null)
+            return NotFound(new { message = "Vehicle not found." });
+
+        var now = DateTime.UtcNow;
+        var openAlerts = vehicle.Alerts.Where(a => a.Status != AlertStatus.Resolved).ToList();
+        foreach (var alert in openAlerts)
+        {
+            alert.Status = AlertStatus.Resolved;
+            alert.UpdatedAtUtc = now;
+        }
+
+        if (vehicle.Status == VehicleStatus.Alerting)
+        {
+            vehicle.Status = VehicleStatus.Idling;
+            vehicle.SpeedKmh = 0;
+        }
+
+        await db.SaveChangesAsync();
+
+        var vehicleDto = new VehicleDto(
+            vehicle.Id, vehicle.AssetCode, vehicle.Name, vehicle.DriverName, vehicle.FuelType,
+            Math.Round(vehicle.Latitude, 5), Math.Round(vehicle.Longitude, 5),
+            Math.Round(vehicle.SpeedKmh, 1), vehicle.HeadingDegrees,
+            vehicle.FuelOrBatteryPercent, vehicle.OdometerKm,
+            vehicle.Status, vehicle.LastSeenUtc,
+            0,
+            geoService.CalculateDriverSafetyScore(vehicle.Alerts)
+        );
+
+        await hubContext.Clients.All.SendAsync("VehicleUpdated", vehicleDto);
+
+        foreach (var alert in openAlerts)
+        {
+            var alertDto = new AlertDto(
+                alert.Id, vehicle.Id, vehicle.AssetCode, vehicle.Name,
+                alert.Type, alert.Severity, alert.Status,
+                alert.DiagnosticCode, alert.Message,
+                alert.Latitude, alert.Longitude, alert.CreatedAtUtc
+            );
+            await hubContext.Clients.All.SendAsync("AlertUpdated", alertDto);
+        }
+
+        return Ok(vehicleDto);
+    }
+    
     [HttpGet("geofences")]
     public async Task<ActionResult<List<GeofenceZone>>> GetGeofences()
     {
