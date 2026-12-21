@@ -1,0 +1,173 @@
+using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.SignalR;
+using Microsoft.EntityFrameworkCore;
+using TrackPulse.Api.Data;
+using TrackPulse.Api.Hubs;
+using TrackPulse.Api.Models;
+using TrackPulse.Api.Services;
+
+namespace TrackPulse.Api.Controllers;
+
+[ApiController]
+[Route("api/fleet")]
+public class FleetController(
+    TrackPulseDbContext db,
+    GeoDispatchService geoService,
+    IFleetAiTriageService aiTriageService,
+    IHubContext<FleetHub> hubContext) : ControllerBase
+{
+    [HttpGet("vehicles")]
+    public async Task<ActionResult<List<VehicleDto>>> GetVehicles(
+        [FromQuery] VehicleStatus? status,
+        [FromQuery] string? search)
+    {
+        var query = db.Vehicles.Include(v => v.Alerts).AsNoTracking().AsQueryable();
+
+        if (status.HasValue)
+            query = query.Where(v => v.Status == status.Value);
+
+        if (!string.IsNullOrWhiteSpace(search))
+        {
+            var term = search.Trim().ToLower();
+            query = query.Where(v =>
+                v.AssetCode.ToLower().Contains(term) ||
+                v.Name.ToLower().Contains(term) ||
+                v.DriverName.ToLower().Contains(term));
+        }
+
+        var vehicles = await query.OrderBy(v => v.AssetCode).ToListAsync();
+
+        var result = vehicles.Select(v => new VehicleDto(
+            v.Id, v.AssetCode, v.Name, v.DriverName, v.FuelType,
+            Math.Round(v.Latitude, 5), Math.Round(v.Longitude, 5),
+            Math.Round(v.SpeedKmh, 1), v.HeadingDegrees,
+            v.FuelOrBatteryPercent, v.OdometerKm,
+            v.Status, v.LastSeenUtc,
+            v.Alerts.Count(a => a.Status != AlertStatus.Resolved),
+            geoService.CalculateDriverSafetyScore(v.Alerts)
+        )).ToList();
+
+        return Ok(result);
+    }
+
+    [HttpGet("vehicles/{id:int}/breadcrumbs")]
+    public async Task<ActionResult> GetBreadcrumbs(int id, [FromQuery] int limit = 30)
+    {
+        var points = await db.TelemetryPoints
+            .AsNoTracking()
+            .Where(t => t.VehicleId == id)
+            .OrderByDescending(t => t.RecordedAtUtc)
+            .Take(Math.Clamp(limit, 5, 100))
+            .OrderBy(t => t.RecordedAtUtc)
+            .Select(t => new { t.Latitude, t.Longitude, t.SpeedKmh, t.RecordedAtUtc })
+            .ToListAsync();
+
+        return Ok(points);
+    }
+
+    [HttpGet("alerts")]
+    public async Task<ActionResult<List<AlertDto>>> GetAlerts(
+        [FromQuery] AlertStatus? status,
+        [FromQuery] AlertSeverity? severity)
+    {
+        var query = db.Alerts
+            .Include(a => a.Vehicle)
+            .AsNoTracking()
+            .AsQueryable();
+
+        if (status.HasValue)
+            query = query.Where(a => a.Status == status.Value);
+
+        if (severity.HasValue)
+            query = query.Where(a => a.Severity == severity.Value);
+
+        var alerts = await query
+            .OrderByDescending(a => a.CreatedAtUtc)
+            .Take(60)
+            .Select(a => new AlertDto(
+                a.Id, a.VehicleId,
+                a.Vehicle != null ? a.Vehicle.AssetCode : "UNKNOWN",
+                a.Vehicle != null ? a.Vehicle.Name : "",
+                a.Type, a.Severity, a.Status,
+                a.DiagnosticCode, a.Message,
+                a.Latitude, a.Longitude, a.CreatedAtUtc
+            ))
+            .ToListAsync();
+
+        return Ok(alerts);
+    }
+
+    [HttpPatch("alerts/{id:int}/status")]
+    public async Task<ActionResult<AlertDto>> UpdateAlertStatus(int id, [FromBody] UpdateAlertStatusRequest request)
+    {
+        var alert = await db.Alerts.Include(a => a.Vehicle).FirstOrDefaultAsync(a => a.Id == id);
+        if (alert is null)
+            return NotFound(new { message = "Alert not found." });
+
+        alert.Status = request.Status;
+        alert.UpdatedAtUtc = DateTime.UtcNow;
+
+        // If all critical alerts for this vehicle are resolved, restore vehicle from Alerting -> Moving
+        if (request.Status == AlertStatus.Resolved && alert.Vehicle is not null && alert.Vehicle.Status == VehicleStatus.Alerting)
+        {
+            bool stillHasCritical = await db.Alerts.AnyAsync(a =>
+                a.VehicleId == alert.VehicleId &&
+                a.Id != alert.Id &&
+                a.Status != AlertStatus.Resolved &&
+                a.Severity == AlertSeverity.Critical);
+
+            if (!stillHasCritical)
+            {
+                alert.Vehicle.Status = VehicleStatus.Moving;
+            }
+        }
+
+        await db.SaveChangesAsync();
+
+        var dto = new AlertDto(
+            alert.Id, alert.VehicleId,
+            alert.Vehicle?.AssetCode ?? "UNKNOWN",
+            alert.Vehicle?.Name ?? "",
+            alert.Type, alert.Severity, alert.Status,
+            alert.DiagnosticCode, alert.Message,
+            alert.Latitude, alert.Longitude, alert.CreatedAtUtc
+        );
+
+        await hubContext.Clients.All.SendAsync("AlertUpdated", dto);
+        return Ok(dto);
+    }
+
+    [HttpGet("geofences")]
+    public async Task<ActionResult<List<GeofenceZone>>> GetGeofences()
+    {
+        return Ok(await db.GeofenceZones.AsNoTracking().ToListAsync());
+    }
+
+    [HttpGet("dispatch/nearest")]
+    public async Task<ActionResult<List<DispatchCandidateDto>>> GetNearestDispatchCandidates(
+        [FromQuery] double lat = 51.0486,
+        [FromQuery] double lon = -114.0708)
+    {
+        var vehicles = await db.Vehicles.Include(v => v.Alerts).AsNoTracking().ToListAsync();
+        var ranked = geoService.RankEligibleVehiclesForDispatch(vehicles, lat, lon);
+        return Ok(ranked);
+    }
+
+    [HttpPost("vehicles/{id:int}/ai-triage")]
+    public async Task<ActionResult<AiTriageResultDto>> RunAiTriage(int id, CancellationToken ct)
+    {
+        var vehicle = await db.Vehicles.AsNoTracking().FirstOrDefaultAsync(v => v.Id == id, ct);
+        if (vehicle is null)
+            return NotFound(new { message = "Vehicle not found." });
+
+        var recentAlerts = await db.Alerts
+            .AsNoTracking()
+            .Where(a => a.VehicleId == id)
+            .OrderByDescending(a => a.CreatedAtUtc)
+            .Take(10)
+            .ToListAsync(ct);
+
+        var result = await aiTriageService.AnalyzeVehicleAsync(vehicle, recentAlerts, ct);
+        return Ok(result);
+    }
+}
