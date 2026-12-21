@@ -1,12 +1,14 @@
 {
   "version": 2,
-  "dgSpecHash": "Q4d2Fgsj5T0=",
-  "success": true,
+  "dgSpecHash": "LVnVkoB4vs4=",
+  "success": false,
   "projectFilePath": "/Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api.Tests/TrackPulse.Api.Tests.csproj",
   "expectedPackageFiles": [
     "/Users/jaeyoungkim/.nuget/packages/microsoft.applicationinsights/2.23.0/microsoft.applicationinsights.2.23.0.nupkg.sha512",
+    "/Users/jaeyoungkim/.nuget/packages/microsoft.aspnetcore.openapi/10.0.16/microsoft.aspnetcore.openapi.10.0.16.nupkg.sha512",
     "/Users/jaeyoungkim/.nuget/packages/microsoft.codecoverage/18.10.1/microsoft.codecoverage.18.10.1.nupkg.sha512",
     "/Users/jaeyoungkim/.nuget/packages/microsoft.diasymreader/2.2.10/microsoft.diasymreader.2.2.10.nupkg.sha512",
+    "/Users/jaeyoungkim/.nuget/packages/microsoft.extensions.apidescription.server/10.0.0/microsoft.extensions.apidescription.server.10.0.0.nupkg.sha512",
     "/Users/jaeyoungkim/.nuget/packages/microsoft.extensions.dependencymodel/10.0.10/microsoft.extensions.dependencymodel.10.0.10.nupkg.sha512",
     "/Users/jaeyoungkim/.nuget/packages/microsoft.net.test.sdk/18.10.1/microsoft.net.test.sdk.18.10.1.nupkg.sha512",
     "/Users/jaeyoungkim/.nuget/packages/microsoft.testing.extensions.codecoverage/18.12.0/microsoft.testing.extensions.codecoverage.18.12.0.nupkg.sha512",
@@ -21,7 +23,23 @@
     "/Users/jaeyoungkim/.nuget/packages/mstest/4.5.2/mstest.4.5.2.nupkg.sha512",
     "/Users/jaeyoungkim/.nuget/packages/mstest.analyzers/4.5.2/mstest.analyzers.4.5.2.nupkg.sha512",
     "/Users/jaeyoungkim/.nuget/packages/mstest.testadapter/4.5.2/mstest.testadapter.4.5.2.nupkg.sha512",
-    "/Users/jaeyoungkim/.nuget/packages/mstest.testframework/4.5.2/mstest.testframework.4.5.2.nupkg.sha512"
+    "/Users/jaeyoungkim/.nuget/packages/mstest.testframework/4.5.2/mstest.testframework.4.5.2.nupkg.sha512",
+    "/Users/jaeyoungkim/.nuget/packages/swashbuckle.aspnetcore/11.0.1/swashbuckle.aspnetcore.11.0.1.nupkg.sha512",
+    "/Users/jaeyoungkim/.nuget/packages/swashbuckle.aspnetcore.swagger/11.0.1/swashbuckle.aspnetcore.swagger.11.0.1.nupkg.sha512",
+    "/Users/jaeyoungkim/.nuget/packages/swashbuckle.aspnetcore.swaggergen/11.0.1/swashbuckle.aspnetcore.swaggergen.11.0.1.nupkg.sha512",
+    "/Users/jaeyoungkim/.nuget/packages/swashbuckle.aspnetcore.swaggerui/11.0.1/swashbuckle.aspnetcore.swaggerui.11.0.1.nupkg.sha512"
   ],
-  "logs": []
+  "logs": [
+    {
+      "code": "NU1107",
+      "level": "Error",
+      "message": "Version conflict detected for Microsoft.OpenApi. Install/reference Microsoft.OpenApi 3.11.0 directly to project TrackPulse.Api.Tests to resolve this issue. \n TrackPulse.Api.Tests -> TrackPulse.Api -> Swashbuckle.AspNetCore 11.0.1 -> Swashbuckle.AspNetCore.Swagger 11.0.1 -> Microsoft.OpenApi (>= 3.11.0) \n TrackPulse.Api.Tests -> TrackPulse.Api -> Microsoft.AspNetCore.OpenApi 10.0.16 -> Microsoft.OpenApi (>= 2.13.0 && < 3.0.0).",
+      "projectPath": "/Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api.Tests/TrackPulse.Api.Tests.csproj",
+      "filePath": "/Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api.Tests/TrackPulse.Api.Tests.csproj",
+      "libraryId": "Microsoft.OpenApi",
+      "targetGraphs": [
+        "net10.0"
+      ]
+    }
+  ]
 }
