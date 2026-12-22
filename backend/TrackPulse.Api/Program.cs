@@ -1,3 +1,4 @@
+using System.Net;
 using System.Text.Json.Serialization;
 using Microsoft.EntityFrameworkCore;
 using TrackPulse.Api.Data;
@@ -26,8 +27,22 @@ builder.Services.AddDbContext<TrackPulseDbContext>(options =>
         builder.Configuration.GetConnectionString("DefaultConnection"),
         sql => sql.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(10), errorNumbersToAdd: null)));
 
+builder.Services.AddHttpClient("OsrmRouting", client =>
+    {
+        client.Timeout = TimeSpan.FromSeconds(25);
+        client.DefaultRequestVersion = HttpVersion.Version11;
+        client.DefaultVersionPolicy = HttpVersionPolicy.RequestVersionExact;
+        client.DefaultRequestHeaders.UserAgent.ParseAdd("TrackPulseGPS/1.0 (Calgary Fleet Demo)");
+        client.DefaultRequestHeaders.ConnectionClose = true;
+    })
+    .ConfigurePrimaryHttpMessageHandler(() => new SocketsHttpHandler
+    {
+        PooledConnectionLifetime = TimeSpan.Zero
+    });
+
 builder.Services.AddSingleton<GeoDispatchService>();
 builder.Services.AddSingleton<FleetStateCoordinator>();
+builder.Services.AddSingleton<CalgaryRoadRouteProvider>();
 builder.Services.AddHttpClient<IFleetAiTriageService, FleetAiTriageService>();
 builder.Services.AddHostedService<TelemetrySimulatorService>();
 

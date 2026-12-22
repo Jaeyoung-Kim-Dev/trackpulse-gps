@@ -2,6 +2,7 @@ import { CommonModule } from '@angular/common';
 import { Component, OnDestroy, OnInit, computed, inject, signal } from '@angular/core';
 import { takeUntilDestroyed } from '@angular/core/rxjs-interop';
 import { FormsModule } from '@angular/forms';
+import { finalize } from 'rxjs';
 import { FleetMapComponent } from '../../components/fleet-map/fleet-map.component';
 import {
   AiTriageResultDto,
@@ -16,7 +17,6 @@ import {
 } from '../../models/fleet.models';
 import { FleetApiService } from '../../services/fleet-api.service';
 import { FleetSignalRService } from '../../services/fleet-signalr.service';
-import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-live-ops',
@@ -91,7 +91,6 @@ import { finalize } from 'rxjs';
             SignalR: {{ signalR.connectionState() }}
           </span>
         </div>
-
 
         <button
           class="btn"
@@ -515,16 +514,23 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
       const pending = this.pendingVehicleIds();
       if (pending.size === 0) {
         this.vehicles.set(batch);
-        return;
+      } else {
+        // Skip overwriting vehicles with in-flight HTTP mutations to avoid stale tick rollback
+        const currentById = new Map(this.vehicles().map((v) => [v.id, v]));
+        this.vehicles.set(
+          batch.map((incoming) =>
+            pending.has(incoming.id) ? (currentById.get(incoming.id) ?? incoming) : incoming
+          )
+        );
       }
 
-      // Skip overwriting vehicles with in-flight HTTP mutations to avoid stale tick rollback
-      const currentById = new Map(this.vehicles().map((v) => [v.id, v]));
-      this.vehicles.set(
-        batch.map((incoming) =>
-          pending.has(incoming.id) ? (currentById.get(incoming.id) ?? incoming) : incoming
-        )
-      );
+      // Keep the selected vehicle's blue Route Trail synced in real time
+      const selectedId = this.selectedVehicleId();
+      if (selectedId !== null) {
+        this.api.getBreadcrumbs(selectedId).subscribe({
+          next: (pts) => this.breadcrumbs.set(pts),
+        });
+      }
     });
 
     this.signalR.alertCreated$.pipe(takeUntilDestroyed()).subscribe((alert) => {
@@ -656,30 +662,6 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
       });
   }
 
-  runAiTriage(vehicleId: number): void {
-    this.triageLoading.set(true);
-    this.api.runAiTriage(vehicleId).subscribe({
-      next: (res) => {
-        this.triageResult.set(res);
-        this.triageLoading.set(false);
-      },
-      error: () => {
-        this.errorMessage.set('AI triage request failed.');
-        this.triageLoading.set(false);
-      },
-    });
-  }
-
-  resetVehicleFilters(): void {
-    this.searchTerm.set('');
-    this.statusFilter.set('');
-  }
-
-  resetAlertFilters(): void {
-    this.alertStatusFilter.set('');
-    this.alertSeverityFilter.set('');
-  }
-
   changeVehicleStatus(vehicleId: number, status: VehicleStatus): void {
     this.setVehiclePending(vehicleId, true);
     this.api
@@ -695,6 +677,20 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
       });
   }
 
+  runAiTriage(vehicleId: number): void {
+    this.triageLoading.set(true);
+    this.api.runAiTriage(vehicleId).subscribe({
+      next: (res) => {
+        this.triageResult.set(res);
+        this.triageLoading.set(false);
+      },
+      error: () => {
+        this.errorMessage.set('AI triage request failed.');
+        this.triageLoading.set(false);
+      },
+    });
+  }
+
   filterByStatus(status: VehicleStatus | ''): void {
     // Clicking the currently active status chip toggles back to All
     if (status !== '' && this.statusFilter() === status) {
@@ -704,4 +700,13 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
     this.statusFilter.set(status);
   }
 
+  resetVehicleFilters(): void {
+    this.searchTerm.set('');
+    this.statusFilter.set('');
+  }
+
+  resetAlertFilters(): void {
+    this.alertStatusFilter.set('');
+    this.alertSeverityFilter.set('');
+  }
 }

@@ -56,11 +56,14 @@ import {
       ></div>
 
       <!-- Accessible Map Legend (Color + Shape for Colorblind Users) -->
-      <div class="map-legend" aria-label="Vehicle status legend">
+      <div class="map-legend" aria-label="Map legend">
         <span><i class="legend-dot moving"></i> Moving</span>
         <span><i class="legend-sq idling"></i> Idling</span>
         <span><i class="legend-dia alerting"></i> Alerting</span>
         <span><i class="legend-off offline"></i> Offline</span>
+        <span class="legend-divider" aria-hidden="true"></span>
+        <span><i class="legend-line"></i> Route Trail</span>
+        <span><i class="legend-zone"></i> Geofence</span>
       </div>
     </div>
   `,
