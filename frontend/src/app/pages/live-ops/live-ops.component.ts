@@ -16,6 +16,7 @@ import {
 } from '../../models/fleet.models';
 import { FleetApiService } from '../../services/fleet-api.service';
 import { FleetSignalRService } from '../../services/fleet-signalr.service';
+import { finalize } from 'rxjs';
 
 @Component({
   selector: 'app-live-ops',
@@ -284,7 +285,8 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
                         @if (a.status === 'New') {
                           <button
                             class="btn btn-secondary btn-xs"
-                            (click)="updateAlert(a.id, 'Acknowledged')"
+                            [disabled]="isVehiclePending(a.vehicleId)"
+                            (click)="updateAlert(a.id, a.vehicleId, 'Acknowledged')"
                           >
                             Acknowledge
                           </button>
@@ -292,7 +294,8 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
                         @if (a.status !== 'Resolved') {
                           <button
                             class="btn btn-primary btn-xs"
-                            (click)="updateAlert(a.id, 'Resolved')"
+                            [disabled]="isVehiclePending(a.vehicleId)"
+                            (click)="updateAlert(a.id, a.vehicleId, 'Resolved')"
                           >
                             Resolve
                           </button>
@@ -362,20 +365,22 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
                 Last seen: {{ v.lastSeenUtc | date: 'mediumTime' }}
               </p>
             </div>
-            @if (v.status === 'Alerting') {
-              <button
-                class="btn btn-secondary btn-sm"
-                (click)="resolveAllAlertsForVehicle(v.id)"
-              >
-                Resolve All Alerts ({{ v.activeAlertCount }})
-              </button>
-            }
+
             <div class="btn-group">
+              @if (v.status === 'Alerting') {
+                <button
+                  class="btn btn-secondary btn-sm"
+                  [disabled]="isVehiclePending(v.id)"
+                  (click)="resolveAllAlertsForVehicle(v.id)"
+                >
+                  {{ isVehiclePending(v.id) ? 'Resolving...' : 'Resolve All Alerts (' + v.activeAlertCount + ')' }}
+                </button>
+              }
               <select
                 class="input"
                 style="width: auto;"
                 aria-label="Change vehicle status"
-                [disabled]="v.status === 'Alerting'"
+                [disabled]="v.status === 'Alerting' || isVehiclePending(v.id)"
                 [title]="v.status === 'Alerting' ? 'Resolve all critical alerts for this vehicle first' : 'Change vehicle status'"
                 [ngModel]="v.status"
                 (ngModelChange)="changeVehicleStatus(v.id, $event)"
@@ -449,6 +454,7 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
   dispatchCandidates = signal<DispatchCandidateDto[]>([]);
 
   selectedVehicleId = signal<number | null>(null);
+  pendingVehicleIds = signal<Set<number>>(new Set());
   dispatchMode = signal(false);
   dispatchTarget = signal<{ lat: number; lon: number } | null>(null);
   rightTab = signal<'alerts' | 'dispatch'>('alerts');
@@ -506,7 +512,19 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
 
   constructor() {
     this.signalR.telemetryBatch$.pipe(takeUntilDestroyed()).subscribe((batch) => {
-      this.vehicles.set(batch);
+      const pending = this.pendingVehicleIds();
+      if (pending.size === 0) {
+        this.vehicles.set(batch);
+        return;
+      }
+
+      // Skip overwriting vehicles with in-flight HTTP mutations to avoid stale tick rollback
+      const currentById = new Map(this.vehicles().map((v) => [v.id, v]));
+      this.vehicles.set(
+        batch.map((incoming) =>
+          pending.has(incoming.id) ? (currentById.get(incoming.id) ?? incoming) : incoming
+        )
+      );
     });
 
     this.signalR.alertCreated$.pipe(takeUntilDestroyed()).subscribe((alert) => {
@@ -520,6 +538,11 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
 
     this.signalR.alertUpdated$.pipe(takeUntilDestroyed()).subscribe((updated) => {
       this.alerts.update((list) => list.map((a) => (a.id === updated.id ? updated : a)));
+    });
+
+    this.signalR.alertsBatchUpdated$.pipe(takeUntilDestroyed()).subscribe((updatedList) => {
+      const byId = new Map(updatedList.map((a) => [a.id, a]));
+      this.alerts.update((list) => list.map((a) => byId.get(a.id) ?? a));
     });
 
     this.signalR.vehicleUpdated$.pipe(takeUntilDestroyed()).subscribe((updated) => {
@@ -592,25 +615,45 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
     this.onDispatchPointPicked({ lat: 51.0486, lon: -114.0708 });
   }
 
-  updateAlert(alertId: number, status: AlertStatus): void {
-    this.api.updateAlertStatus(alertId, status).subscribe({
-      next: (updated) => {
-        this.alerts.update((list) => list.map((a) => (a.id === updated.id ? updated : a)));
-      },
-      error: () => this.errorMessage.set('Failed to update alert status.'),
+  isVehiclePending(vehicleId: number): boolean {
+    return this.pendingVehicleIds().has(vehicleId);
+  }
+
+  private setVehiclePending(vehicleId: number, isPending: boolean): void {
+    this.pendingVehicleIds.update((set) => {
+      const next = new Set(set);
+      if (isPending) next.add(vehicleId);
+      else next.delete(vehicleId);
+      return next;
     });
   }
 
+  updateAlert(alertId: number, vehicleId: number, status: AlertStatus): void {
+    this.setVehiclePending(vehicleId, true);
+    this.api
+      .updateAlertStatus(alertId, status)
+      .pipe(finalize(() => this.setVehiclePending(vehicleId, false)))
+      .subscribe({
+        next: (updated) => {
+          this.alerts.update((list) => list.map((a) => (a.id === updated.id ? updated : a)));
+        },
+        error: () => this.errorMessage.set('Failed to update alert status.'),
+      });
+  }
+
   resolveAllAlertsForVehicle(vehicleId: number): void {
-    this.api.resolveAllVehicleAlerts(vehicleId).subscribe({
-      next: (updated) => {
-        this.vehicles.update((list) =>
-          list.map((v) => (v.id === updated.id ? updated : v))
-        );
-        this.refreshAllSnapshots();
-      },
-      error: () => this.errorMessage.set('Failed to resolve vehicle alerts.'),
-    });
+    this.setVehiclePending(vehicleId, true);
+    this.api
+      .resolveAllVehicleAlerts(vehicleId)
+      .pipe(finalize(() => this.setVehiclePending(vehicleId, false)))
+      .subscribe({
+        next: (updated) => {
+          this.vehicles.update((list) =>
+            list.map((v) => (v.id === updated.id ? updated : v))
+          );
+        },
+        error: () => this.errorMessage.set('Failed to resolve vehicle alerts.'),
+      });
   }
 
   runAiTriage(vehicleId: number): void {
@@ -638,14 +681,18 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
   }
 
   changeVehicleStatus(vehicleId: number, status: VehicleStatus): void {
-    this.api.updateVehicleStatus(vehicleId, status).subscribe({
-      next: (updated) => {
-        this.vehicles.update((list) =>
-          list.map((v) => (v.id === updated.id ? updated : v))
-        );
-      },
-      error: () => this.errorMessage.set('Failed to update vehicle status.'),
-    });
+    this.setVehiclePending(vehicleId, true);
+    this.api
+      .updateVehicleStatus(vehicleId, status)
+      .pipe(finalize(() => this.setVehiclePending(vehicleId, false)))
+      .subscribe({
+        next: (updated) => {
+          this.vehicles.update((list) =>
+            list.map((v) => (v.id === updated.id ? updated : v))
+          );
+        },
+        error: () => this.errorMessage.set('Failed to update vehicle status.'),
+      });
   }
 
   filterByStatus(status: VehicleStatus | ''): void {

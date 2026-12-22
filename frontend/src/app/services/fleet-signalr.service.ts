@@ -12,6 +12,7 @@ export class FleetSignalRService {
   readonly telemetryBatch$ = new Subject<VehicleDto[]>();
   readonly alertCreated$ = new Subject<AlertDto>();
   readonly alertUpdated$ = new Subject<AlertDto>();
+  readonly alertsBatchUpdated$ = new Subject<AlertDto[]>();
   readonly vehicleUpdated$ = new Subject<VehicleDto>();
   readonly reconnected$ = new Subject<void>();
 
@@ -34,6 +35,10 @@ export class FleetSignalRService {
 
     this.connection.on('AlertUpdated', (alert: AlertDto) => {
       this.alertUpdated$.next(alert);
+    });
+
+    this.connection.on('AlertsBatchUpdated', (alerts: AlertDto[]) => {
+      this.alertsBatchUpdated$.next(alerts);
     });
 
     this.connection.on('VehicleUpdated', (vehicle: VehicleDto) => {

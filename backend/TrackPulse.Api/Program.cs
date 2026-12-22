@@ -27,6 +27,7 @@ builder.Services.AddDbContext<TrackPulseDbContext>(options =>
         sql => sql.EnableRetryOnFailure(maxRetryCount: 5, maxRetryDelay: TimeSpan.FromSeconds(10), errorNumbersToAdd: null)));
 
 builder.Services.AddSingleton<GeoDispatchService>();
+builder.Services.AddSingleton<FleetStateCoordinator>();
 builder.Services.AddHttpClient<IFleetAiTriageService, FleetAiTriageService>();
 builder.Services.AddHostedService<TelemetrySimulatorService>();
 
