@@ -36,6 +36,7 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
         </div>
 
         <div class="kpi-strip">
+          <span class="kpi-chip chip-blue">All: {{ totalCount() }}</span>
           <span class="kpi-chip chip-green">Moving: {{ movingCount() }}</span>
           <span class="kpi-chip chip-amber">Idling: {{ idlingCount() }}</span>
           <span class="kpi-chip chip-red">Alerting: {{ alertingCount() }}</span>
@@ -424,6 +425,7 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
   screenReaderAnnouncement = signal('');
 
   // Derived Signals (Angular 20 computed)
+  totalCount = computed(() => this.vehicles().length);
   movingCount = computed(() => this.vehicles().filter((v) => v.status === 'Moving').length);
   idlingCount = computed(() => this.vehicles().filter((v) => v.status === 'Idling').length);
   alertingCount = computed(() => this.vehicles().filter((v) => v.status === 'Alerting').length);

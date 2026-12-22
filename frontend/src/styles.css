@@ -68,6 +68,7 @@ body {
   border-radius: 999px;
 }
 
+.chip-blue { background: #1e3a8a; color: #bfdbfe; }
 .chip-green { background: #14532d; color: #bbf7d0; }
 .chip-amber { background: #78350f; color: #fde68a; }
 .chip-red { background: #7f1d1d; color: #fecaca; }
