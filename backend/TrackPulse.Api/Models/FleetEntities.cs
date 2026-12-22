@@ -175,3 +175,5 @@ public record AiTriageResultDto(
     List<string> SourceEvents,
     DateTime GeneratedAtUtc
 );
+
+public record UpdateVehicleStatusRequest(VehicleStatus Status);
