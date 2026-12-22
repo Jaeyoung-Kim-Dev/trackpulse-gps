@@ -35,12 +35,52 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
           <span class="brand-pill">Calgary Live Telematics</span>
         </div>
 
-        <div class="kpi-strip">
-          <span class="kpi-chip chip-blue">All: {{ totalCount() }}</span>
-          <span class="kpi-chip chip-green">Moving: {{ movingCount() }}</span>
-          <span class="kpi-chip chip-amber">Idling: {{ idlingCount() }}</span>
-          <span class="kpi-chip chip-red">Alerting: {{ alertingCount() }}</span>
-          <span class="kpi-chip chip-gray">Offline: {{ offlineCount() }}</span>
+        <div class="kpi-strip" role="group" aria-label="Filter fleet by status">
+          <button
+            type="button"
+            class="kpi-chip kpi-btn chip-blue"
+            [class.active]="statusFilter() === ''"
+            [attr.aria-pressed]="statusFilter() === ''"
+            (click)="filterByStatus('')"
+          >
+            All: {{ totalCount() }}
+          </button>
+          <button
+            type="button"
+            class="kpi-chip kpi-btn chip-green"
+            [class.active]="statusFilter() === 'Moving'"
+            [attr.aria-pressed]="statusFilter() === 'Moving'"
+            (click)="filterByStatus('Moving')"
+          >
+            Moving: {{ movingCount() }}
+          </button>
+          <button
+            type="button"
+            class="kpi-chip kpi-btn chip-amber"
+            [class.active]="statusFilter() === 'Idling'"
+            [attr.aria-pressed]="statusFilter() === 'Idling'"
+            (click)="filterByStatus('Idling')"
+          >
+            Idling: {{ idlingCount() }}
+          </button>
+          <button
+            type="button"
+            class="kpi-chip kpi-btn chip-red"
+            [class.active]="statusFilter() === 'Alerting'"
+            [attr.aria-pressed]="statusFilter() === 'Alerting'"
+            (click)="filterByStatus('Alerting')"
+          >
+            Alerting: {{ alertingCount() }}
+          </button>
+          <button
+            type="button"
+            class="kpi-chip kpi-btn chip-gray"
+            [class.active]="statusFilter() === 'Offline'"
+            [attr.aria-pressed]="statusFilter() === 'Offline'"
+            (click)="filterByStatus('Offline')"
+          >
+            Offline: {{ offlineCount() }}
+          </button>
           <span
             class="kpi-chip"
             [class.chip-green]="signalR.connectionState() === 'Connected'"
@@ -50,6 +90,7 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
             SignalR: {{ signalR.connectionState() }}
           </span>
         </div>
+
 
         <button
           class="btn"
@@ -606,4 +647,14 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
       error: () => this.errorMessage.set('Failed to update vehicle status.'),
     });
   }
+
+  filterByStatus(status: VehicleStatus | ''): void {
+    // Clicking the currently active status chip toggles back to All
+    if (status !== '' && this.statusFilter() === status) {
+      this.statusFilter.set('');
+      return;
+    }
+    this.statusFilter.set(status);
+  }
+
 }
