@@ -57,6 +57,9 @@ public class TelemetrySimulatorService(
             var now = DateTime.UtcNow;
             var updatedDtos = new List<VehicleDto>();
             var createdAlerts = new List<AlertDto>();
+            
+            const int maxConcurrentAlerting = 3;
+            int alertingCount = vehicles.Count(x => x.Status == VehicleStatus.Alerting);
 
             foreach (var v in vehicles)
             {
@@ -162,24 +165,34 @@ public class TelemetrySimulatorService(
                         RecordedAtUtc = now
                     });
 
-                    if (_rng.Next(1000) < 12)
+                    if (v.Status != VehicleStatus.Alerting && _rng.Next(1000) < 3)
                     {
                         var alert = GenerateRandomAlert(v, now);
-                        db.Alerts.Add(alert);
-                        v.Alerts.Add(alert);
-                        if (alert.Severity == AlertSeverity.Critical)
+
+                        // Cap simultaneous Alerting vehicles so the fleet never saturates to 100% Alerting
+                        bool exceedsCriticalCap =
+                            alert.Severity == AlertSeverity.Critical &&
+                            alertingCount >= maxConcurrentAlerting;
+
+                        if (!exceedsCriticalCap)
                         {
-                            v.Status = VehicleStatus.Alerting;
+                            db.Alerts.Add(alert);
+                            v.Alerts.Add(alert);
+                            if (alert.Severity == AlertSeverity.Critical)
+                            {
+                                v.Status = VehicleStatus.Alerting;
+                                alertingCount++;
+                            }
+
+                            await db.SaveChangesAsync(ct);
+
+                            createdAlerts.Add(new AlertDto(
+                                alert.Id, v.Id, v.AssetCode, v.Name,
+                                alert.Type, alert.Severity, alert.Status,
+                                alert.DiagnosticCode, alert.Message,
+                                alert.Latitude, alert.Longitude, alert.CreatedAtUtc
+                            ));
                         }
-
-                        await db.SaveChangesAsync(ct);
-
-                        createdAlerts.Add(new AlertDto(
-                            alert.Id, v.Id, v.AssetCode, v.Name,
-                            alert.Type, alert.Severity, alert.Status,
-                            alert.DiagnosticCode, alert.Message,
-                            alert.Latitude, alert.Longitude, alert.CreatedAtUtc
-                        ));
                     }
                 }
 
