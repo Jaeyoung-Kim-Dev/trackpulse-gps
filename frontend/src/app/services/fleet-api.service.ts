@@ -26,7 +26,7 @@ export class FleetApiService {
     return this.http.get<VehicleDto[]>(`${this.baseUrl}/vehicles`, { params });
   }
 
-  getBreadcrumbs(vehicleId: number, limit = 30): Observable<TelemetryBreadcrumb[]> {
+  getBreadcrumbs(vehicleId: number, limit = 200): Observable<TelemetryBreadcrumb[]> {
     return this.http.get<TelemetryBreadcrumb[]>(
       `${this.baseUrl}/vehicles/${vehicleId}/breadcrumbs`,
       { params: { limit } }

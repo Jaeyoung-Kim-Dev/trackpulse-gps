@@ -24,8 +24,9 @@ public class CalgaryRoadRouteProvider(
     private bool _allSnapped;
     private DateTime _nextRetryUtc = DateTime.MinValue;
 
+    // Separate cache file for seamless one-way closed loops (no U-turns)
     private string CacheFilePath =>
-        Path.Combine(hostEnvironment.ContentRootPath, "Data", "calgary-roads.json");
+        Path.Combine(hostEnvironment.ContentRootPath, "Data", "calgary-roads-loops.json");
 
     public async Task<(IReadOnlyList<RoadPoint> Points, bool IsRoadSnapped)> GetRoadCorridorAsync(
         int routeIndex,
@@ -48,7 +49,7 @@ public class CalgaryRoadRouteProvider(
             if (_cachedRoadRoutes is not null && (_allSnapped || DateTime.UtcNow < _nextRetryUtc))
                 return;
 
-            // 1. Load any previously saved corridors (including partial progress) from disk
+            // 1. Load any previously saved closed-loop corridors from disk
             if (_cachedRoadRoutes is null)
             {
                 _cachedRoadRoutes = CalgaryRoutes.Corridors
@@ -66,7 +67,6 @@ public class CalgaryRoadRouteProvider(
                         {
                             for (int i = 0; i < loaded.Count; i++)
                             {
-                                // A snapped road polyline has far more vertices than raw fallback waypoints
                                 if (loaded[i].Count > CalgaryRoutes.Corridors[i].Length * 2)
                                 {
                                     _cachedRoadRoutes[i] = loaded[i];
@@ -78,26 +78,26 @@ public class CalgaryRoadRouteProvider(
                             if (preloaded == CalgaryRoutes.Corridors.Length)
                             {
                                 _allSnapped = true;
-                                logger.LogInformation("Loaded all {Count} road-snapped Calgary corridors from {Path}.",
+                                logger.LogInformation("Loaded all {Count} no-U-turn Calgary road loops from {Path}.",
                                     preloaded, CacheFilePath);
                                 return;
                             }
 
                             if (preloaded > 0)
                             {
-                                logger.LogInformation("Resuming OSRM sync: {Loaded}/{Total} corridors loaded from cache.",
+                                logger.LogInformation("Resuming OSRM loop sync: {Loaded}/{Total} loaded from cache.",
                                     preloaded, CalgaryRoutes.Corridors.Length);
                             }
                         }
                     }
                     catch (Exception ex)
                     {
-                        logger.LogWarning(ex, "Failed to read cached road file; starting fresh.");
+                        logger.LogWarning(ex, "Failed to read cached road loop file; starting fresh.");
                     }
                 }
             }
 
-            // 2. Fetch only remaining unsnapped corridors with polite 2.5s spacing
+            // 2. Fetch remaining corridors as closed one-way loops with continue_straight=true
             var client = httpClientFactory.CreateClient("OsrmRouting");
             int previouslySnapped = _snappedFlags!.Count(x => x);
             bool madeRequest = false;
@@ -117,7 +117,7 @@ public class CalgaryRoadRouteProvider(
                     .Select(p => new RoadPoint(p.Lat, p.Lon))
                     .ToList();
 
-                var snapped = await TryFetchOsrmWithFallbackAsync(client, waypoints, i, ct);
+                var snapped = await TryFetchClosedLoopWithFallbackAsync(client, waypoints, i, ct);
                 if (snapped is not null)
                 {
                     _cachedRoadRoutes[i] = snapped;
@@ -128,7 +128,6 @@ public class CalgaryRoadRouteProvider(
             int snappedCount = _snappedFlags.Count(x => x);
             _allSnapped = snappedCount == CalgaryRoutes.Corridors.Length;
 
-            // Persist progress whenever at least one new corridor succeeded
             if (snappedCount > previouslySnapped)
             {
                 Directory.CreateDirectory(Path.GetDirectoryName(CacheFilePath)!);
@@ -138,14 +137,14 @@ public class CalgaryRoadRouteProvider(
 
             if (_allSnapped)
             {
-                logger.LogInformation("Saved all {Count} OSRM road corridors to {Path}.",
+                logger.LogInformation("Saved all {Count} no-U-turn Calgary road loops to {Path}.",
                     snappedCount, CacheFilePath);
             }
             else
             {
                 _nextRetryUtc = DateTime.UtcNow.AddSeconds(20);
                 logger.LogWarning(
-                    "Snapped {Snapped}/{Total} corridors so far (progress saved). Retrying remaining in 20s.",
+                    "Snapped {Snapped}/{Total} road loops so far (progress saved). Retrying remaining in 20s.",
                     snappedCount, CalgaryRoutes.Corridors.Length);
             }
         }
@@ -155,25 +154,35 @@ public class CalgaryRoadRouteProvider(
         }
     }
 
-    private async Task<List<RoadPoint>?> TryFetchOsrmWithFallbackAsync(
+    private async Task<List<RoadPoint>?> TryFetchClosedLoopWithFallbackAsync(
         HttpClient client,
         IReadOnlyList<RoadPoint> waypoints,
         int corridorIndex,
         CancellationToken ct)
     {
-        var coordsParam = string.Join(";", waypoints.Select(p =>
+        // Append W0 and W1 so OSRM enforces continue_straight=true across the loop seam too.
+        // Keeping legs[1..N] yields a seamless closed loop W1 -> W2 -> ... -> Wlast -> W0 -> W1.
+        var loopWaypoints = new List<RoadPoint>(waypoints);
+        bool useSeamlessLoop = waypoints.Count >= 2;
+        if (useSeamlessLoop)
+        {
+            loopWaypoints.Add(waypoints[0]);
+            loopWaypoints.Add(waypoints[1]);
+        }
+
+        var coordsParam = string.Join(";", loopWaypoints.Select(p =>
             $"{p.Lon.ToString(CultureInfo.InvariantCulture)},{p.Lat.ToString(CultureInfo.InvariantCulture)}"));
 
         for (int serverIdx = 0; serverIdx < OsrmBaseUrls.Length; serverIdx++)
         {
-            var url = $"{OsrmBaseUrls[serverIdx]}/{coordsParam}?overview=full&geometries=geojson";
+            var url = $"{OsrmBaseUrls[serverIdx]}/{coordsParam}?overview=full&geometries=geojson&continue_straight=true&steps=true";
             try
             {
                 using var response = await client.GetAsync(url, ct);
 
                 if (!response.IsSuccessStatusCode)
                 {
-                    logger.LogWarning("OSRM corridor #{Index} (server {Server}) returned {StatusCode}.",
+                    logger.LogWarning("OSRM loop #{Index} (server {Server}) returned {StatusCode}.",
                         corridorIndex, serverIdx + 1, response.StatusCode);
                     await Task.Delay(2000, ct);
                     continue;
@@ -185,19 +194,53 @@ public class CalgaryRoadRouteProvider(
                 if (!doc.RootElement.TryGetProperty("routes", out var routesEl) || routesEl.GetArrayLength() == 0)
                     continue;
 
-                var coordsEl = routesEl[0]
-                    .GetProperty("geometry")
-                    .GetProperty("coordinates");
+                var route0 = routesEl[0];
+                var roadPoints = new List<RoadPoint>();
 
-                var roadPoints = new List<RoadPoint>(coordsEl.GetArrayLength());
-                foreach (var coord in coordsEl.EnumerateArray())
+                if (useSeamlessLoop &&
+                    route0.TryGetProperty("legs", out var legsEl) &&
+                    legsEl.GetArrayLength() >= waypoints.Count + 1)
                 {
-                    roadPoints.Add(new RoadPoint(coord[1].GetDouble(), coord[0].GetDouble()));
+                    // Skip leg[0] (warm-up W0 -> W1) and stitch legs[1..N] into a seamless closed circuit
+                    for (int legIdx = 1; legIdx < legsEl.GetArrayLength(); legIdx++)
+                    {
+                        var stepsEl = legsEl[legIdx].GetProperty("steps");
+                        foreach (var step in stepsEl.EnumerateArray())
+                        {
+                            var coordsEl = step.GetProperty("geometry").GetProperty("coordinates");
+                            foreach (var coord in coordsEl.EnumerateArray())
+                            {
+                                var pt = new RoadPoint(coord[1].GetDouble(), coord[0].GetDouble());
+                                if (roadPoints.Count == 0 ||
+                                    Math.Abs(roadPoints[^1].Lat - pt.Lat) > 1e-7 ||
+                                    Math.Abs(roadPoints[^1].Lon - pt.Lon) > 1e-7)
+                                {
+                                    roadPoints.Add(pt);
+                                }
+                            }
+                        }
+                    }
+
+                    // Drop redundant closing vertex if it duplicates the loop start
+                    if (roadPoints.Count > 2 &&
+                        Math.Abs(roadPoints[^1].Lat - roadPoints[0].Lat) < 1e-5 &&
+                        Math.Abs(roadPoints[^1].Lon - roadPoints[0].Lon) < 1e-5)
+                    {
+                        roadPoints.RemoveAt(roadPoints.Count - 1);
+                    }
+                }
+                else
+                {
+                    var coordsEl = route0.GetProperty("geometry").GetProperty("coordinates");
+                    foreach (var coord in coordsEl.EnumerateArray())
+                    {
+                        roadPoints.Add(new RoadPoint(coord[1].GetDouble(), coord[0].GetDouble()));
+                    }
                 }
 
                 if (roadPoints.Count > waypoints.Count * 2)
                 {
-                    logger.LogInformation("Corridor #{Index} snapped to {Count} road vertices (server {Server}).",
+                    logger.LogInformation("Corridor #{Index} built closed loop with {Count} vertices (server {Server}).",
                         corridorIndex, roadPoints.Count, serverIdx + 1);
                     return roadPoints;
                 }
@@ -205,7 +248,7 @@ public class CalgaryRoadRouteProvider(
             catch (Exception ex)
             {
                 var detail = ex.InnerException?.Message ?? ex.Message;
-                logger.LogWarning("OSRM corridor #{Index} (server {Server}) failed: {Detail}",
+                logger.LogWarning("OSRM loop #{Index} (server {Server}) failed: {Detail}",
                     corridorIndex, serverIdx + 1, detail);
                 await Task.Delay(2000, ct);
             }

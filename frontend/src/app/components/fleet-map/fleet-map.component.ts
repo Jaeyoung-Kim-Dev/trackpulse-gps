@@ -273,24 +273,104 @@ export class FleetMapComponent implements AfterViewInit, OnDestroy {
     }
   }
 
-  private renderBreadcrumbs(points: TelemetryBreadcrumb[]): void {
+  private renderBreadcrumbs(rawPoints: TelemetryBreadcrumb[]): void {
+    if (!this.breadcrumbLayer) return;
     this.breadcrumbLayer.removeAll();
-    if (points.length < 2) return;
 
-    const polyline = new Polyline({
-      paths: [points.map((p) => [p.longitude, p.latitude])],
+    if (rawPoints.length < 2) return;
+
+    // Sort chronologically (oldest -> newest) so the gradient fades toward the tail
+    const pts = [...rawPoints].sort(
+      (a, b) => new Date(a.recordedAtUtc).getTime() - new Date(b.recordedAtUtc).getTime()
+    );
+
+    const totalSegments = pts.length - 1;
+    const bucketCount = Math.min(20, totalSegments);
+
+    // Light sky blue (oldest) -> deep royal blue (newest)
+    const startRgb: [number, number, number] = [147, 197, 253];
+    const endRgb: [number, number, number] = [29, 78, 216];
+
+    for (let b = 0; b < bucketCount; b++) {
+      const startIdx = Math.floor((b * totalSegments) / bucketCount);
+      const endIdx = Math.floor(((b + 1) * totalSegments) / bucketCount);
+      if (endIdx <= startIdx) continue;
+
+      const t = bucketCount === 1 ? 1 : b / (bucketCount - 1);
+      const r = Math.round(startRgb[0] + (endRgb[0] - startRgb[0]) * t);
+      const g = Math.round(startRgb[1] + (endRgb[1] - startRgb[1]) * t);
+      const bl = Math.round(startRgb[2] + (endRgb[2] - startRgb[2]) * t);
+      const alpha = +(0.15 + 0.8 * t).toFixed(2);
+      const width = +(2.5 + 2.0 * t).toFixed(1);
+
+      // Include endIdx vertex so consecutive buckets overlap with zero visual gaps
+      const path = pts.slice(startIdx, endIdx + 1).map((p) => [p.longitude, p.latitude]);
+
+      const segmentGraphic = new Graphic({
+        geometry: new Polyline({ paths: [path] }),
+        symbol: new SimpleLineSymbol({
+          color: [r, g, bl, alpha],
+          width,
+          cap: 'round',
+          join: 'round',
+        }),
+      });
+
+      this.breadcrumbLayer.add(segmentGraphic);
+    }
+
+    // Compute travel bearing from the last distinct movement vector (handles idling duplicate points)
+    const head = pts[pts.length - 1];
+    let prev = pts[pts.length - 2];
+    for (let i = pts.length - 2; i >= 0; i--) {
+      const dLat = head.latitude - pts[i].latitude;
+      const dLon = head.longitude - pts[i].longitude;
+      if (dLat * dLat + dLon * dLon > 1e-10) {
+        prev = pts[i];
+        break;
+      }
+    }
+
+    const dLat = head.latitude - prev.latitude;
+    const dLon = head.longitude - prev.longitude;
+    const hasVector = dLat * dLat + dLon * dLon > 1e-10;
+
+    let bearingDeg = 0;
+    if (hasVector) {
+      const cosLat = Math.cos((head.latitude * Math.PI) / 180);
+      bearingDeg = (Math.atan2(dLon * cosLat, dLat) * (180 / Math.PI) + 360) % 360;
+    } else if (typeof (head as { headingDegrees?: number }).headingDegrees === 'number') {
+      bearingDeg = (head as { headingDegrees?: number }).headingDegrees!;
+    }
+
+    // Offset slightly behind the vehicle dot in screen pixels so the arrow stays visible at any zoom level
+    const bearingRad = (bearingDeg * Math.PI) / 180;
+    const offsetPx = 12;
+    const xoffset = -Math.sin(bearingRad) * offsetPx;
+    const yoffset = -Math.cos(bearingRad) * offsetPx;
+
+    const arrowGraphic = new Graphic({
+      geometry: new Point({
+        longitude: head.longitude,
+        latitude: head.latitude,
+      }),
+      symbol: new SimpleMarkerSymbol({
+        style: 'path',
+        // Vector arrowhead pointing North (0 deg), rotated clockwise by bearingDeg
+        path: 'M 0 -8 L 6 6 L 0 2.5 L -6 6 Z',
+        color: [29, 78, 216, 1],
+        size: 14,
+        angle: bearingDeg,
+        xoffset,
+        yoffset,
+        outline: {
+          color: [255, 255, 255, 0.95],
+          width: 1.2,
+        },
+      }),
     });
 
-    this.breadcrumbLayer.add(
-      new Graphic({
-        geometry: polyline,
-        symbol: new SimpleLineSymbol({
-          color: '#2563eb',
-          width: 3,
-          style: 'solid',
-        }),
-      })
-    );
+    this.breadcrumbLayer.add(arrowGraphic);
   }
 
   private renderDispatchPin(target: { lat: number; lon: number } | null): void {

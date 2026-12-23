@@ -63,27 +63,23 @@ public class TelemetrySimulatorService(
 
             foreach (var v in vehicles)
             {
-                if (v.Status != VehicleStatus.Offline)
+                                if (v.Status != VehicleStatus.Offline)
                 {
                     var (road, isRoadSnapped) = await roadRouteProvider.GetRoadCorridorAsync(v.RouteIndex, ct);
                     int count = road.Count;
-                    int cycleLen = count > 1 ? 2 * (count - 1) : 1;
 
-                    int currentStep = v.WaypointIndex % cycleLen;
-                    int currentTargetIdx = currentStep < count ? currentStep : cycleLen - currentStep;
-                    var currentTarget = road[currentTargetIdx];
-                    double distToTarget = Math.Sqrt(
-                        Math.Pow(currentTarget.Lat - v.Latitude, 2) +
-                        Math.Pow(currentTarget.Lon - v.Longitude, 2));
+                    // Snap onto the road loop only once after startup (never re-snap mid-segment)
+                    bool needsInitialSnap =
+                        (isRoadSnapped && !_snappedVehicleIds.Contains(v.Id)) ||
+                        v.WaypointIndex < 0 ||
+                        v.WaypointIndex >= count;
 
-                    // Force-snap each vehicle onto the actual road polyline once OSRM geometry is ready
-                    bool needsSnap = (isRoadSnapped && !_snappedVehicleIds.Contains(v.Id)) || distToTarget > 0.0015;
-                    if (needsSnap)
+                    if (needsInitialSnap && count > 0)
                     {
                         int nearestIdx = FindNearestVertexIndex(road, v.Latitude, v.Longitude);
                         v.Latitude = road[nearestIdx].Lat;
                         v.Longitude = road[nearestIdx].Lon;
-                        v.WaypointIndex = (nearestIdx + 1) % cycleLen;
+                        v.WaypointIndex = (nearestIdx + 1) % count;
                         if (isRoadSnapped)
                         {
                             _snappedVehicleIds.Add(v.Id);
@@ -94,18 +90,17 @@ public class TelemetrySimulatorService(
                     {
                         v.SpeedKmh = Math.Clamp(v.SpeedKmh + _rng.Next(-5, 7), 40, 105);
 
-                        // Advance along dense road vertices; 3x visual speed multiplier keeps demo movement clearly visible
+                        // Advance strictly forward around the one-way closed road loop (zero U-turns)
                         const double tickSeconds = 3.0;
                         const double demoSpeedMultiplier = 3.0;
                         double travelKm = (v.SpeedKmh * (tickSeconds / 3600.0)) * demoSpeedMultiplier;
                         double remainingDeg = travelKm / 111.0;
 
                         int guard = 0;
-                        while (remainingDeg > 1e-6 && guard++ < 60)
+                        while (remainingDeg > 1e-6 && guard++ < 80)
                         {
-                            int stepIdx = v.WaypointIndex % cycleLen;
-                            int actualIdx = stepIdx < count ? stepIdx : cycleLen - stepIdx;
-                            var target = road[actualIdx];
+                            int targetIdx = v.WaypointIndex % count;
+                            var target = road[targetIdx];
 
                             double dLat = target.Lat - v.Latitude;
                             double dLon = target.Lon - v.Longitude;
@@ -113,7 +108,7 @@ public class TelemetrySimulatorService(
 
                             if (segDist < 1e-7)
                             {
-                                v.WaypointIndex = (v.WaypointIndex + 1) % cycleLen;
+                                v.WaypointIndex = (v.WaypointIndex + 1) % count;
                                 continue;
                             }
 
@@ -126,7 +121,7 @@ public class TelemetrySimulatorService(
                                 v.Latitude = target.Lat;
                                 v.Longitude = target.Lon;
                                 remainingDeg -= segDist;
-                                v.WaypointIndex = (v.WaypointIndex + 1) % cycleLen;
+                                v.WaypointIndex = (v.WaypointIndex + 1) % count;
                             }
                             else
                             {
@@ -140,6 +135,7 @@ public class TelemetrySimulatorService(
                         v.OdometerKm += 1;
                         v.FuelOrBatteryPercent = Math.Max(12, Math.Round(v.FuelOrBatteryPercent - 0.08, 1));
                     }
+
 
                     // Respect recent manual status changes before random Moving <-> Idling flips
                     if (!stateCoordinator.IsManualOverrideActive(v.Id) && _rng.Next(100) < 4)

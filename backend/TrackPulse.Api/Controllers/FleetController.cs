@@ -52,13 +52,13 @@ public class FleetController(
     }
 
     [HttpGet("vehicles/{id:int}/breadcrumbs")]
-    public async Task<ActionResult> GetBreadcrumbs(int id, [FromQuery] int limit = 30)
+    public async Task<ActionResult> GetBreadcrumbs(int id, [FromQuery] int limit = 200)
     {
         var points = await db.TelemetryPoints
             .AsNoTracking()
             .Where(t => t.VehicleId == id)
             .OrderByDescending(t => t.RecordedAtUtc)
-            .Take(Math.Clamp(limit, 5, 100))
+            .Take(Math.Clamp(limit, 1, 500))
             .OrderBy(t => t.RecordedAtUtc)
             .Select(t => new { t.Latitude, t.Longitude, t.SpeedKmh, t.RecordedAtUtc })
             .ToListAsync();
