@@ -302,3 +302,4 @@
 /Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api.Tests/obj/Debug/net10.0/TrackPulse.Api.Tests.pdb
 /Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api.Tests/obj/Debug/net10.0/TrackPulse.Api.Tests.genruntimeconfig.cache
 /Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api.Tests/obj/Debug/net10.0/ref/TrackPulse.Api.Tests.dll
+/Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api.Tests/bin/Debug/net10.0/Data/calgary-roads-loops.json
