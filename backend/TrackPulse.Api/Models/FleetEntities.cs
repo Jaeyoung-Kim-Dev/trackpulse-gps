@@ -177,3 +177,15 @@ public record AiTriageResultDto(
 );
 
 public record UpdateVehicleStatusRequest(VehicleStatus Status);
+
+public record CreateVehicleRequest(
+    string AssetCode,
+    string Name,
+    string DriverName,
+    string FuelType,
+    int RouteIndex = 0,
+    VehicleStatus Status = VehicleStatus.Moving,
+    double FuelOrBatteryPercent = 100,
+    int OdometerKm = 0
+);
+

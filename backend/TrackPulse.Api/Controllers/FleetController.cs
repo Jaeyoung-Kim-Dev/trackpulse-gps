@@ -15,7 +15,8 @@ public class FleetController(
     GeoDispatchService geoService,
     IFleetAiTriageService aiTriageService,
     IHubContext<FleetHub> hubContext,
-    FleetStateCoordinator stateCoordinator) : ControllerBase
+    FleetStateCoordinator stateCoordinator,
+    CalgaryRoadRouteProvider roadRouteProvider) : ControllerBase
 {
     [HttpGet("vehicles")]
     public async Task<ActionResult<List<VehicleDto>>> GetVehicles(
@@ -51,6 +52,105 @@ public class FleetController(
         return Ok(result);
     }
 
+    [HttpPost("vehicles")]
+    public async Task<ActionResult<VehicleDto>> CreateVehicle(
+        [FromBody] CreateVehicleRequest request,
+        CancellationToken ct)
+    {
+        var assetCode = request.AssetCode?.Trim().ToUpperInvariant();
+        var name = request.Name?.Trim();
+        var driverName = request.DriverName?.Trim();
+        var fuelType = string.IsNullOrWhiteSpace(request.FuelType) ? "EV" : request.FuelType.Trim();
+
+        if (string.IsNullOrWhiteSpace(assetCode) ||
+            string.IsNullOrWhiteSpace(name) ||
+            string.IsNullOrWhiteSpace(driverName))
+        {
+            return BadRequest(new { message = "Asset code, vehicle name, and driver name are required." });
+        }
+
+        // Prevent creating a vehicle directly in Alerting state without an active alert
+        var initialStatus = request.Status == VehicleStatus.Alerting
+            ? VehicleStatus.Idling
+            : request.Status;
+
+        await stateCoordinator.Lock.WaitAsync(ct);
+        try
+        {
+            bool exists = await db.Vehicles
+                .AnyAsync(v => v.AssetCode.ToUpper() == assetCode, ct);
+
+            if (exists)
+            {
+                return Conflict(new { message = $"Asset code '{assetCode}' already exists." });
+            }
+
+            int routeCount = Math.Max(1, CalgaryRoutes.Corridors.Length);
+            int safeRouteIndex = Math.Abs(request.RouteIndex) % routeCount;
+            var (road, _) = await roadRouteProvider.GetRoadCorridorAsync(safeRouteIndex, ct);
+
+            // Spawn directly on a road vertex along the chosen Calgary loop
+            int startIdx = road.Count > 1 ? Random.Shared.Next(road.Count) : 0;
+            int nextIdx = road.Count > 1 ? (startIdx + 1) % road.Count : 0;
+            var spawn = road.Count > 0 ? road[startIdx] : new RoadPoint(51.0486, -114.0708);
+
+            var now = DateTime.UtcNow;
+            var vehicle = new Vehicle
+            {
+                AssetCode = assetCode,
+                Name = name,
+                DriverName = driverName,
+                FuelType = fuelType,
+                RouteIndex = safeRouteIndex,
+                WaypointIndex = nextIdx,
+                Latitude = spawn.Lat,
+                Longitude = spawn.Lon,
+                SpeedKmh = initialStatus == VehicleStatus.Moving ? 55 : 0,
+                HeadingDegrees = 0,
+                FuelOrBatteryPercent = Math.Clamp(Math.Round(request.FuelOrBatteryPercent, 1), 10, 100),
+                OdometerKm = Math.Max(0, request.OdometerKm),
+                Status = initialStatus,
+                LastSeenUtc = now
+            };
+
+            db.Vehicles.Add(vehicle);
+            await db.SaveChangesAsync(ct);
+
+            // Seed an initial telemetry point so the gradient trail appears immediately on the next tick
+            db.TelemetryPoints.Add(new TelemetryPoint
+            {
+                VehicleId = vehicle.Id,
+                Latitude = vehicle.Latitude,
+                Longitude = vehicle.Longitude,
+                SpeedKmh = vehicle.SpeedKmh,
+                HeadingDegrees = vehicle.HeadingDegrees,
+                RecordedAtUtc = now
+            });
+            await db.SaveChangesAsync(ct);
+
+            // Protect the chosen initial status briefly from random Moving <-> Idling flips
+            stateCoordinator.MarkManualOverride(vehicle.Id, TimeSpan.FromSeconds(30));
+
+            var dto = new VehicleDto(
+                vehicle.Id, vehicle.AssetCode, vehicle.Name, vehicle.DriverName, vehicle.FuelType,
+                Math.Round(vehicle.Latitude, 5), Math.Round(vehicle.Longitude, 5),
+                Math.Round(vehicle.SpeedKmh, 1), vehicle.HeadingDegrees,
+                vehicle.FuelOrBatteryPercent, vehicle.OdometerKm,
+                vehicle.Status, vehicle.LastSeenUtc,
+                0,
+                100
+            );
+
+            await hubContext.Clients.All.SendAsync("VehicleCreated", dto, ct);
+
+            return CreatedAtAction(nameof(GetVehicles), new { id = vehicle.Id }, dto);
+        }
+        finally
+        {
+            stateCoordinator.Lock.Release();
+        }
+    }
+    
     [HttpGet("vehicles/{id:int}/breadcrumbs")]
     public async Task<ActionResult> GetBreadcrumbs(int id, [FromQuery] int limit = 200)
     {
