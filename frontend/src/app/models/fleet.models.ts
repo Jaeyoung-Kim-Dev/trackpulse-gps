@@ -75,3 +75,14 @@ export interface AiTriageResultDto {
   sourceEvents: string[];
   generatedAtUtc: string;
 }
+
+export interface CreateVehicleRequest {
+  assetCode: string;
+  name: string;
+  driverName: string;
+  fuelType: 'EV' | 'Diesel' | 'Gasoline' | 'Hybrid';
+  routeIndex: number;
+  status: Exclude<VehicleStatus, 'Alerting'>;
+  fuelOrBatteryPercent: number;
+  odometerKm: number;
+}

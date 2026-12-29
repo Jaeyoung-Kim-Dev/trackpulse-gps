@@ -13,6 +13,7 @@ export class FleetSignalRService {
   readonly alertCreated$ = new Subject<AlertDto>();
   readonly alertUpdated$ = new Subject<AlertDto>();
   readonly alertsBatchUpdated$ = new Subject<AlertDto[]>();
+  readonly vehicleCreated$ = new Subject<VehicleDto>();
   readonly vehicleUpdated$ = new Subject<VehicleDto>();
   readonly reconnected$ = new Subject<void>();
 
@@ -39,6 +40,10 @@ export class FleetSignalRService {
 
     this.connection.on('AlertsBatchUpdated', (alerts: AlertDto[]) => {
       this.alertsBatchUpdated$.next(alerts);
+    });
+
+    this.connection.on('VehicleCreated', (vehicle: VehicleDto) => {
+      this.vehicleCreated$.next(vehicle);
     });
 
     this.connection.on('VehicleUpdated', (vehicle: VehicleDto) => {
