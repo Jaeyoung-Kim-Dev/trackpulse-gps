@@ -32,6 +32,7 @@ describe('LiveOpsComponent', () => {
   const alertCreated$ = new Subject<AlertDto>();
   const alertUpdated$ = new Subject<AlertDto>();
   const alertsBatchUpdated$ = new Subject<AlertDto[]>();
+  const vehicleCreated$ = new Subject<VehicleDto>();
   const vehicleUpdated$ = new Subject<VehicleDto>();
   const reconnected$ = new Subject<void>();
 
@@ -73,6 +74,7 @@ describe('LiveOpsComponent', () => {
   ];
 
   const apiSpy = jasmine.createSpyObj<FleetApiService>('FleetApiService', [
+    'createVehicle',
     'getVehicles',
     'getAlerts',
     'getGeofences',
@@ -90,6 +92,7 @@ describe('LiveOpsComponent', () => {
     alertCreated$,
     alertUpdated$,
     alertsBatchUpdated$,
+    vehicleCreated$,
     vehicleUpdated$,
     reconnected$,
     start: jasmine.createSpy('start'),
@@ -97,6 +100,7 @@ describe('LiveOpsComponent', () => {
   };
 
   beforeEach(async () => {
+    apiSpy.createVehicle.calls.reset();
     apiSpy.getVehicles.and.returnValue(of(sampleVehicles));
     apiSpy.getAlerts.and.returnValue(of([]));
     apiSpy.getGeofences.and.returnValue(of([]));
@@ -155,5 +159,62 @@ describe('LiveOpsComponent', () => {
 
     expect(component.isVehiclePending(1)).toBeFalse();
     expect(component.vehicles().find((v) => v.id === 1)?.status).toBe('Offline');
+  });
+
+  it('adds a new fleet vehicle, closes the modal, and selects it', () => {
+    const createdVehicle: VehicleDto = {
+      id: 3,
+      assetCode: 'CGY-EV-305',
+      name: 'Ford E-Transit Cargo',
+      driverName: 'Alex Kim',
+      fuelType: 'EV',
+      latitude: 51.05,
+      longitude: -114.07,
+      speedKmh: 55,
+      headingDegrees: 0,
+      fuelOrBatteryPercent: 95,
+      odometerKm: 1200,
+      status: 'Moving',
+      lastSeenUtc: new Date().toISOString(),
+      activeAlertCount: 0,
+      safetyScore: 100,
+    };
+
+    apiSpy.createVehicle.and.returnValue(of(createdVehicle));
+
+    component.openAddVehicleModal();
+    component.newVehicleForm = {
+      assetCode: 'cgy-ev-305',
+      name: 'Ford E-Transit Cargo',
+      driverName: 'Alex Kim',
+      fuelType: 'EV',
+      routeIndex: 1,
+      status: 'Moving',
+      fuelOrBatteryPercent: 95,
+      odometerKm: 1200,
+    };
+
+    component.submitNewVehicle();
+
+    expect(apiSpy.createVehicle).toHaveBeenCalledWith(
+      jasmine.objectContaining({ assetCode: 'CGY-EV-305' })
+    );
+    expect(component.showAddModal()).toBeFalse();
+    expect(component.selectedVehicleId()).toBe(3);
+    expect(component.vehicles().some((v) => v.id === 3)).toBeTrue();
+  });
+
+  it('upserts vehicles broadcast via SignalR VehicleCreated without duplicates', () => {
+    const broadcastVehicle: VehicleDto = {
+      ...sampleVehicles[0],
+      id: 4,
+      assetCode: 'CGY-HYB-401',
+    };
+
+    vehicleCreated$.next(broadcastVehicle);
+    vehicleCreated$.next(broadcastVehicle);
+
+    const matches = component.vehicles().filter((v) => v.id === 4);
+    expect(matches.length).toBe(1);
   });
 });

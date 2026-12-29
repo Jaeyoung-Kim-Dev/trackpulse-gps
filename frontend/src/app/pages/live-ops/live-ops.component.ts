@@ -9,6 +9,7 @@ import {
   AlertDto,
   AlertSeverity,
   AlertStatus,
+  CreateVehicleRequest,
   DispatchCandidateDto,
   GeofenceZone,
   TelemetryBreadcrumb,
@@ -131,6 +132,13 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
         <aside class="panel fleet-panel" aria-label="Fleet vehicles">
           <div class="panel-header">
             <h2>Fleet ({{ filteredVehicles().length }})</h2>
+            <button
+              type="button"
+              class="btn btn-primary btn-xs"
+              (click)="openAddVehicleModal()"
+            >
+              + Add
+            </button>
           </div>
 
           <div class="panel-filters">
@@ -439,6 +447,144 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
           }
         </section>
       }
+
+      <!-- Add Vehicle Modal -->
+      @if (showAddModal()) {
+        <div
+          class="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="add-vehicle-title"
+          (click)="closeAddVehicleModal()"
+        >
+          <div class="modal-card" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+              <h3 id="add-vehicle-title">Add Fleet Vehicle</h3>
+              <button
+                type="button"
+                class="btn btn-secondary btn-xs"
+                (click)="closeAddVehicleModal()"
+              >
+                Close
+              </button>
+            </div>
+
+            @if (addVehicleError(); as addErr) {
+              <div class="modal-error" role="alert">{{ addErr }}</div>
+            }
+
+            <form class="modal-form" (ngSubmit)="submitNewVehicle()">
+              <div class="form-grid">
+                <label class="form-field">
+                  <span>Asset Code *</span>
+                  <input
+                    type="text"
+                    class="input"
+                    name="assetCode"
+                    required
+                    placeholder="e.g. CGY-EV-305"
+                    [(ngModel)]="newVehicleForm.assetCode"
+                  />
+                </label>
+
+                <label class="form-field">
+                  <span>Fuel / Powertrain</span>
+                  <select class="input" name="fuelType" [(ngModel)]="newVehicleForm.fuelType">
+                    <option value="EV">EV</option>
+                    <option value="Diesel">Diesel</option>
+                    <option value="Gasoline">Gasoline</option>
+                    <option value="Hybrid">Hybrid</option>
+                  </select>
+                </label>
+
+                <label class="form-field form-field-full">
+                  <span>Vehicle Model / Name *</span>
+                  <input
+                    type="text"
+                    class="input"
+                    name="name"
+                    required
+                    placeholder="e.g. Ford E-Transit Cargo"
+                    [(ngModel)]="newVehicleForm.name"
+                  />
+                </label>
+
+                <label class="form-field form-field-full">
+                  <span>Driver Name *</span>
+                  <input
+                    type="text"
+                    class="input"
+                    name="driverName"
+                    required
+                    placeholder="e.g. Alex Kim"
+                    [(ngModel)]="newVehicleForm.driverName"
+                  />
+                </label>
+
+                <label class="form-field">
+                  <span>Calgary Route Loop</span>
+                  <select class="input" name="routeIndex" [(ngModel)]="newVehicleForm.routeIndex">
+                    <option [ngValue]="0">Loop #1</option>
+                    <option [ngValue]="1">Loop #2</option>
+                    <option [ngValue]="2">Loop #3</option>
+                    <option [ngValue]="3">Loop #4</option>
+                    <option [ngValue]="4">Loop #5</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>Initial Status</span>
+                  <select class="input" name="status" [(ngModel)]="newVehicleForm.status">
+                    <option value="Moving">Moving</option>
+                    <option value="Idling">Idling</option>
+                    <option value="Offline">Offline</option>
+                  </select>
+                </label>
+
+                <label class="form-field">
+                  <span>Fuel / Battery (%)</span>
+                  <input
+                    type="number"
+                    class="input"
+                    name="fuelOrBatteryPercent"
+                    min="10"
+                    max="100"
+                    [(ngModel)]="newVehicleForm.fuelOrBatteryPercent"
+                  />
+                </label>
+
+                <label class="form-field">
+                  <span>Odometer (km)</span>
+                  <input
+                    type="number"
+                    class="input"
+                    name="odometerKm"
+                    min="0"
+                    [(ngModel)]="newVehicleForm.odometerKm"
+                  />
+                </label>
+              </div>
+
+              <div class="modal-actions">
+                <button
+                  type="button"
+                  class="btn btn-secondary btn-sm"
+                  (click)="closeAddVehicleModal()"
+                >
+                  Cancel
+                </button>
+                <button
+                  type="submit"
+                  class="btn btn-primary btn-sm"
+                  [disabled]="addingVehicle()"
+                >
+                  {{ addingVehicle() ? 'Adding...' : 'Add to Fleet' }}
+                </button>
+              </div>
+            </form>
+          </div>
+        </div>
+      }
     </div>
   `,
 })
@@ -469,6 +615,12 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
   triageLoading = signal(false);
   errorMessage = signal<string | null>(null);
   screenReaderAnnouncement = signal('');
+
+  // Add Vehicle modal state
+  showAddModal = signal(false);
+  addingVehicle = signal(false);
+  addVehicleError = signal<string | null>(null);
+  newVehicleForm: CreateVehicleRequest = this.createEmptyVehicleForm();
 
   // Derived Signals (Angular 20 computed)
   totalCount = computed(() => this.vehicles().length);
@@ -549,6 +701,10 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
     this.signalR.alertsBatchUpdated$.pipe(takeUntilDestroyed()).subscribe((updatedList) => {
       const byId = new Map(updatedList.map((a) => [a.id, a]));
       this.alerts.update((list) => list.map((a) => byId.get(a.id) ?? a));
+    });
+
+    this.signalR.vehicleCreated$.pipe(takeUntilDestroyed()).subscribe((created) => {
+      this.upsertVehicle(created);
     });
 
     this.signalR.vehicleUpdated$.pipe(takeUntilDestroyed()).subscribe((updated) => {
@@ -708,5 +864,78 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
   resetAlertFilters(): void {
     this.alertStatusFilter.set('');
     this.alertSeverityFilter.set('');
+  }
+
+  private createEmptyVehicleForm(): CreateVehicleRequest {
+    return {
+      assetCode: '',
+      name: '',
+      driverName: '',
+      fuelType: 'EV',
+      routeIndex: 0,
+      status: 'Moving',
+      fuelOrBatteryPercent: 95,
+      odometerKm: 1200,
+    };
+  }
+
+  private upsertVehicle(vehicle: VehicleDto): void {
+    this.vehicles.update((list) => {
+      const exists = list.some((v) => v.id === vehicle.id);
+      const next = exists
+        ? list.map((v) => (v.id === vehicle.id ? vehicle : v))
+        : [...list, vehicle];
+      return next.sort((a, b) => a.assetCode.localeCompare(b.assetCode));
+    });
+  }
+
+  openAddVehicleModal(): void {
+    this.newVehicleForm = this.createEmptyVehicleForm();
+    this.addVehicleError.set(null);
+    this.showAddModal.set(true);
+  }
+
+  closeAddVehicleModal(): void {
+    if (this.addingVehicle()) return;
+    this.showAddModal.set(false);
+  }
+
+  submitNewVehicle(): void {
+    if (
+      !this.newVehicleForm.assetCode.trim() ||
+      !this.newVehicleForm.name.trim() ||
+      !this.newVehicleForm.driverName.trim()
+    ) {
+      this.addVehicleError.set('Please fill in Asset Code, Vehicle Name, and Driver Name.');
+      return;
+    }
+
+    this.addingVehicle.set(true);
+    this.addVehicleError.set(null);
+
+    this.api
+      .createVehicle({
+        ...this.newVehicleForm,
+        assetCode: this.newVehicleForm.assetCode.trim().toUpperCase(),
+        name: this.newVehicleForm.name.trim(),
+        driverName: this.newVehicleForm.driverName.trim(),
+      })
+      .pipe(finalize(() => this.addingVehicle.set(false)))
+      .subscribe({
+        next: (created) => {
+          this.upsertVehicle(created);
+          // Clear status filter if it would hide the newly added vehicle
+          if (this.statusFilter() && this.statusFilter() !== created.status) {
+            this.statusFilter.set('');
+          }
+          this.showAddModal.set(false);
+          this.selectVehicle(created.id);
+        },
+        error: (err) => {
+          this.addVehicleError.set(
+            err?.error?.message ?? 'Failed to add vehicle. Please check your inputs.'
+          );
+        },
+      });
   }
 }
