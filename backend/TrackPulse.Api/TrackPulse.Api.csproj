@@ -16,7 +16,7 @@
   </ItemGroup>
 
   <ItemGroup>
-    <Content Include="Data\calgary-roads-loops.json" Condition="Exists('Data\calgary-roads-loops.json')">
+    <Content Update="Data\calgary-roads-loops.json" Condition="Exists('Data\calgary-roads-loops.json')">
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
       <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
     </Content>

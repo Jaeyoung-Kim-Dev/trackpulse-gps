@@ -7,6 +7,7 @@ import {
   AlertDto,
   AlertSeverity,
   AlertStatus,
+  CreateVehicleRequest,
   DispatchCandidateDto,
   GeofenceZone,
   TelemetryBreadcrumb,
@@ -24,6 +25,10 @@ export class FleetApiService {
     if (status) params = params.set('status', status);
     if (search?.trim()) params = params.set('search', search.trim());
     return this.http.get<VehicleDto[]>(`${this.baseUrl}/vehicles`, { params });
+  }
+
+  createVehicle(payload: CreateVehicleRequest): Observable<VehicleDto> {
+    return this.http.post<VehicleDto>(`${this.baseUrl}/vehicles`, payload);
   }
 
   getBreadcrumbs(vehicleId: number, limit = 200): Observable<TelemetryBreadcrumb[]> {
