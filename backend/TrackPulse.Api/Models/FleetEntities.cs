@@ -189,3 +189,12 @@ public record CreateVehicleRequest(
     int OdometerKm = 0
 );
 
+public record UpdateVehicleRequest(
+    string AssetCode,
+    string Name,
+    string DriverName,
+    string FuelType,
+    int? RouteIndex = null,
+    double? FuelOrBatteryPercent = null,
+    int? OdometerKm = null
+);
