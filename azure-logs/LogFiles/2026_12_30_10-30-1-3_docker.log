@@ -1,0 +1,286 @@
+2026-12-30T19:09:31.5009123Z State: Starting, Action: EstablishingSiteNetworks, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: , DetailsLevel: INFO
+2026-12-30T19:09:32.6033783Z State: Starting, Action: StartingSiteContainers, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: , DetailsLevel: INFO
+2026-12-30T19:09:32.6036326Z Container start method called.
+2026-12-30T19:09:32.6080031Z State: Starting, Action: PullingImage, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Pulling image 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:09:32.6084820Z Establishing network.
+2026-12-30T19:09:32.6086450Z Pulling image: appsvc/dotnetcore:10.0_20261209.2.tuxprod.
+2026-12-30T19:09:33.0389636Z Image appsvc/dotnetcore:10.0_20261209.2.tuxprod is pulled from registry 10.1.0.4:13209
+2026-12-30T19:09:33.0390526Z Container is starting.
+2026-12-30T19:09:33.0391590Z State: Starting, Action: MountingVolumes, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Mounting volumes for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:09:33.0392301Z Establishing user namespace if not established already.
+2026-12-30T19:09:33.0393006Z Establishing network if not established already.
+2026-12-30T19:09:33.0393940Z Mounting volumes.
+2026-12-30T19:09:33.0396417Z Nested mountpoint 
+2026-12-30T19:09:33.0457763Z Nested mountpoint volatile/logs
+2026-12-30T19:09:33.0660425Z Nested mountpoint 
+2026-12-30T19:09:33.0861896Z Nested mountpoint 
+2026-12-30T19:09:33.0880595Z Nested mountpoint 
+2026-12-30T19:09:33.0925600Z Nested mountpoint 
+2026-12-30T19:09:33.3560292Z State: Starting, Action: CreatingContainer, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Finished pulling container image and mounting volumes for trackpulse-api-jaeyoung. Allocatinng the rest of the container resources to finish container creation., DetailsLevel: INFO
+2026-12-30T19:09:33.3566539Z Creating container.
+2026-12-30T19:09:33.3567328Z Creating pipes for streaming container io.
+2026-12-30T19:09:33.3568012Z Creating stdout named pipe at /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stdout_88bfdbbf6d034b329ce3c0a8c8fcc81e.
+2026-12-30T19:09:33.3626790Z Successfully created stdout named pipe at: /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stdout_88bfdbbf6d034b329ce3c0a8c8fcc81e.
+2026-12-30T19:09:33.3628475Z Opening named pipe /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stdout_88bfdbbf6d034b329ce3c0a8c8fcc81e for reading in non-blocking mode.
+2026-12-30T19:09:33.3629648Z Successfully opened named pipe: /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stdout_88bfdbbf6d034b329ce3c0a8c8fcc81e.
+2026-12-30T19:09:33.3630443Z Successfully removed non-blocking flag from /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stdout_88bfdbbf6d034b329ce3c0a8c8fcc81e.
+2026-12-30T19:09:33.3631758Z Creating stderr named pipe at /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stderr_f4c6bb52bd774214ac41561b5653e7e4.
+2026-12-30T19:09:33.3632963Z Successfully created stderr named pipe at: /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stderr_f4c6bb52bd774214ac41561b5653e7e4.
+2026-12-30T19:09:33.3633483Z Opening named pipe /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stderr_f4c6bb52bd774214ac41561b5653e7e4 for reading in non-blocking mode.
+2026-12-30T19:09:33.3634248Z Successfully opened named pipe: /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stderr_f4c6bb52bd774214ac41561b5653e7e4.
+2026-12-30T19:09:33.3634846Z Successfully removed non-blocking flag from /podr/container/pipe/1a08c1205786_trackpulse-api-jaeyoung/stderr_f4c6bb52bd774214ac41561b5653e7e4.
+2026-12-30T19:09:33.3640353Z Creating container with image: appsvc/dotnetcore:10.0_20261209.2.tuxprod from registry: 10.1.0.4:13209 and fully qualified image name: 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod
+2026-12-30T19:09:33.9851496Z Starting container: 1a08c1205786_trackpulse-api-jaeyoung.
+2026-12-30T19:09:34.0275467Z Starting watchers and probes.
+2026-12-30T19:09:34.0279220Z Starting metrics collection.
+2026-12-30T19:09:34.0280419Z Container is running.
+2026-12-30T19:09:34.0281401Z State: Starting, Action: CreatingContainer, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:09:34.1393058Z Container start method finished after 1517 ms.
+2026-12-30T19:09:34.1403418Z State: Starting, Action: InitiatingSiteWarmUpProbe, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:09:34.1686199Z State: Starting, Action: WaitingForSiteWarmUpProbeSuccess, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Pinging warmup path to ensure container is ready to receive requests., DetailsLevel: INFO
+2026-12-30T19:10:09.6249159Z Container has finished running with exit code: 134.
+2026-12-30T19:10:09.6259551Z Container is terminating. Grace period: 5 seconds.
+2026-12-30T19:10:09.6269016Z Stop and delete container. Retry count = 0
+2026-12-30T19:10:09.6270372Z Stopping container: 1a08c1205786_trackpulse-api-jaeyoung.
+2026-12-30T19:10:09.6759109Z Deleting container: 1a08c1205786_trackpulse-api-jaeyoung. Retry count = 0
+2026-12-30T19:10:09.8304824Z Container spec TerminationMessagePolicy  path 
+2026-12-30T19:10:09.8316287Z Container is terminated. Total time elapsed: 205 ms.
+2026-12-30T19:10:09.8318258Z Site container: trackpulse-api-jaeyoung terminated during site startup.
+2026-12-30T19:10:09.8448786Z State: Stopping, Action: CancellingStartup, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:09.8883245Z Site startup probe failed after 35.637967 seconds.
+2026-12-30T19:10:09.9923870Z State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:09.9983191Z Failed to start site. Revert by stopping site.
+2026-12-30T19:10:09.9996318Z State: Stopping, Action: StoppingSite, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:10.0046662Z State: Stopping, Action: StoppingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:10.0048443Z Site: trackpulse-api-jaeyoung stopped.
+2026-12-30T19:10:10.0088644Z State: Stopping, Action: UnmountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:10.1398968Z State: Stopping, Action: StoppingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:10.2787835Z State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:10:10 (UTC), DetailsLevel: ERR
+2026-12-30T19:10:10.8921722Z State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:10:10 (UTC), DetailsLevel: ERR
+2026-12-30T19:10:19.0067886Z State: Starting, Action: EstablishingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:10:10 (UTC), DetailsLevel: ERR
+2026-12-30T19:10:20.3638845Z State: Starting, Action: StartingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:10:10 (UTC), DetailsLevel: ERR
+2026-12-30T19:10:20.3639604Z Container start method called.
+2026-12-30T19:10:20.3640132Z State: Starting, Action: PullingImage, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Pulling image 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:10:20.3640783Z Establishing network.
+2026-12-30T19:10:20.3641427Z Pulling image: appsvc/dotnetcore:10.0_20261209.2.tuxprod.
+2026-12-30T19:10:21.2516268Z Container is starting.
+2026-12-30T19:10:21.2517089Z State: Starting, Action: MountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Mounting volumes for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:10:21.2517759Z Establishing user namespace if not established already.
+2026-12-30T19:10:21.2518358Z Establishing network if not established already.
+2026-12-30T19:10:21.2519172Z Mounting volumes.
+2026-12-30T19:10:21.2520440Z Nested mountpoint 
+2026-12-30T19:10:21.2676847Z Nested mountpoint volatile/logs
+2026-12-30T19:10:21.2751340Z Nested mountpoint 
+2026-12-30T19:10:21.2757296Z Nested mountpoint 
+2026-12-30T19:10:21.2760847Z Nested mountpoint 
+2026-12-30T19:10:21.2770607Z Nested mountpoint 
+2026-12-30T19:10:21.5348001Z State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Finished pulling container image and mounting volumes for trackpulse-api-jaeyoung. Allocatinng the rest of the container resources to finish container creation., DetailsLevel: INFO
+2026-12-30T19:10:21.5348940Z Creating container.
+2026-12-30T19:10:21.5349974Z Creating pipes for streaming container io.
+2026-12-30T19:10:21.5351968Z Creating stdout named pipe at /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stdout_3ecf2954edfd4df4915672436c5e16ad.
+2026-12-30T19:10:21.5353787Z Successfully created stdout named pipe at: /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stdout_3ecf2954edfd4df4915672436c5e16ad.
+2026-12-30T19:10:21.5376645Z Opening named pipe /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stdout_3ecf2954edfd4df4915672436c5e16ad for reading in non-blocking mode.
+2026-12-30T19:10:21.5377899Z Successfully opened named pipe: /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stdout_3ecf2954edfd4df4915672436c5e16ad.
+2026-12-30T19:10:21.5378447Z Successfully removed non-blocking flag from /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stdout_3ecf2954edfd4df4915672436c5e16ad.
+2026-12-30T19:10:21.5379901Z Creating stderr named pipe at /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stderr_40dad9ea1bb74abba55c7b7f2fdb8f63.
+2026-12-30T19:10:21.5380930Z Successfully created stderr named pipe at: /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stderr_40dad9ea1bb74abba55c7b7f2fdb8f63.
+2026-12-30T19:10:21.5381385Z Opening named pipe /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stderr_40dad9ea1bb74abba55c7b7f2fdb8f63 for reading in non-blocking mode.
+2026-12-30T19:10:21.5382195Z Successfully opened named pipe: /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stderr_40dad9ea1bb74abba55c7b7f2fdb8f63.
+2026-12-30T19:10:21.5382705Z Successfully removed non-blocking flag from /podr/container/pipe/d02a8f153b85_trackpulse-api-jaeyoung/stderr_40dad9ea1bb74abba55c7b7f2fdb8f63.
+2026-12-30T19:10:21.5383649Z Creating container with image: appsvc/dotnetcore:10.0_20261209.2.tuxprod from registry: 10.1.0.4:13209 and fully qualified image name: 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod
+2026-12-30T19:10:22.3322830Z Starting container: d02a8f153b85_trackpulse-api-jaeyoung.
+2026-12-30T19:10:22.3680880Z Starting watchers and probes.
+2026-12-30T19:10:22.3686104Z Starting metrics collection.
+2026-12-30T19:10:22.3687319Z Container is running.
+2026-12-30T19:10:22.3728967Z State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:10:22.4722880Z Container start method finished after 2108 ms.
+2026-12-30T19:10:22.4724698Z State: Starting, Action: InitiatingSiteWarmUpProbe, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:10:22.4724978Z State: Starting, Action: WaitingForSiteWarmUpProbeSuccess, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Pinging warmup path to ensure container is ready to receive requests., DetailsLevel: INFO
+2026-12-30T19:10:55.1382542Z Container has finished running with exit code: 134.
+2026-12-30T19:10:55.1383729Z Container is terminating. Grace period: 5 seconds.
+2026-12-30T19:10:55.1492647Z Stop and delete container. Retry count = 0
+2026-12-30T19:10:55.1494494Z Stopping container: d02a8f153b85_trackpulse-api-jaeyoung.
+2026-12-30T19:10:55.2759934Z Deleting container: d02a8f153b85_trackpulse-api-jaeyoung. Retry count = 0
+2026-12-30T19:10:55.3916815Z Container spec TerminationMessagePolicy  path 
+2026-12-30T19:10:55.3918185Z Container is terminated. Total time elapsed: 253 ms.
+2026-12-30T19:10:55.3918984Z Site container: trackpulse-api-jaeyoung terminated during site startup.
+2026-12-30T19:10:55.4086526Z State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:09, LastErrorDetails: Container exited with exit code 134 during startup after 35.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:55.4243188Z Site startup probe failed after 32.9477254 seconds.
+2026-12-30T19:10:55.5032061Z State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:55.5185658Z Failed to start site. Revert by stopping site.
+2026-12-30T19:10:55.5187034Z State: Stopping, Action: StoppingSite, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:55.5189013Z State: Stopping, Action: StoppingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:55.5189230Z Site: trackpulse-api-jaeyoung stopped.
+2026-12-30T19:10:55.5316825Z State: Stopping, Action: UnmountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:55.6771638Z State: Stopping, Action: StoppingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:10:55.7930058Z Site: trackpulse-api-jaeyoung will be blocked for 1 minutes till 12/30/2026 19:11:55
+2026-12-30T19:10:55.7932054Z State: Blocked, Action: StoppingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site: trackpulse-api-jaeyoung will be blocked for 1 minutes till 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:10:55.8150758Z State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:10:55 (UTC), DetailsLevel: WARN
+2026-12-30T19:10:56.0544632Z State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:10:55 (UTC), DetailsLevel: WARN
+2026-12-30T19:10:56.5557241Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:10:56.5557491Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:10:58.7623376Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:10:58.7623628Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:10:58.9045894Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:10:58.9046854Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:01.1485302Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:01.1493356Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:06.2066080Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:06.2066327Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:11.2546732Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:11.2547038Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:16.8150225Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:16.8150503Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:22.1217145Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:22.1222116Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:27.1808789Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:27.1811445Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:32.2324416Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:32.2324652Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:37.2916756Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:37.2966881Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:42.5025546Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:42.5025803Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:47.5618131Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:47.5619068Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:52.6546070Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:52.6547708Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:11:55.7847981Z Site: trackpulse-api-jaeyoung is unblocked.
+2026-12-30T19:11:57.7809112Z State: Starting, Action: EstablishingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:58.4400553Z State: Starting, Action: StartingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:11:55, DetailsLevel: WARN
+2026-12-30T19:11:58.4401327Z Container start method called.
+2026-12-30T19:11:58.4401909Z State: Starting, Action: PullingImage, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Pulling image 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:11:58.4441239Z Establishing network.
+2026-12-30T19:11:58.4443098Z Pulling image: appsvc/dotnetcore:10.0_20261209.2.tuxprod.
+2026-12-30T19:12:42.4841464Z Image appsvc/dotnetcore:10.0_20261209.2.tuxprod is pulled from registry 10.1.0.4:13209
+2026-12-30T19:12:42.4941037Z Container is starting.
+2026-12-30T19:12:42.5078810Z State: Starting, Action: MountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Mounting volumes for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:12:42.5083451Z Establishing user namespace if not established already.
+2026-12-30T19:12:42.5092242Z Establishing network if not established already.
+2026-12-30T19:12:42.5093533Z Mounting volumes.
+2026-12-30T19:12:42.5096833Z Nested mountpoint 
+2026-12-30T19:12:42.5348693Z Nested mountpoint volatile/logs
+2026-12-30T19:12:42.5582586Z Nested mountpoint 
+2026-12-30T19:12:42.5588101Z Nested mountpoint 
+2026-12-30T19:12:42.5595475Z Nested mountpoint 
+2026-12-30T19:12:42.5801191Z Nested mountpoint 
+2026-12-30T19:12:43.0343446Z State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Finished pulling container image and mounting volumes for trackpulse-api-jaeyoung. Allocatinng the rest of the container resources to finish container creation., DetailsLevel: INFO
+2026-12-30T19:12:43.0344505Z Creating container.
+2026-12-30T19:12:43.0345441Z Creating pipes for streaming container io.
+2026-12-30T19:12:43.0346343Z Creating stdout named pipe at /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stdout_da351fad665a4cd4ab156646d9ace10a.
+2026-12-30T19:12:43.0999686Z Successfully created stdout named pipe at: /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stdout_da351fad665a4cd4ab156646d9ace10a.
+2026-12-30T19:12:43.1000850Z Opening named pipe /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stdout_da351fad665a4cd4ab156646d9ace10a for reading in non-blocking mode.
+2026-12-30T19:12:43.1003286Z Successfully opened named pipe: /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stdout_da351fad665a4cd4ab156646d9ace10a.
+2026-12-30T19:12:43.1004164Z Successfully removed non-blocking flag from /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stdout_da351fad665a4cd4ab156646d9ace10a.
+2026-12-30T19:12:43.1008056Z Creating stderr named pipe at /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stderr_e51a8ebb23db4d40acaec391987ccdcb.
+2026-12-30T19:12:43.1009367Z Successfully created stderr named pipe at: /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stderr_e51a8ebb23db4d40acaec391987ccdcb.
+2026-12-30T19:12:43.1010007Z Opening named pipe /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stderr_e51a8ebb23db4d40acaec391987ccdcb for reading in non-blocking mode.
+2026-12-30T19:12:43.1010941Z Successfully opened named pipe: /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stderr_e51a8ebb23db4d40acaec391987ccdcb.
+2026-12-30T19:12:43.1011730Z Successfully removed non-blocking flag from /podr/container/pipe/41ca6c7b5c4c_trackpulse-api-jaeyoung/stderr_e51a8ebb23db4d40acaec391987ccdcb.
+2026-12-30T19:12:43.1012872Z Creating container with image: appsvc/dotnetcore:10.0_20261209.2.tuxprod from registry: 10.1.0.4:13209 and fully qualified image name: 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod
+2026-12-30T19:12:43.9550783Z Starting container: 41ca6c7b5c4c_trackpulse-api-jaeyoung.
+2026-12-30T19:12:43.9914042Z Starting watchers and probes.
+2026-12-30T19:12:43.9916432Z Starting metrics collection.
+2026-12-30T19:12:43.9924174Z Container is running.
+2026-12-30T19:12:43.9925038Z State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:12:44.0188750Z Container start method finished after 45578 ms.
+2026-12-30T19:12:44.0190416Z State: Starting, Action: InitiatingSiteWarmUpProbe, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:12:44.0190666Z State: Starting, Action: WaitingForSiteWarmUpProbeSuccess, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Pinging warmup path to ensure container is ready to receive requests., DetailsLevel: INFO
+2026-12-30T19:13:16.2319329Z Container has finished running with exit code: 134.
+2026-12-30T19:13:16.2320569Z Container is terminating. Grace period: 5 seconds.
+2026-12-30T19:13:16.2360174Z Stop and delete container. Retry count = 0
+2026-12-30T19:13:16.2360926Z Stopping container: 41ca6c7b5c4c_trackpulse-api-jaeyoung.
+2026-12-30T19:13:16.3339549Z Deleting container: 41ca6c7b5c4c_trackpulse-api-jaeyoung. Retry count = 0
+2026-12-30T19:13:16.5643297Z Container spec TerminationMessagePolicy  path 
+2026-12-30T19:13:16.5704357Z Container is terminated. Total time elapsed: 334 ms.
+2026-12-30T19:13:16.5705463Z Site container: trackpulse-api-jaeyoung terminated during site startup.
+2026-12-30T19:13:16.5706618Z State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:10:55, LastErrorDetails: Container exited with exit code 134 during startup after 33.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:13:16.6036652Z Site startup probe failed after 32.5838169 seconds.
+2026-12-30T19:13:16.8130245Z State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:13:16.8167211Z Failed to start site. Revert by stopping site.
+2026-12-30T19:13:16.8215825Z State: Stopping, Action: StoppingSite, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:13:16.8222075Z State: Stopping, Action: StoppingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:13:16.8222301Z Site: trackpulse-api-jaeyoung stopped.
+2026-12-30T19:13:16.8317628Z State: Stopping, Action: UnmountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:13:17.0546638Z State: Stopping, Action: StoppingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:13:17.2722125Z Site: trackpulse-api-jaeyoung will be blocked for 1 minutes till 12/30/2026 19:14:17
+2026-12-30T19:13:17.2735098Z State: Blocked, Action: StoppingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site: trackpulse-api-jaeyoung will be blocked for 1 minutes till 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:13:17.2738891Z State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:13:17 (UTC), DetailsLevel: WARN
+2026-12-30T19:13:17.8282941Z State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:13:17 (UTC), DetailsLevel: WARN
+2026-12-30T19:13:23.9366615Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:13:23.9366958Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:13:29.0027181Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:13:29.0027449Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:13:34.0651444Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:13:34.0651635Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:13:39.1500607Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:13:39.1500843Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:13:44.2089298Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:13:44.2089579Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:13:49.3223095Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:13:49.3223387Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:13:54.3805307Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:13:54.3805571Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:13:59.5065689Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:13:59.5066595Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:14:04.5590805Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:14:04.5591172Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:14:09.6396421Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:14:09.6397398Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:14:14.7198454Z State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:14:14.7198864Z Start site prohibitted because the site is being blocked.
+2026-12-30T19:14:17.2728364Z Site: trackpulse-api-jaeyoung is unblocked.
+2026-12-30T19:14:19.8368121Z State: Starting, Action: EstablishingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:14:20.5131594Z State: Starting, Action: StartingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:14:17, DetailsLevel: WARN
+2026-12-30T19:14:20.5132567Z Container start method called.
+2026-12-30T19:14:20.5133019Z State: Starting, Action: PullingImage, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Pulling image 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:14:20.5134496Z Establishing network.
+2026-12-30T19:14:20.5136010Z Pulling image: appsvc/dotnetcore:10.0_20261209.2.tuxprod.
+2026-12-30T19:14:20.8747170Z Container is starting.
+2026-12-30T19:14:20.8747998Z State: Starting, Action: MountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Mounting volumes for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:14:20.8748561Z Establishing user namespace if not established already.
+2026-12-30T19:14:20.8749113Z Establishing network if not established already.
+2026-12-30T19:14:20.8752083Z Mounting volumes.
+2026-12-30T19:14:20.8777010Z Nested mountpoint 
+2026-12-30T19:14:20.8818271Z Nested mountpoint volatile/logs
+2026-12-30T19:14:20.9003582Z Nested mountpoint 
+2026-12-30T19:14:20.9098637Z Nested mountpoint 
+2026-12-30T19:14:20.9124571Z Nested mountpoint 
+2026-12-30T19:14:20.9241101Z Nested mountpoint 
+2026-12-30T19:14:21.1791676Z State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Finished pulling container image and mounting volumes for trackpulse-api-jaeyoung. Allocatinng the rest of the container resources to finish container creation., DetailsLevel: INFO
+2026-12-30T19:14:21.1792869Z Creating container.
+2026-12-30T19:14:21.1793428Z Creating pipes for streaming container io.
+2026-12-30T19:14:21.1793977Z Creating stdout named pipe at /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stdout_112eeff1e47a4679898b01da08eeb8a9.
+2026-12-30T19:14:21.1795528Z Successfully created stdout named pipe at: /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stdout_112eeff1e47a4679898b01da08eeb8a9.
+2026-12-30T19:14:21.1796085Z Opening named pipe /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stdout_112eeff1e47a4679898b01da08eeb8a9 for reading in non-blocking mode.
+2026-12-30T19:14:21.1796843Z Successfully opened named pipe: /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stdout_112eeff1e47a4679898b01da08eeb8a9.
+2026-12-30T19:14:21.1797359Z Successfully removed non-blocking flag from /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stdout_112eeff1e47a4679898b01da08eeb8a9.
+2026-12-30T19:14:21.1818614Z Creating stderr named pipe at /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stderr_5ad82f99153d468fad2850a2615dc142.
+2026-12-30T19:14:21.1820406Z Successfully created stderr named pipe at: /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stderr_5ad82f99153d468fad2850a2615dc142.
+2026-12-30T19:14:21.1821633Z Opening named pipe /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stderr_5ad82f99153d468fad2850a2615dc142 for reading in non-blocking mode.
+2026-12-30T19:14:21.1823145Z Successfully opened named pipe: /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stderr_5ad82f99153d468fad2850a2615dc142.
+2026-12-30T19:14:21.1824413Z Successfully removed non-blocking flag from /podr/container/pipe/a81f0911f61d_trackpulse-api-jaeyoung/stderr_5ad82f99153d468fad2850a2615dc142.
+2026-12-30T19:14:21.1830901Z Creating container with image: appsvc/dotnetcore:10.0_20261209.2.tuxprod from registry: 10.1.0.4:13209 and fully qualified image name: 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod
+2026-12-30T19:14:21.5332412Z Starting container: a81f0911f61d_trackpulse-api-jaeyoung.
+2026-12-30T19:14:21.5638424Z Starting watchers and probes.
+2026-12-30T19:14:21.5640296Z Starting metrics collection.
+2026-12-30T19:14:21.5646511Z Container is running.
+2026-12-30T19:14:21.5647922Z State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:14:21.5897165Z Container start method finished after 1076 ms.
+2026-12-30T19:14:21.5898523Z State: Starting, Action: InitiatingSiteWarmUpProbe, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:14:21.5898764Z State: Starting, Action: WaitingForSiteWarmUpProbeSuccess, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Pinging warmup path to ensure container is ready to receive requests., DetailsLevel: INFO
+2026-12-30T19:14:48.9184152Z Container has finished running with exit code: 134.
+2026-12-30T19:14:48.9185165Z Container is terminating. Grace period: 5 seconds.
+2026-12-30T19:14:48.9204896Z Stop and delete container. Retry count = 0
+2026-12-30T19:14:48.9212908Z Stopping container: a81f0911f61d_trackpulse-api-jaeyoung.
+2026-12-30T19:14:48.9738421Z Deleting container: a81f0911f61d_trackpulse-api-jaeyoung. Retry count = 0
+2026-12-30T19:14:49.0915862Z Container spec TerminationMessagePolicy  path 
+2026-12-30T19:14:49.0922688Z Container is terminated. Total time elapsed: 173 ms.
+2026-12-30T19:14:49.0923455Z Site container: trackpulse-api-jaeyoung terminated during site startup.
+2026-12-30T19:14:49.0924122Z State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:13:16, LastErrorDetails: Container exited with exit code 134 during startup after 32.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:14:49.1109495Z Site startup probe failed after 27.5206386 seconds.
+2026-12-30T19:14:49.1812915Z State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:14:49, LastErrorDetails: Container exited with exit code 134 during startup after 27.5s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:14:49.1827346Z Failed to start site. Revert by stopping site.
+2026-12-30T19:14:49.1828914Z State: Stopping, Action: StoppingSite, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:14:49, LastErrorDetails: Container exited with exit code 134 during startup after 27.5s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:14:49.1831695Z State: Stopping, Action: StoppingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:14:49, LastErrorDetails: Container exited with exit code 134 during startup after 27.5s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:14:49.1831869Z Site: trackpulse-api-jaeyoung stopped.

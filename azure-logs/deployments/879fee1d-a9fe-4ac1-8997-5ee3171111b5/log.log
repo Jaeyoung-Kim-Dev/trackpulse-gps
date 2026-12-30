@@ -1,0 +1,173 @@
+2026-12-30T19:09:17.0705954Z,Updating submodules.,9ae7ab4c-d5b8-4d0e-8302-826d1fa5dae6,0
+2026-12-30T19:09:18.3023701Z,Preparing deployment for commit id '879fee1d-a'.,6bd3b8db-d38b-408e-96c6-3be72ae3688b,0
+2026-12-30T19:09:18.6627787Z,PreDeployment: context.CleanOutputPath False,6baedc1e-12da-45f5-b829-da7e0a068cde,0
+2026-12-30T19:09:18.8196253Z,PreDeployment: context.OutputPath /home/site/wwwroot,b62232e1-8853-436d-aa8d-798c402adcb0,0
+2026-12-30T19:09:18.9785383Z,Running build. Project type: OneDeploy,ced14cc3-0fee-49da-a566-5587aeaade49,0
+2026-12-30T19:09:19.0930696Z,Copying the manifest,810b1095-7cd1-46d8-b43f-79c2fa8cb27d,0
+2026-12-30T19:09:19.2501266Z,Running deployment command...,3dfe8877-a107-4d2b-adcc-5e3c6e709af0,0
+	2026-12-30T19:09:19.2714462Z,Command: /opt/Kudu/Scripts/parallel_rsync.sh /tmp/zipdeploy/extracted /home/site/wwwroot 8 /tmp/ False False  ,,0
+	2026-12-30T19:09:19.3901420Z,Run rsync from: /tmp/zipdeploy/extracted/ to: /home/site/wwwroot/ in 8 parallel threads,,0
+	2026-12-30T19:09:19.4282210Z,Delete options: clean=False&comma; use manifest=False&comma; directory to ignore=,,0
+	2026-12-30T19:09:19.4507395Z,Prev manifest = /opt/Kudu/Scripts/firstDeploymentManifest and next /home/site/deployments/879fee1d-a9fe-4ac1-8997-5ee3171111b5/manifest,,0
+	2026-12-30T19:09:19.4808954Z,Cleaning up /tmp//filelist.txt and /tmp//splits,,0
+	2026-12-30T19:09:19.5031091Z,Creating a list of all files at /tmp//filelist.txt,,0
+	2026-12-30T19:09:19.5497527Z,No directory to exclude.,,0
+	2026-12-30T19:09:19.5968584Z,Created /tmp//filelist.txt. Total number of files to be synced = 62.,,0
+	2026-12-30T19:09:19.6521877Z,Created batches from the list of files. Processing 8 files in each thread,,0
+	2026-12-30T19:09:19.6857681Z,Running rsync for filelist /tmp//splits/split.ab from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2026-12-30T19:09:19.7143161Z,Running rsync for filelist /tmp//splits/split.ac from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2026-12-30T19:09:19.7368759Z,Running rsync for filelist /tmp//splits/split.ad from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2026-12-30T19:09:19.7595607Z,Running rsync for filelist /tmp//splits/split.aa from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2026-12-30T19:09:19.7717750Z,Running rsync for filelist /tmp//splits/split.ae from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2026-12-30T19:09:19.8080918Z,Running rsync for filelist /tmp//splits/split.af from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2026-12-30T19:09:19.8351795Z,Running rsync for filelist /tmp//splits/split.ah from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2026-12-30T19:09:19.8807343Z,Running rsync for filelist /tmp//splits/split.ag from /tmp/zipdeploy/extracted/ to /home/site/wwwroot/,,0
+	2026-12-30T19:09:21.1281437Z,,,0
+	2026-12-30T19:09:21.1856274Z,,,0
+	2026-12-30T19:09:21.2187578Z,Number of files: 11 (reg: 8&comma; dir: 3),,0
+	2026-12-30T19:09:21.2605432Z,Number of created files: 11 (reg: 8&comma; dir: 3),,0
+	2026-12-30T19:09:21.3117623Z,Number of deleted files: 0,,0
+	2026-12-30T19:09:21.3909555Z,Number of regular files transferred: 8,,0
+	2026-12-30T19:09:21.4082930Z,Total file size: 1.39M bytes,,0
+	2026-12-30T19:09:21.4197537Z,Total transferred file size: 1.39M bytes,,0
+	2026-12-30T19:09:21.4404047Z,Literal data: 1.39M bytes,,0
+	2026-12-30T19:09:21.4696233Z,Matched data: 0 bytes,,0
+	2026-12-30T19:09:21.4823078Z,File list size: 0,,0
+	2026-12-30T19:09:21.5177320Z,File list generation time: 0.006 seconds,,0
+	2026-12-30T19:09:21.5518340Z,File list transfer time: 0.000 seconds,,0
+	2026-12-30T19:09:21.5954481Z,Total bytes sent: 413.45K,,0
+	2026-12-30T19:09:21.6158409Z,Total bytes received: 177,,0
+	2026-12-30T19:09:21.6709614Z,,,0
+	2026-12-30T19:09:21.6870508Z,sent 413.45K bytes  received 177 bytes  165.45K bytes/sec,,0
+	2026-12-30T19:09:21.7101175Z,total size is 1.39M  speedup is 3.37,,0
+	2026-12-30T19:09:21.7470622Z,Number of files: 9 (reg: 8&comma; dir: 1),,0
+	2026-12-30T19:09:21.7720667Z,Number of created files: 9 (reg: 8&comma; dir: 1),,0
+	2026-12-30T19:09:21.8022358Z,Number of deleted files: 0,,0
+	2026-12-30T19:09:21.8255839Z,Number of regular files transferred: 8,,0
+	2026-12-30T19:09:21.8916025Z,Total file size: 1.77M bytes,,0
+	2026-12-30T19:09:21.9057209Z,Total transferred file size: 1.77M bytes,,0
+	2026-12-30T19:09:21.9219315Z,Literal data: 1.77M bytes,,0
+	2026-12-30T19:09:21.9506193Z,Matched data: 0 bytes,,0
+	2026-12-30T19:09:21.9669599Z,File list size: 0,,0
+	2026-12-30T19:09:21.9953881Z,File list generation time: 0.002 seconds,,0
+	2026-12-30T19:09:22.0263845Z,File list transfer time: 0.000 seconds,,0
+	2026-12-30T19:09:22.0484461Z,Total bytes sent: 1.07M,,0
+	2026-12-30T19:09:22.0797630Z,Total bytes received: 171,,0
+	2026-12-30T19:09:22.1012958Z,,,0
+	2026-12-30T19:09:22.1267469Z,sent 1.07M bytes  received 171 bytes  429.69K bytes/sec,,0
+	2026-12-30T19:09:22.1570312Z,total size is 1.77M  speedup is 1.65,,0
+	2026-12-30T19:09:22.1995078Z,Attempt 1: Rsync for filelist /tmp//splits/split.ac completed with exit code 0,,0
+	2026-12-30T19:09:22.2117710Z,Attempt 1: Rsync for filelist /tmp//splits/split.ab completed with exit code 0,,0
+	2026-12-30T19:09:22.2489432Z,,,0
+	2026-12-30T19:09:22.3072595Z,Number of files: 8 (reg: 6&comma; dir: 2),,0
+	2026-12-30T19:09:22.3284186Z,Number of created files: 8 (reg: 6&comma; dir: 2),,0
+	2026-12-30T19:09:22.3405360Z,Number of deleted files: 0,,0
+	2026-12-30T19:09:22.3556865Z,Number of regular files transferred: 6,,0
+	2026-12-30T19:09:22.3841629Z,Total file size: 2.98M bytes,,0
+	2026-12-30T19:09:22.3956124Z,Total transferred file size: 2.98M bytes,,0
+	2026-12-30T19:09:22.4050858Z,Literal data: 2.98M bytes,,0
+	2026-12-30T19:09:22.4146115Z,Matched data: 0 bytes,,0
+	2026-12-30T19:09:22.4264005Z,File list size: 0,,0
+	2026-12-30T19:09:22.4368762Z,File list generation time: 0.010 seconds,,0
+	2026-12-30T19:09:22.4491104Z,File list transfer time: 0.000 seconds,,0
+	2026-12-30T19:09:22.4699840Z,Total bytes sent: 964.08K,,0
+	2026-12-30T19:09:22.4931903Z,Total bytes received: 136,,0
+	2026-12-30T19:09:22.5246251Z,,,0
+	2026-12-30T19:09:22.5455264Z,sent 964.08K bytes  received 136 bytes  385.69K bytes/sec,,0
+	2026-12-30T19:09:22.5758442Z,total size is 2.98M  speedup is 3.09,,0
+	2026-12-30T19:09:22.5845443Z,Attempt 1: Rsync for filelist /tmp//splits/split.ah completed with exit code 0,,0
+	2026-12-30T19:09:22.5945664Z,,,0
+	2026-12-30T19:09:22.6034005Z,Number of files: 9 (reg: 8&comma; dir: 1),,0
+	2026-12-30T19:09:22.6166306Z,Number of created files: 9 (reg: 8&comma; dir: 1),,0
+	2026-12-30T19:09:22.6256632Z,Number of deleted files: 0,,0
+	2026-12-30T19:09:22.6487960Z,Number of regular files transferred: 8,,0
+	2026-12-30T19:09:22.6794179Z,Total file size: 1.62M bytes,,0
+	2026-12-30T19:09:22.7503004Z,Total transferred file size: 1.62M bytes,,0
+	2026-12-30T19:09:22.7785034Z,Literal data: 1.62M bytes,,0
+	2026-12-30T19:09:22.8087397Z,Matched data: 0 bytes,,0
+	2026-12-30T19:09:22.8327033Z,File list size: 0,,0
+	2026-12-30T19:09:22.8426929Z,File list generation time: 0.006 seconds,,0
+	2026-12-30T19:09:22.8850539Z,File list transfer time: 0.000 seconds,,0
+	2026-12-30T19:09:22.9049648Z,Total bytes sent: 534.48K,,0
+	2026-12-30T19:09:22.9159299Z,Total bytes received: 171,,0
+	2026-12-30T19:09:22.9381897Z,,,0
+	2026-12-30T19:09:22.9505105Z,sent 534.48K bytes  received 171 bytes  213.86K bytes/sec,,0
+	2026-12-30T19:09:22.9840816Z,total size is 1.62M  speedup is 3.03,,0
+	2026-12-30T19:09:23.0309399Z,,,0
+	2026-12-30T19:09:23.0450482Z,Number of files: 10 (reg: 8&comma; dir: 2),,0
+	2026-12-30T19:09:23.0792348Z,Number of created files: 10 (reg: 8&comma; dir: 2),,0
+	2026-12-30T19:09:23.1058998Z,Number of deleted files: 0,,0
+	2026-12-30T19:09:23.1452409Z,Number of regular files transferred: 8,,0
+	2026-12-30T19:09:23.1556337Z,Total file size: 2.43M bytes,,0
+	2026-12-30T19:09:23.1699333Z,Total transferred file size: 2.43M bytes,,0
+	2026-12-30T19:09:23.1875752Z,Literal data: 2.43M bytes,,0
+	2026-12-30T19:09:23.2181096Z,Matched data: 0 bytes,,0
+	2026-12-30T19:09:23.2474795Z,File list size: 0,,0
+	2026-12-30T19:09:23.2574800Z,File list generation time: 0.012 seconds,,0
+	2026-12-30T19:09:23.2716592Z,File list transfer time: 0.000 seconds,,0
+	2026-12-30T19:09:23.2845828Z,Total bytes sent: 772.93K,,0
+	2026-12-30T19:09:23.3057555Z,Total bytes received: 174,,0
+	2026-12-30T19:09:23.3157980Z,,,0
+	2026-12-30T19:09:23.3509541Z,sent 772.93K bytes  received 174 bytes  309.24K bytes/sec,,0
+	2026-12-30T19:09:23.3715177Z,total size is 2.43M  speedup is 3.14,,0
+	2026-12-30T19:09:23.3918603Z,Attempt 1: Rsync for filelist /tmp//splits/split.aa completed with exit code 0,,0
+	2026-12-30T19:09:23.4010361Z,Attempt 1: Rsync for filelist /tmp//splits/split.ad completed with exit code 0,,0
+	2026-12-30T19:09:23.4175436Z,,,0
+	2026-12-30T19:09:23.4380220Z,Number of files: 11 (reg: 8&comma; dir: 3),,0
+	2026-12-30T19:09:23.4575984Z,Number of created files: 11 (reg: 8&comma; dir: 3),,0
+	2026-12-30T19:09:23.4725821Z,Number of deleted files: 0,,0
+	2026-12-30T19:09:23.4838867Z,Number of regular files transferred: 8,,0
+	2026-12-30T19:09:23.4948968Z,Total file size: 4.51M bytes,,0
+	2026-12-30T19:09:23.5028457Z,Total transferred file size: 4.51M bytes,,0
+	2026-12-30T19:09:23.5142251Z,Literal data: 4.51M bytes,,0
+	2026-12-30T19:09:23.5276853Z,Matched data: 0 bytes,,0
+	2026-12-30T19:09:23.5350608Z,File list size: 0,,0
+	2026-12-30T19:09:23.5438537Z,File list generation time: 0.003 seconds,,0
+	2026-12-30T19:09:23.5511655Z,File list transfer time: 0.000 seconds,,0
+	2026-12-30T19:09:23.5740520Z,Total bytes sent: 1.32M,,0
+	2026-12-30T19:09:23.5955364Z,Total bytes received: 177,,0
+	2026-12-30T19:09:23.6060434Z,,,0
+	2026-12-30T19:09:23.6168420Z,sent 1.32M bytes  received 177 bytes  527.37K bytes/sec,,0
+	2026-12-30T19:09:23.6295557Z,total size is 4.51M  speedup is 3.42,,0
+	2026-12-30T19:09:23.6387148Z,Attempt 1: Rsync for filelist /tmp//splits/split.ae completed with exit code 0,,0
+	2026-12-30T19:09:23.6593252Z,,,0
+	2026-12-30T19:09:23.6687407Z,Number of files: 15 (reg: 8&comma; dir: 7),,0
+	2026-12-30T19:09:23.6808341Z,Number of created files: 14 (reg: 8&comma; dir: 6),,0
+	2026-12-30T19:09:23.6956754Z,Number of deleted files: 0,,0
+	2026-12-30T19:09:23.7091305Z,Number of regular files transferred: 8,,0
+	2026-12-30T19:09:23.7221661Z,Total file size: 13.18M bytes,,0
+	2026-12-30T19:09:23.7337312Z,Total transferred file size: 13.18M bytes,,0
+	2026-12-30T19:09:23.7472823Z,Literal data: 13.18M bytes,,0
+	2026-12-30T19:09:23.7583669Z,Matched data: 0 bytes,,0
+	2026-12-30T19:09:23.7805152Z,File list size: 0,,0
+	2026-12-30T19:09:23.8197697Z,File list generation time: 0.017 seconds,,0
+	2026-12-30T19:09:23.8363457Z,File list transfer time: 0.000 seconds,,0
+	2026-12-30T19:09:23.8506405Z,Total bytes sent: 4.32M,,0
+	2026-12-30T19:09:23.8770470Z,Total bytes received: 189,,0
+	2026-12-30T19:09:23.8948639Z,,,0
+	2026-12-30T19:09:23.9168099Z,sent 4.32M bytes  received 189 bytes  1.73M bytes/sec,,0
+	2026-12-30T19:09:23.9303199Z,total size is 13.18M  speedup is 3.05,,0
+	2026-12-30T19:09:23.9418779Z,Attempt 1: Rsync for filelist /tmp//splits/split.af completed with exit code 0,,0
+	2026-12-30T19:09:23.9530793Z,,,0
+	2026-12-30T19:09:23.9644872Z,Number of files: 23 (reg: 8&comma; dir: 15),,0
+	2026-12-30T19:09:23.9733318Z,Number of created files: 23 (reg: 8&comma; dir: 15),,0
+	2026-12-30T19:09:23.9850392Z,Number of deleted files: 0,,0
+	2026-12-30T19:09:23.9954399Z,Number of regular files transferred: 8,,0
+	2026-12-30T19:09:24.0055522Z,Total file size: 57.18M bytes,,0
+	2026-12-30T19:09:24.0168367Z,Total transferred file size: 57.18M bytes,,0
+	2026-12-30T19:09:24.0255753Z,Literal data: 57.18M bytes,,0
+	2026-12-30T19:09:24.0464075Z,Matched data: 0 bytes,,0
+	2026-12-30T19:09:24.0825673Z,File list size: 0,,0
+	2026-12-30T19:09:24.0968184Z,File list generation time: 0.025 seconds,,0
+	2026-12-30T19:09:24.1071013Z,File list transfer time: 0.000 seconds,,0
+	2026-12-30T19:09:24.1253028Z,Total bytes sent: 17.79M,,0
+	2026-12-30T19:09:24.1349599Z,Total bytes received: 213,,0
+	2026-12-30T19:09:24.1453201Z,,,0
+	2026-12-30T19:09:24.1527415Z,sent 17.79M bytes  received 213 bytes  3.95M bytes/sec,,0
+	2026-12-30T19:09:24.1705966Z,total size is 57.18M  speedup is 3.21,,0
+	2026-12-30T19:09:24.1839272Z,Attempt 1: Rsync for filelist /tmp//splits/split.ag completed with exit code 0,,0
+	2026-12-30T19:09:24.1950916Z,Completed successfully in 4 seconds,,0
+2026-12-30T19:09:24.3216293Z,Build completed succesfully.,645990f3-a99c-4390-81d2-1ea8a5da4ead,0
+2026-12-30T19:09:24.4364366Z,Running post deployment command(s)...,44795918-5a18-489d-b988-6937540479a5,0
+2026-12-30T19:09:24.5472338Z,Triggering container recycle for OneDeploy by adding/updating restartTrigger.txt to the site root path,29bd9f27-6a2d-4037-bd13-dda0ee632d9c,0
+2026-12-30T19:09:24.9868776Z,Deployment successful. deployer = OneDeploy deploymentPath = OneDeploy,afc70eaa-0243-4777-8887-f804da9515d9,0

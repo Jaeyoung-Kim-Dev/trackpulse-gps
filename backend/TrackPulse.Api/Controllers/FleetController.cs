@@ -151,6 +151,134 @@ public class FleetController(
         }
     }
     
+        [HttpPut("vehicles/{id:int}")]
+    public async Task<ActionResult<VehicleDto>> UpdateVehicle(
+        int id,
+        [FromBody] UpdateVehicleRequest request,
+        CancellationToken ct)
+    {
+        var assetCode = request.AssetCode?.Trim().ToUpperInvariant();
+        var name = request.Name?.Trim();
+        var driverName = request.DriverName?.Trim();
+        var fuelType = string.IsNullOrWhiteSpace(request.FuelType) ? "EV" : request.FuelType.Trim();
+
+        if (string.IsNullOrWhiteSpace(assetCode) ||
+            string.IsNullOrWhiteSpace(name) ||
+            string.IsNullOrWhiteSpace(driverName))
+        {
+            return BadRequest(new { message = "Asset code, vehicle name, and driver name are required." });
+        }
+
+        await stateCoordinator.Lock.WaitAsync(ct);
+        try
+        {
+            var vehicle = await db.Vehicles
+                .Include(v => v.Alerts)
+                .FirstOrDefaultAsync(v => v.Id == id, ct);
+
+            if (vehicle is null)
+                return NotFound(new { message = "Vehicle not found." });
+
+            bool duplicateCode = await db.Vehicles
+                .AnyAsync(v => v.Id != id && v.AssetCode.ToUpper() == assetCode, ct);
+
+            if (duplicateCode)
+                return Conflict(new { message = $"Asset code '{assetCode}' already exists." });
+
+            vehicle.AssetCode = assetCode;
+            vehicle.Name = name;
+            vehicle.DriverName = driverName;
+            vehicle.FuelType = fuelType;
+
+            if (request.FuelOrBatteryPercent.HasValue)
+            {
+                vehicle.FuelOrBatteryPercent = Math.Clamp(Math.Round(request.FuelOrBatteryPercent.Value, 1), 10, 100);
+            }
+
+            if (request.OdometerKm.HasValue)
+            {
+                vehicle.OdometerKm = Math.Max(0, request.OdometerKm.Value);
+            }
+
+            // Reassign to a new Calgary road loop only when explicitly changed
+            if (request.RouteIndex.HasValue)
+            {
+                int routeCount = Math.Max(1, CalgaryRoutes.Corridors.Length);
+                int safeRouteIndex = Math.Abs(request.RouteIndex.Value) % routeCount;
+
+                if (safeRouteIndex != vehicle.RouteIndex)
+                {
+                    var (road, _) = await roadRouteProvider.GetRoadCorridorAsync(safeRouteIndex, ct);
+                    int startIdx = road.Count > 1 ? Random.Shared.Next(road.Count) : 0;
+                    int nextIdx = road.Count > 1 ? (startIdx + 1) % road.Count : 0;
+                    var spawn = road.Count > 0 ? road[startIdx] : new RoadPoint(51.0486, -114.0708);
+
+                    vehicle.RouteIndex = safeRouteIndex;
+                    vehicle.WaypointIndex = nextIdx;
+                    vehicle.Latitude = spawn.Lat;
+                    vehicle.Longitude = spawn.Lon;
+                }
+            }
+
+            vehicle.LastSeenUtc = DateTime.UtcNow;
+            await db.SaveChangesAsync(ct);
+
+            var dto = new VehicleDto(
+                vehicle.Id, vehicle.AssetCode, vehicle.Name, vehicle.DriverName, vehicle.FuelType,
+                Math.Round(vehicle.Latitude, 5), Math.Round(vehicle.Longitude, 5),
+                Math.Round(vehicle.SpeedKmh, 1), vehicle.HeadingDegrees,
+                vehicle.FuelOrBatteryPercent, vehicle.OdometerKm,
+                vehicle.Status, vehicle.LastSeenUtc,
+                vehicle.Alerts.Count(a => a.Status != AlertStatus.Resolved),
+                geoService.CalculateDriverSafetyScore(vehicle.Alerts)
+            );
+
+            await hubContext.Clients.All.SendAsync("VehicleUpdated", dto, ct);
+
+            return Ok(dto);
+        }
+        finally
+        {
+            stateCoordinator.Lock.Release();
+        }
+    }
+
+    [HttpDelete("vehicles/{id:int}")]
+    public async Task<IActionResult> DeleteVehicle(int id, CancellationToken ct)
+    {
+        await stateCoordinator.Lock.WaitAsync(ct);
+        try
+        {
+            var vehicle = await db.Vehicles.FirstOrDefaultAsync(v => v.Id == id, ct);
+            if (vehicle is null)
+                return NotFound(new { message = "Vehicle not found." });
+
+            // Explicitly delete dependent records before decommissioning the asset
+            var telemetryPoints = await db.TelemetryPoints
+                .Where(t => t.VehicleId == id)
+                .ToListAsync(ct);
+            var alerts = await db.Alerts
+                .Where(a => a.VehicleId == id)
+                .ToListAsync(ct);
+
+            if (telemetryPoints.Count > 0)
+                db.TelemetryPoints.RemoveRange(telemetryPoints);
+            if (alerts.Count > 0)
+                db.Alerts.RemoveRange(alerts);
+
+            db.Vehicles.Remove(vehicle);
+            await db.SaveChangesAsync(ct);
+
+            await hubContext.Clients.All.SendAsync("VehicleDeleted", id, ct);
+
+            return NoContent();
+        }
+        finally
+        {
+            stateCoordinator.Lock.Release();
+        }
+    }
+
     [HttpGet("vehicles/{id:int}/breadcrumbs")]
     public async Task<ActionResult> GetBreadcrumbs(int id, [FromQuery] int limit = 200)
     {
