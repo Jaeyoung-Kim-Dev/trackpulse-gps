@@ -1,0 +1,77 @@
+2026-12-30T19:33:17.8904887Z    _____                               
+2026-12-30T19:33:17.8906143Z   /  _  \ __________ _________   ____  
+2026-12-30T19:33:17.8906187Z  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2026-12-30T19:33:17.8906203Z /    |    \/    /|  |  /|  | \/\  ___/ 
+2026-12-30T19:33:17.8906217Z \____|__  /_____ \____/ |__|    \___  >
+2026-12-30T19:33:17.8906235Z         \/      \/                  \/ 
+2026-12-30T19:33:17.8906270Z A P P   S E R V I C E   O N   L I N U X
+2026-12-30T19:33:17.8906287Z 
+2026-12-30T19:33:17.8906310Z Documentation       : http://aka.ms/webapp-linux
+2026-12-30T19:33:17.8906328Z Dotnet quickstart   : https://aka.ms/dotnet-qs
+2026-12-30T19:33:17.8906344Z ASP .NETCore Version: 10.0.16
+2026-12-30T19:33:17.8906359Z Instance Name       : lw1sdlwk0000RG
+2026-12-30T19:33:17.8906378Z Instance Id         : 2ddfe000eff0bb6d5bb720dd46b4fad2eb66dc2e98028de27fd84bd7a2d9b486
+2026-12-30T19:33:17.8906400Z 
+2026-12-30T19:33:17.8906416Z Note: Any data outside '/home' is not persisted
+2026-12-30T19:33:27.5387688Z  * Starting OpenBSD Secure Shell server sshd
+2026-12-30T19:33:27.7890921Z    ...done.
+2026-12-30T19:33:27.8498809Z WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2026-12-30T19:33:27.9982894Z Updating certificates in /etc/ssl/certs...
+2026-12-30T19:33:49.1917336Z rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-ECC.pem
+2026-12-30T19:33:49.1925165Z rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-RSA.pem
+2026-12-30T19:33:49.4435154Z rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-12-30T19:33:49.4727934Z 4 added, 0 removed; done.
+2026-12-30T19:33:49.4733882Z Running hooks in /etc/ca-certificates/update.d...
+2026-12-30T19:33:49.4824217Z done.
+2026-12-30T19:33:49.5028529Z CA certificates copied and updated successfully.
+2026-12-30T19:33:49.6444244Z  * Starting periodic command scheduler cron
+2026-12-30T19:33:49.6733653Z    ...done.
+2026-12-30T19:33:49.7234820Z Running oryx create-script -appPath /home/site/wwwroot -output /opt/startup/startup.sh -defaultAppFilePath /defaulthome/hostingstart/hostingstart.dll     -bindPort 8080 -bindPort2 '' -userStartupCommand '' 
+2026-12-30T19:33:49.9732987Z Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2026-12-30T19:33:49.9737534Z Could not find operation ID in manifest. Generating an operation id...
+2026-12-30T19:33:49.9743729Z Build Operation ID: 88e4b97e-e4eb-405f-829d-9348a1562dab
+2026-12-30T19:33:50.4527902Z 
+2026-12-30T19:33:50.4533551Z Agent extension 
+2026-12-30T19:33:50.4537708Z Before if loop >> DotNet Runtime 
+2026-12-30T19:33:50.5114897Z DotNet Runtime 10.0Writing output script to '/opt/startup/startup.sh'
+2026-12-30T19:33:50.5818879Z Trying to find the startup DLL name...
+2026-12-30T19:33:50.5824502Z Found the startup D name: TrackPulse.Api.dll
+2026-12-30T19:33:50.5829256Z Running the command: dotnet "TrackPulse.Api.dll"
+2026-12-30T19:34:13.2485578Z Unhandled exception. Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+2026-12-30T19:34:13.2486033Z  ---> System.Net.Sockets.SocketException (99): Cannot assign requested address [::1]:1434
+2026-12-30T19:34:13.2486067Z    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle.Connect(String serverName, Int32 port, TimeoutTimer timeout, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo)
+2026-12-30T19:34:13.2486100Z    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle..ctor(String serverName, Int32 port, TimeoutTimer timeout, Boolean parallel, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo, Boolean tlsFirst, String hostNameInCertificate, String serverCertificateFilename)
+2026-12-30T19:34:13.2486194Z    at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+2026-12-30T19:34:13.2486218Z    at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+2026-12-30T19:34:13.2486243Z    at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, TimeoutTimer timeout, SqlConnectionString connectionOptions, Boolean withFailover)
+2026-12-30T19:34:13.2486265Z    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+2026-12-30T19:34:13.2486308Z    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+2026-12-30T19:34:13.2486334Z    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+2026-12-30T19:34:13.2486368Z    at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+2026-12-30T19:34:13.2486395Z    at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+2026-12-30T19:34:13.2486431Z    at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+2026-12-30T19:34:13.2486500Z    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:34:13.2486525Z    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:34:13.2486551Z    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+2026-12-30T19:34:13.2486579Z    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+2026-12-30T19:34:13.2486609Z --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2486631Z    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2486811Z    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2486842Z    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+2026-12-30T19:34:13.2486864Z    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:34:13.2486881Z --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2486901Z    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:34:13.2486919Z --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2486939Z    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:34:13.2486966Z --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2486985Z    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+2026-12-30T19:34:13.2487003Z --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2487025Z    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2487049Z    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2487080Z    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2487168Z    at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2487193Z    at Program.<Main>$(String[] args) in /Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api/Program.cs:line 69
+2026-12-30T19:34:13.2487210Z    at Program.<Main>(String[] args)
+2026-12-30T19:34:13.2487238Z ClientConnectionId:00000000-0000-0000-0000-000000000000
+2026-12-30T19:34:13.2867011Z Error Number:10049,State:0,Class:20
+2026-12-30T19:34:17.3506888Z /opt/startup/startup.sh: line 20:  1880 Aborted                 (core dumped) dotnet "TrackPulse.Api.dll"

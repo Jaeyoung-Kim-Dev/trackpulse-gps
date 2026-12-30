@@ -1,0 +1,608 @@
+========== New Cold Start Attempt (2026-12-30T19:25:36.6938682+00:00) ==========
+2026-12-30T19:25:36.6938682+00:00 ContainerStatus: State: Starting, Action: EstablishingSiteNetworks, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: , DetailsLevel: INFO
+2026-12-30T19:25:40.6087826+00:00 ContainerStatus: State: Starting, Action: StartingSiteContainers, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: , DetailsLevel: INFO
+2026-12-30T19:25:40.6092210+00:00 ContainerStatus: Container start method called.
+2026-12-30T19:25:40.6190873+00:00 ContainerStatus: State: Starting, Action: PullingImage, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Pulling image 10.1.0.5:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:25:40.6192097+00:00 ContainerStatus: Establishing network.
+2026-12-30T19:25:40.6192786+00:00 ContainerStatus: Pulling image: appsvc/dotnetcore:10.0_20261209.2.tuxprod.
+2026-12-30T19:25:41.3775199+00:00 ContainerStatus: Image appsvc/dotnetcore:10.0_20261209.2.tuxprod is pulled from registry 10.1.0.5:13209
+2026-12-30T19:25:41.3777323+00:00 ContainerStatus: Container is starting.
+2026-12-30T19:25:41.3873659+00:00 ContainerStatus: State: Starting, Action: MountingVolumes, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Mounting volumes for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:25:41.3875119+00:00 ContainerStatus: Establishing user namespace if not established already.
+2026-12-30T19:25:41.3875867+00:00 ContainerStatus: Establishing network if not established already.
+2026-12-30T19:25:41.3881822+00:00 ContainerStatus: Mounting volumes.
+2026-12-30T19:25:41.3889315+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:25:41.4496320+00:00 ContainerStatus: Nested mountpoint volatile/logs
+2026-12-30T19:25:41.4677871+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:25:41.6780912+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:25:41.7078505+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:25:41.7284478+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:25:42.8352786+00:00 ContainerStatus: State: Starting, Action: CreatingContainer, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Finished pulling container image and mounting volumes for trackpulse-api-jaeyoung. Allocatinng the rest of the container resources to finish container creation., DetailsLevel: INFO
+2026-12-30T19:25:42.8353556+00:00 ContainerStatus: Creating container.
+2026-12-30T19:25:42.8355266+00:00 ContainerStatus: Creating pipes for streaming container io.
+2026-12-30T19:25:42.8355804+00:00 ContainerStatus: Creating stdout named pipe at /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stdout_e598527133b84b68b1332e1732e49e07.
+2026-12-30T19:25:42.8357072+00:00 ContainerStatus: Successfully created stdout named pipe at: /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stdout_e598527133b84b68b1332e1732e49e07.
+2026-12-30T19:25:42.8357508+00:00 ContainerStatus: Opening named pipe /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stdout_e598527133b84b68b1332e1732e49e07 for reading in non-blocking mode.
+2026-12-30T19:25:42.8358057+00:00 ContainerStatus: Successfully opened named pipe: /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stdout_e598527133b84b68b1332e1732e49e07.
+2026-12-30T19:25:42.8358496+00:00 ContainerStatus: Successfully removed non-blocking flag from /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stdout_e598527133b84b68b1332e1732e49e07.
+2026-12-30T19:25:42.8371810+00:00 ContainerStatus: Creating stderr named pipe at /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stderr_302ac85638bc40a2ae41ffe876df6315.
+2026-12-30T19:25:42.8373633+00:00 ContainerStatus: Successfully created stderr named pipe at: /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stderr_302ac85638bc40a2ae41ffe876df6315.
+2026-12-30T19:25:42.8559864+00:00 ContainerStatus: Opening named pipe /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stderr_302ac85638bc40a2ae41ffe876df6315 for reading in non-blocking mode.
+2026-12-30T19:25:42.8561826+00:00 ContainerStatus: Successfully opened named pipe: /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stderr_302ac85638bc40a2ae41ffe876df6315.
+2026-12-30T19:25:42.8562984+00:00 ContainerStatus: Successfully removed non-blocking flag from /podr/container/pipe/d5594d7095b7_trackpulse-api-jaeyoung/stderr_302ac85638bc40a2ae41ffe876df6315.
+2026-12-30T19:25:42.8564752+00:00 ContainerStatus: Creating container with image: appsvc/dotnetcore:10.0_20261209.2.tuxprod from registry: 10.1.0.5:13209 and fully qualified image name: 10.1.0.5:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod
+2026-12-30T19:25:44.8174591+00:00 ContainerStatus: Starting container: d5594d7095b7_trackpulse-api-jaeyoung.
+2026-12-30T19:25:45.0851391+00:00 ContainerStatus: Starting watchers and probes.
+2026-12-30T19:25:45.0854118+00:00 ContainerStatus: Starting metrics collection.
+2026-12-30T19:25:45.0949405+00:00 ContainerStatus: Container is running.
+2026-12-30T19:25:45.0952547+00:00 ContainerStatus: State: Starting, Action: CreatingContainer, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:25:45.3668666+00:00 ContainerStatus: Container start method finished after 4757 ms.
+2026-12-30T19:25:45.3671307+00:00 ContainerStatus: State: Starting, Action: InitiatingSiteWarmUpProbe, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:25:45.4270490+00:00 ContainerStatus: State: Starting, Action: WaitingForSiteWarmUpProbeSuccess, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Pinging warmup path to ensure container is ready to receive requests., DetailsLevel: INFO
+2026-12-30T19:25:46.1258698+00:00 ContainerStream:    _____                               
+2026-12-30T19:25:46.1262636+00:00 ContainerStream:   /  _  \ __________ _________   ____  
+2026-12-30T19:25:46.1262752+00:00 ContainerStream:  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2026-12-30T19:25:46.1262792+00:00 ContainerStream: /    |    \/    /|  |  /|  | \/\  ___/ 
+2026-12-30T19:25:46.1262843+00:00 ContainerStream: \____|__  /_____ \____/ |__|    \___  >
+2026-12-30T19:25:46.1262887+00:00 ContainerStream:         \/      \/                  \/ 
+2026-12-30T19:25:46.1262917+00:00 ContainerStream: A P P   S E R V I C E   O N   L I N U X
+2026-12-30T19:25:46.1262936+00:00 ContainerStream: 
+2026-12-30T19:25:46.1262980+00:00 ContainerStream: Documentation       : http://aka.ms/webapp-linux
+2026-12-30T19:25:46.1263030+00:00 ContainerStream: Dotnet quickstart   : https://aka.ms/dotnet-qs
+2026-12-30T19:25:46.1263057+00:00 ContainerStream: ASP .NETCore Version: 10.0.16
+2026-12-30T19:25:46.1263093+00:00 ContainerStream: Instance Name       : lw1sdlwk0000RG
+2026-12-30T19:25:46.1263141+00:00 ContainerStream: Instance Id         : 2ddfe000eff0bb6d5bb720dd46b4fad2eb66dc2e98028de27fd84bd7a2d9b486
+2026-12-30T19:25:46.1263160+00:00 ContainerStream: 
+2026-12-30T19:25:46.1263190+00:00 ContainerStream: Note: Any data outside '/home' is not persisted
+2026-12-30T19:25:59.5028869+00:00 ContainerStream:  * Starting OpenBSD Secure Shell server sshd
+2026-12-30T19:25:59.7750269+00:00 ContainerStream:    ...done.
+2026-12-30T19:25:59.8140749+00:00 ContainerStream: WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2026-12-30T19:26:00.3723654+00:00 ContainerStream: Updating certificates in /etc/ssl/certs...
+2026-12-30T19:26:41.7794968+00:00 ContainerStream: rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-ECC.pem
+2026-12-30T19:26:41.8785036+00:00 ContainerStream: rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-RSA.pem
+2026-12-30T19:26:44.8794025+00:00 ContainerStream: rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-12-30T19:26:45.1299915+00:00 ContainerStream: 4 added, 0 removed; done.
+2026-12-30T19:26:45.1674932+00:00 ContainerStream: Running hooks in /etc/ca-certificates/update.d...
+2026-12-30T19:26:45.3278555+00:00 ContainerStream: done.
+2026-12-30T19:26:45.5175938+00:00 ContainerStream: CA certificates copied and updated successfully.
+2026-12-30T19:26:46.2774448+00:00 ContainerStream:  * Starting periodic command scheduler cron
+2026-12-30T19:26:46.4478406+00:00 ContainerStream:    ...done.
+2026-12-30T19:26:46.4493298+00:00 ContainerStream: Running oryx create-script -appPath /home/site/wwwroot -output /opt/startup/startup.sh -defaultAppFilePath /defaulthome/hostingstart/hostingstart.dll     -bindPort 8080 -bindPort2 '' -userStartupCommand '' 
+2026-12-30T19:26:47.0084324+00:00 ContainerStream: Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2026-12-30T19:26:47.0084759+00:00 ContainerStream: Could not find operation ID in manifest. Generating an operation id...
+2026-12-30T19:26:47.0084853+00:00 ContainerStream: Build Operation ID: 42e69e82-5007-4f8a-8a18-659c7a015ce4
+2026-12-30T19:26:48.4088049+00:00 ContainerStream: 
+2026-12-30T19:26:48.4177125+00:00 ContainerStream: Agent extension 
+2026-12-30T19:26:48.4178210+00:00 ContainerStream: Before if loop >> DotNet Runtime 
+2026-12-30T19:26:48.5269368+00:00 ContainerStream: DotNet Runtime 10.0Writing output script to '/opt/startup/startup.sh'
+2026-12-30T19:26:48.6268033+00:00 ContainerStream: Trying to find the startup DLL name...
+2026-12-30T19:26:48.6269465+00:00 ContainerStream: Found the startup D name: TrackPulse.Api.dll
+2026-12-30T19:26:48.6269733+00:00 ContainerStream: Running the command: dotnet "TrackPulse.Api.dll"
+2026-12-30T19:27:35.5978910+00:00 ContainerStream: Unhandled exception. Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+2026-12-30T19:27:35.5979298+00:00 ContainerStream:  ---> System.Net.Sockets.SocketException (99): Cannot assign requested address [::1]:1434
+2026-12-30T19:27:35.5979326+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle.Connect(String serverName, Int32 port, TimeoutTimer timeout, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo)
+2026-12-30T19:27:35.5979355+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle..ctor(String serverName, Int32 port, TimeoutTimer timeout, Boolean parallel, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo, Boolean tlsFirst, String hostNameInCertificate, String serverCertificateFilename)
+2026-12-30T19:27:35.5979393+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+2026-12-30T19:27:35.5979414+00:00 ContainerStream:    at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+2026-12-30T19:27:35.5985071+00:00 ContainerStream:    at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, TimeoutTimer timeout, SqlConnectionString connectionOptions, Boolean withFailover)
+2026-12-30T19:27:35.5985146+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+2026-12-30T19:27:35.5985184+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+2026-12-30T19:27:35.5985230+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+2026-12-30T19:27:35.5985270+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+2026-12-30T19:27:35.5985296+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+2026-12-30T19:27:35.5985332+00:00 ContainerStream:    at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+2026-12-30T19:27:35.5985353+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:27:35.5985374+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:27:35.5985400+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+2026-12-30T19:27:35.5985431+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+2026-12-30T19:27:35.5985483+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:27:35.5985508+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:27:35.5985672+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:27:35.5985703+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+2026-12-30T19:27:35.5985723+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:27:35.5985739+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:27:35.5985759+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:27:35.5985774+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:27:35.5985792+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:27:35.5985815+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:27:35.5985833+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+2026-12-30T19:27:35.5985849+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:27:35.5985870+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:27:35.5985891+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:27:35.5985921+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+2026-12-30T19:27:35.5985957+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+2026-12-30T19:27:35.5985981+00:00 ContainerStream:    at Program.<Main>$(String[] args) in /Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api/Program.cs:line 69
+2026-12-30T19:27:35.5986000+00:00 ContainerStream:    at Program.<Main>(String[] args)
+2026-12-30T19:27:35.5986017+00:00 ContainerStream: ClientConnectionId:00000000-0000-0000-0000-000000000000
+2026-12-30T19:27:35.5986041+00:00 ContainerStream: Error Number:10049,State:0,Class:20
+2026-12-30T19:27:46.6540229+00:00 ContainerStream: /opt/startup/startup.sh: line 20:  1879 Aborted                 (core dumped) dotnet "TrackPulse.Api.dll"
+2026-12-30T19:27:47.0715544+00:00 ContainerStatus: Container has finished running with exit code: 134.
+2026-12-30T19:27:47.0939870+00:00 ContainerStatus: Container is terminating. Grace period: 5 seconds.
+2026-12-30T19:27:47.1930749+00:00 ContainerStatus: Stop and delete container. Retry count = 0
+2026-12-30T19:27:47.2334815+00:00 ContainerStatus: Stopping container: d5594d7095b7_trackpulse-api-jaeyoung.
+2026-12-30T19:27:47.4018971+00:00 ContainerStatus: Deleting container: d5594d7095b7_trackpulse-api-jaeyoung. Retry count = 0
+2026-12-30T19:27:47.9122375+00:00 ContainerStatus: Container spec TerminationMessagePolicy  path 
+2026-12-30T19:27:47.9321468+00:00 ContainerStatus: Container is terminated. Total time elapsed: 820 ms.
+2026-12-30T19:27:47.9325564+00:00 ContainerStatus: Site container: trackpulse-api-jaeyoung terminated during site startup.
+2026-12-30T19:27:47.9518408+00:00 ContainerStatus: State: Stopping, Action: CancellingStartup, LastError: , LastErrorTimestamp: 01/01/0001 00:00:00, LastErrorDetails: , Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:27:48.1422743+00:00 ContainerStatus: Site startup probe failed after 122.4666461 seconds.
+2026-12-30T19:27:48.6120724+00:00 ContainerStatus: State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:27:48.6333070+00:00 ContainerStatus: Failed to start site. Revert by stopping site.
+2026-12-30T19:27:48.7016130+00:00 ContainerStatus: State: Stopping, Action: StoppingSite, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:27:48.7123828+00:00 ContainerStatus: State: Stopping, Action: StoppingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:27:48.7130565+00:00 ContainerStatus: Site: trackpulse-api-jaeyoung stopped.
+========== New Cold Start Attempt (2026-12-30T19:27:48.8022072+00:00) ==========
+2026-12-30T19:27:48.8022072+00:00 ContainerStatus: State: Stopping, Action: UnmountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:27:49.3027341+00:00 ContainerStatus: State: Stopping, Action: StoppingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:27:49.6405881+00:00 ContainerStatus: State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:27:49 (UTC), DetailsLevel: ERR
+2026-12-30T19:27:51.2718548+00:00 ContainerStatus: State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:27:49 (UTC), DetailsLevel: ERR
+2026-12-30T19:27:51.6709420+00:00 ContainerStatus: State: Starting, Action: EstablishingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:27:49 (UTC), DetailsLevel: ERR
+2026-12-30T19:27:53.1496331+00:00 ContainerStatus: State: Starting, Action: StartingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:27:49 (UTC), DetailsLevel: ERR
+2026-12-30T19:27:53.1497678+00:00 ContainerStatus: Container start method called.
+2026-12-30T19:27:53.1498118+00:00 ContainerStatus: State: Starting, Action: PullingImage, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Pulling image 10.1.0.5:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:27:53.1498408+00:00 ContainerStatus: Establishing network.
+2026-12-30T19:27:53.1498909+00:00 ContainerStatus: Pulling image: appsvc/dotnetcore:10.0_20261209.2.tuxprod.
+2026-12-30T19:27:53.7701300+00:00 ContainerStatus: Container is starting.
+2026-12-30T19:27:53.7703398+00:00 ContainerStatus: State: Starting, Action: MountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Mounting volumes for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:27:53.7705286+00:00 ContainerStatus: Establishing user namespace if not established already.
+2026-12-30T19:27:53.7706561+00:00 ContainerStatus: Establishing network if not established already.
+2026-12-30T19:27:53.7707592+00:00 ContainerStatus: Mounting volumes.
+2026-12-30T19:27:53.7714020+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:27:53.7981044+00:00 ContainerStatus: Nested mountpoint volatile/logs
+2026-12-30T19:27:53.8873075+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:27:53.8879322+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:27:53.8970883+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:27:53.9076162+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:27:54.6999820+00:00 ContainerStatus: State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Finished pulling container image and mounting volumes for trackpulse-api-jaeyoung. Allocatinng the rest of the container resources to finish container creation., DetailsLevel: INFO
+2026-12-30T19:27:54.7000472+00:00 ContainerStatus: Creating container.
+2026-12-30T19:27:54.7000960+00:00 ContainerStatus: Creating pipes for streaming container io.
+2026-12-30T19:27:54.7001396+00:00 ContainerStatus: Creating stdout named pipe at /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stdout_2411d54334894b62a211619f9ee82fa7.
+2026-12-30T19:27:54.7078981+00:00 ContainerStatus: Successfully created stdout named pipe at: /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stdout_2411d54334894b62a211619f9ee82fa7.
+2026-12-30T19:27:54.7079323+00:00 ContainerStatus: Opening named pipe /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stdout_2411d54334894b62a211619f9ee82fa7 for reading in non-blocking mode.
+2026-12-30T19:27:54.7079656+00:00 ContainerStatus: Successfully opened named pipe: /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stdout_2411d54334894b62a211619f9ee82fa7.
+2026-12-30T19:27:54.7079933+00:00 ContainerStatus: Successfully removed non-blocking flag from /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stdout_2411d54334894b62a211619f9ee82fa7.
+2026-12-30T19:27:54.7080427+00:00 ContainerStatus: Creating stderr named pipe at /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stderr_01f318880921474db4fad587a09d0987.
+2026-12-30T19:27:54.7080955+00:00 ContainerStatus: Successfully created stderr named pipe at: /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stderr_01f318880921474db4fad587a09d0987.
+2026-12-30T19:27:54.7081199+00:00 ContainerStatus: Opening named pipe /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stderr_01f318880921474db4fad587a09d0987 for reading in non-blocking mode.
+2026-12-30T19:27:54.7081481+00:00 ContainerStatus: Successfully opened named pipe: /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stderr_01f318880921474db4fad587a09d0987.
+2026-12-30T19:27:54.7081721+00:00 ContainerStatus: Successfully removed non-blocking flag from /podr/container/pipe/0d65faa1559b_trackpulse-api-jaeyoung/stderr_01f318880921474db4fad587a09d0987.
+2026-12-30T19:27:54.7082207+00:00 ContainerStatus: Creating container with image: appsvc/dotnetcore:10.0_20261209.2.tuxprod from registry: 10.1.0.5:13209 and fully qualified image name: 10.1.0.5:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod
+2026-12-30T19:27:55.8180306+00:00 ContainerStatus: Starting container: 0d65faa1559b_trackpulse-api-jaeyoung.
+2026-12-30T19:27:55.9086037+00:00 ContainerStatus: Starting watchers and probes.
+2026-12-30T19:27:55.9087873+00:00 ContainerStatus: Starting metrics collection.
+2026-12-30T19:27:55.9088401+00:00 ContainerStatus: Container is running.
+2026-12-30T19:27:55.9089024+00:00 ContainerStatus: State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:27:56.1289972+00:00 ContainerStatus: Container start method finished after 2979 ms.
+2026-12-30T19:27:56.1291298+00:00 ContainerStatus: State: Starting, Action: InitiatingSiteWarmUpProbe, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:27:56.1291631+00:00 ContainerStatus: State: Starting, Action: WaitingForSiteWarmUpProbeSuccess, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Pinging warmup path to ensure container is ready to receive requests., DetailsLevel: INFO
+2026-12-30T19:27:56.3187121+00:00 ContainerStream:    _____                               
+2026-12-30T19:27:56.3187385+00:00 ContainerStream:   /  _  \ __________ _________   ____  
+2026-12-30T19:27:56.3187400+00:00 ContainerStream:  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2026-12-30T19:27:56.3187414+00:00 ContainerStream: /    |    \/    /|  |  /|  | \/\  ___/ 
+2026-12-30T19:27:56.3187429+00:00 ContainerStream: \____|__  /_____ \____/ |__|    \___  >
+2026-12-30T19:27:56.3187487+00:00 ContainerStream:         \/      \/                  \/ 
+2026-12-30T19:27:56.3187499+00:00 ContainerStream: A P P   S E R V I C E   O N   L I N U X
+2026-12-30T19:27:56.3187509+00:00 ContainerStream: 
+2026-12-30T19:27:56.3187523+00:00 ContainerStream: Documentation       : http://aka.ms/webapp-linux
+2026-12-30T19:27:56.3187535+00:00 ContainerStream: Dotnet quickstart   : https://aka.ms/dotnet-qs
+2026-12-30T19:27:56.3187547+00:00 ContainerStream: ASP .NETCore Version: 10.0.16
+2026-12-30T19:27:56.3187559+00:00 ContainerStream: Instance Name       : lw1sdlwk0000RG
+2026-12-30T19:27:56.3187574+00:00 ContainerStream: Instance Id         : 2ddfe000eff0bb6d5bb720dd46b4fad2eb66dc2e98028de27fd84bd7a2d9b486
+2026-12-30T19:27:56.3187583+00:00 ContainerStream: 
+2026-12-30T19:27:56.3187597+00:00 ContainerStream: Note: Any data outside '/home' is not persisted
+2026-12-30T19:28:00.8885392+00:00 ContainerStream:  * Starting OpenBSD Secure Shell server sshd
+2026-12-30T19:28:00.9701106+00:00 ContainerStream:    ...done.
+2026-12-30T19:28:01.0272129+00:00 ContainerStream: WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2026-12-30T19:28:01.1673508+00:00 ContainerStream: Updating certificates in /etc/ssl/certs...
+2026-12-30T19:28:26.5643836+00:00 ContainerStream: rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-ECC.pem
+2026-12-30T19:28:26.5653733+00:00 ContainerStream: rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-RSA.pem
+2026-12-30T19:28:27.6730814+00:00 ContainerStream: rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-12-30T19:28:27.7033854+00:00 ContainerStream: 4 added, 0 removed; done.
+2026-12-30T19:28:27.7034023+00:00 ContainerStream: Running hooks in /etc/ca-certificates/update.d...
+2026-12-30T19:28:27.8337443+00:00 ContainerStream: done.
+2026-12-30T19:28:27.8732103+00:00 ContainerStream: CA certificates copied and updated successfully.
+2026-12-30T19:28:28.0335221+00:00 ContainerStream:  * Starting periodic command scheduler cron
+2026-12-30T19:28:28.0460430+00:00 ContainerStream:    ...done.
+2026-12-30T19:28:28.0635527+00:00 ContainerStream: Running oryx create-script -appPath /home/site/wwwroot -output /opt/startup/startup.sh -defaultAppFilePath /defaulthome/hostingstart/hostingstart.dll     -bindPort 8080 -bindPort2 '' -userStartupCommand '' 
+2026-12-30T19:28:28.4345428+00:00 ContainerStream: Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2026-12-30T19:28:28.4352077+00:00 ContainerStream: Could not find operation ID in manifest. Generating an operation id...
+2026-12-30T19:28:28.4532646+00:00 ContainerStream: Build Operation ID: ffe31594-348e-4a89-9743-eb3deda925b3
+2026-12-30T19:28:29.0441760+00:00 ContainerStream: 
+2026-12-30T19:28:29.0447102+00:00 ContainerStream: Agent extension 
+2026-12-30T19:28:29.0450945+00:00 ContainerStream: Before if loop >> DotNet Runtime 
+2026-12-30T19:28:29.1355204+00:00 ContainerStream: DotNet Runtime 10.0Writing output script to '/opt/startup/startup.sh'
+2026-12-30T19:28:29.2434832+00:00 ContainerStream: Trying to find the startup DLL name...
+2026-12-30T19:28:29.2435140+00:00 ContainerStream: Found the startup D name: TrackPulse.Api.dll
+2026-12-30T19:28:29.2435158+00:00 ContainerStream: Running the command: dotnet "TrackPulse.Api.dll"
+2026-12-30T19:29:00.4408338+00:00 ContainerStream: Unhandled exception. Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+2026-12-30T19:29:00.4408594+00:00 ContainerStream:  ---> System.Net.Sockets.SocketException (99): Cannot assign requested address [::1]:1434
+2026-12-30T19:29:00.4408619+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle.Connect(String serverName, Int32 port, TimeoutTimer timeout, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo)
+2026-12-30T19:29:00.4408644+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle..ctor(String serverName, Int32 port, TimeoutTimer timeout, Boolean parallel, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo, Boolean tlsFirst, String hostNameInCertificate, String serverCertificateFilename)
+2026-12-30T19:29:00.4408661+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+2026-12-30T19:29:00.4408679+00:00 ContainerStream:    at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+2026-12-30T19:29:00.4408699+00:00 ContainerStream:    at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, TimeoutTimer timeout, SqlConnectionString connectionOptions, Boolean withFailover)
+2026-12-30T19:29:00.4408719+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+2026-12-30T19:29:00.4408759+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+2026-12-30T19:29:00.4408781+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+2026-12-30T19:29:00.4408812+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+2026-12-30T19:29:00.4408835+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+2026-12-30T19:29:00.4408856+00:00 ContainerStream:    at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+2026-12-30T19:29:00.4408875+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:29:00.4408893+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:29:00.4408915+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+2026-12-30T19:29:00.4408940+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+2026-12-30T19:29:00.4408954+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:29:00.4408972+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:29:00.4409160+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:29:00.4409179+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+2026-12-30T19:29:00.4409196+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:29:00.4409208+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:29:00.4409223+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:29:00.4409235+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:29:00.4409252+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:29:00.4409278+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:29:00.4409295+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+2026-12-30T19:29:00.4409307+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:29:00.4409326+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:29:00.4409345+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:29:00.4409363+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+2026-12-30T19:29:00.4409380+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+2026-12-30T19:29:00.4409397+00:00 ContainerStream:    at Program.<Main>$(String[] args) in /Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api/Program.cs:line 69
+2026-12-30T19:29:00.4409408+00:00 ContainerStream:    at Program.<Main>(String[] args)
+2026-12-30T19:29:00.4409422+00:00 ContainerStream: ClientConnectionId:00000000-0000-0000-0000-000000000000
+2026-12-30T19:29:00.4686750+00:00 ContainerStream: Error Number:10049,State:0,Class:20
+2026-12-30T19:29:06.8067812+00:00 ContainerStream: /opt/startup/startup.sh: line 20:  1880 Aborted                 (core dumped) dotnet "TrackPulse.Api.dll"
+2026-12-30T19:29:07.2440868+00:00 ContainerStatus: Container has finished running with exit code: 134.
+2026-12-30T19:29:07.2444043+00:00 ContainerStatus: Container is terminating. Grace period: 5 seconds.
+2026-12-30T19:29:07.2753489+00:00 ContainerStatus: Stop and delete container. Retry count = 0
+2026-12-30T19:29:07.2754499+00:00 ContainerStatus: Stopping container: 0d65faa1559b_trackpulse-api-jaeyoung.
+2026-12-30T19:29:07.4443939+00:00 ContainerStatus: Deleting container: 0d65faa1559b_trackpulse-api-jaeyoung. Retry count = 0
+2026-12-30T19:29:07.8633053+00:00 ContainerStatus: Container spec TerminationMessagePolicy  path 
+2026-12-30T19:29:07.8644825+00:00 ContainerStatus: Container is terminated. Total time elapsed: 618 ms.
+2026-12-30T19:29:07.8645422+00:00 ContainerStatus: Site container: trackpulse-api-jaeyoung terminated during site startup.
+2026-12-30T19:29:07.9123063+00:00 ContainerStatus: State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:27:48, LastErrorDetails: Container exited with exit code 134 during startup after 122.8s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:29:07.9524535+00:00 ContainerStatus: Site startup probe failed after 71.8224297 seconds.
+2026-12-30T19:29:08.1924282+00:00 ContainerStatus: State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:29:08.2040142+00:00 ContainerStatus: Failed to start site. Revert by stopping site.
+2026-12-30T19:29:08.2043632+00:00 ContainerStatus: State: Stopping, Action: StoppingSite, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:29:08.2046017+00:00 ContainerStatus: State: Stopping, Action: StoppingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:29:08.2046182+00:00 ContainerStatus: Site: trackpulse-api-jaeyoung stopped.
+========== New Cold Start Attempt (2026-12-30T19:29:08.2530330+00:00) ==========
+2026-12-30T19:29:08.2530330+00:00 ContainerStatus: State: Stopping, Action: UnmountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:29:08.6722386+00:00 ContainerStatus: State: Stopping, Action: StoppingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:29:09.2119892+00:00 ContainerStatus: Site: trackpulse-api-jaeyoung will be blocked for 1 minutes till 12/30/2026 19:30:09
+2026-12-30T19:29:09.2122539+00:00 ContainerStatus: State: Blocked, Action: StoppingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site: trackpulse-api-jaeyoung will be blocked for 1 minutes till 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:09.2934826+00:00 ContainerStatus: State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:29:09 (UTC), DetailsLevel: WARN
+2026-12-30T19:29:10.5902162+00:00 ContainerStatus: State: Stopped, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site stopped at 12/30/2026 19:29:09 (UTC), DetailsLevel: WARN
+2026-12-30T19:29:13.7337700+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:13.7338613+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:13.9916081+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:13.9916416+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:15.7492419+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:15.7493285+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:20.2773400+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:20.2773566+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:20.6455808+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:20.6455987+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:20.9669146+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:20.9669318+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:21.3774774+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:21.3774935+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:21.5986613+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:21.5986762+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:22.2378428+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:22.2378659+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:22.5087868+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:22.5187965+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:22.8763351+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:22.8763518+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:23.0188121+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:23.0188332+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:23.3960772+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:23.3961109+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:23.6160527+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:23.6182041+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:23.9966999+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:23.9967374+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:24.2855428+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:24.2855608+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:24.9371981+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:24.9372320+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:25.2163898+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:25.2164233+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:25.8655033+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:25.8657861+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:26.1647867+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:26.1648063+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:26.5358325+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:26.5367301+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:26.7652207+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:26.7652588+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:27.1432137+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:27.1432469+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:27.4442560+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:27.4442891+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:28.0240354+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:28.0240682+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:28.3432664+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:28.3433019+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:31.3937412+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:31.3937745+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:36.5332778+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:36.5333199+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:41.6694640+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:41.6694820+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:47.0389700+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:47.0389878+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:52.1887274+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:52.1887487+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:29:57.3112866+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:29:57.3113077+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:30:02.4405342+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:30:02.4405655+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:30:07.6481545+00:00 ContainerStatus: State: Blocked, Action: None, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:30:07.6481936+00:00 ContainerStatus: Start site prohibitted because the site is being blocked.
+2026-12-30T19:30:09.2172331+00:00 ContainerStatus: Site: trackpulse-api-jaeyoung is unblocked.
+2026-12-30T19:30:12.7959876+00:00 ContainerStatus: State: Starting, Action: EstablishingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:30:15.6196376+00:00 ContainerStatus: State: Starting, Action: StartingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:30:09, DetailsLevel: WARN
+2026-12-30T19:30:15.6196826+00:00 ContainerStatus: Container start method called.
+2026-12-30T19:30:15.6197063+00:00 ContainerStatus: State: Starting, Action: PullingImage, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Pulling image 10.1.0.5:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:30:15.6197337+00:00 ContainerStatus: Establishing network.
+2026-12-30T19:30:15.6197668+00:00 ContainerStatus: Pulling image: appsvc/dotnetcore:10.0_20261209.2.tuxprod.
+2026-12-30T19:30:16.5446674+00:00 ContainerStatus: Container is starting.
+2026-12-30T19:30:16.5456466+00:00 ContainerStatus: State: Starting, Action: MountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Mounting volumes for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:30:16.5457456+00:00 ContainerStatus: Establishing user namespace if not established already.
+2026-12-30T19:30:16.5459074+00:00 ContainerStatus: Establishing network if not established already.
+2026-12-30T19:30:16.5459770+00:00 ContainerStatus: Mounting volumes.
+2026-12-30T19:30:16.5462087+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:30:16.5749583+00:00 ContainerStatus: Nested mountpoint volatile/logs
+2026-12-30T19:30:16.6340415+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:30:16.7356685+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:30:16.7437755+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:30:16.7742616+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:30:17.6238002+00:00 ContainerStatus: State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Finished pulling container image and mounting volumes for trackpulse-api-jaeyoung. Allocatinng the rest of the container resources to finish container creation., DetailsLevel: INFO
+2026-12-30T19:30:17.6241174+00:00 ContainerStatus: Creating container.
+2026-12-30T19:30:17.6241837+00:00 ContainerStatus: Creating pipes for streaming container io.
+2026-12-30T19:30:17.6242330+00:00 ContainerStatus: Creating stdout named pipe at /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stdout_3f1b30a600754753b63c35cd33899d95.
+2026-12-30T19:30:17.6332562+00:00 ContainerStatus: Successfully created stdout named pipe at: /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stdout_3f1b30a600754753b63c35cd33899d95.
+2026-12-30T19:30:17.6334266+00:00 ContainerStatus: Opening named pipe /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stdout_3f1b30a600754753b63c35cd33899d95 for reading in non-blocking mode.
+2026-12-30T19:30:17.6334962+00:00 ContainerStatus: Successfully opened named pipe: /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stdout_3f1b30a600754753b63c35cd33899d95.
+2026-12-30T19:30:17.6423766+00:00 ContainerStatus: Successfully removed non-blocking flag from /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stdout_3f1b30a600754753b63c35cd33899d95.
+2026-12-30T19:30:17.6429937+00:00 ContainerStatus: Creating stderr named pipe at /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stderr_b3f98d03063a44429029a8bc66f2d32d.
+2026-12-30T19:30:17.6430932+00:00 ContainerStatus: Successfully created stderr named pipe at: /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stderr_b3f98d03063a44429029a8bc66f2d32d.
+2026-12-30T19:30:17.6432491+00:00 ContainerStatus: Opening named pipe /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stderr_b3f98d03063a44429029a8bc66f2d32d for reading in non-blocking mode.
+2026-12-30T19:30:17.6433534+00:00 ContainerStatus: Successfully opened named pipe: /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stderr_b3f98d03063a44429029a8bc66f2d32d.
+2026-12-30T19:30:17.6434029+00:00 ContainerStatus: Successfully removed non-blocking flag from /podr/container/pipe/0c42bd48cd6a_trackpulse-api-jaeyoung/stderr_b3f98d03063a44429029a8bc66f2d32d.
+2026-12-30T19:30:17.6435399+00:00 ContainerStatus: Creating container with image: appsvc/dotnetcore:10.0_20261209.2.tuxprod from registry: 10.1.0.5:13209 and fully qualified image name: 10.1.0.5:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod
+2026-12-30T19:30:20.1235312+00:00 ContainerStatus: Starting container: 0c42bd48cd6a_trackpulse-api-jaeyoung.
+2026-12-30T19:30:20.4331378+00:00 ContainerStatus: Starting watchers and probes.
+2026-12-30T19:30:20.4345151+00:00 ContainerStatus: Starting metrics collection.
+2026-12-30T19:30:20.4929698+00:00 ContainerStatus: Container is running.
+2026-12-30T19:30:20.4931857+00:00 ContainerStatus: State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:30:20.8828904+00:00 ContainerStatus: Container start method finished after 5263 ms.
+2026-12-30T19:30:20.8829783+00:00 ContainerStatus: State: Starting, Action: InitiatingSiteWarmUpProbe, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:30:20.8829904+00:00 ContainerStatus: State: Starting, Action: WaitingForSiteWarmUpProbeSuccess, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Pinging warmup path to ensure container is ready to receive requests., DetailsLevel: INFO
+2026-12-30T19:30:20.9932841+00:00 ContainerStream:    _____                               
+2026-12-30T19:30:20.9933038+00:00 ContainerStream:   /  _  \ __________ _________   ____  
+2026-12-30T19:30:20.9933055+00:00 ContainerStream:  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2026-12-30T19:30:20.9933068+00:00 ContainerStream: /    |    \/    /|  |  /|  | \/\  ___/ 
+2026-12-30T19:30:20.9933092+00:00 ContainerStream: \____|__  /_____ \____/ |__|    \___  >
+2026-12-30T19:30:20.9933104+00:00 ContainerStream:         \/      \/                  \/ 
+2026-12-30T19:30:20.9933115+00:00 ContainerStream: A P P   S E R V I C E   O N   L I N U X
+2026-12-30T19:30:20.9933125+00:00 ContainerStream: 
+2026-12-30T19:30:20.9933137+00:00 ContainerStream: Documentation       : http://aka.ms/webapp-linux
+2026-12-30T19:30:20.9933148+00:00 ContainerStream: Dotnet quickstart   : https://aka.ms/dotnet-qs
+2026-12-30T19:30:20.9933160+00:00 ContainerStream: ASP .NETCore Version: 10.0.16
+2026-12-30T19:30:20.9933172+00:00 ContainerStream: Instance Name       : lw1sdlwk0000RG
+2026-12-30T19:30:20.9933186+00:00 ContainerStream: Instance Id         : 2ddfe000eff0bb6d5bb720dd46b4fad2eb66dc2e98028de27fd84bd7a2d9b486
+2026-12-30T19:30:20.9933196+00:00 ContainerStream: 
+2026-12-30T19:30:20.9933209+00:00 ContainerStream: Note: Any data outside '/home' is not persisted
+2026-12-30T19:30:31.5230089+00:00 ContainerStream:  * Starting OpenBSD Secure Shell server sshd
+2026-12-30T19:30:31.6644319+00:00 ContainerStream:    ...done.
+2026-12-30T19:30:31.6730701+00:00 ContainerStream: WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2026-12-30T19:30:31.8138271+00:00 ContainerStream: Updating certificates in /etc/ssl/certs...
+2026-12-30T19:30:51.7118558+00:00 ContainerStream: rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-ECC.pem
+2026-12-30T19:30:51.7130345+00:00 ContainerStream: rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-RSA.pem
+2026-12-30T19:30:52.1925551+00:00 ContainerStream: rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-12-30T19:30:52.2529964+00:00 ContainerStream: 4 added, 0 removed; done.
+2026-12-30T19:30:52.2922919+00:00 ContainerStream: Running hooks in /etc/ca-certificates/update.d...
+2026-12-30T19:30:52.2923061+00:00 ContainerStream: done.
+2026-12-30T19:30:52.3014394+00:00 ContainerStream: CA certificates copied and updated successfully.
+2026-12-30T19:30:52.5410301+00:00 ContainerStream:  * Starting periodic command scheduler cron
+2026-12-30T19:30:52.5725125+00:00 ContainerStream:    ...done.
+2026-12-30T19:30:52.5829730+00:00 ContainerStream: Running oryx create-script -appPath /home/site/wwwroot -output /opt/startup/startup.sh -defaultAppFilePath /defaulthome/hostingstart/hostingstart.dll     -bindPort 8080 -bindPort2 '' -userStartupCommand '' 
+2026-12-30T19:30:52.8199934+00:00 ContainerStream: Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2026-12-30T19:30:52.8200210+00:00 ContainerStream: Could not find operation ID in manifest. Generating an operation id...
+2026-12-30T19:30:52.8200228+00:00 ContainerStream: Build Operation ID: 9018eb4a-fc24-41d9-9d8c-8171cabc09ad
+2026-12-30T19:30:53.3595128+00:00 ContainerStream: 
+2026-12-30T19:30:53.3595421+00:00 ContainerStream: Agent extension 
+2026-12-30T19:30:53.3595443+00:00 ContainerStream: Before if loop >> DotNet Runtime 
+2026-12-30T19:30:53.4802299+00:00 ContainerStream: DotNet Runtime 10.0Writing output script to '/opt/startup/startup.sh'
+2026-12-30T19:30:53.5518842+00:00 ContainerStream: Trying to find the startup DLL name...
+2026-12-30T19:30:53.5519051+00:00 ContainerStream: Found the startup D name: TrackPulse.Api.dll
+2026-12-30T19:30:53.5519173+00:00 ContainerStream: Running the command: dotnet "TrackPulse.Api.dll"
+2026-12-30T19:31:25.3525560+00:00 ContainerStream: Unhandled exception. Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+2026-12-30T19:31:25.3525756+00:00 ContainerStream:  ---> System.Net.Sockets.SocketException (99): Cannot assign requested address [::1]:1434
+2026-12-30T19:31:25.3525780+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle.Connect(String serverName, Int32 port, TimeoutTimer timeout, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo)
+2026-12-30T19:31:25.3525804+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle..ctor(String serverName, Int32 port, TimeoutTimer timeout, Boolean parallel, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo, Boolean tlsFirst, String hostNameInCertificate, String serverCertificateFilename)
+2026-12-30T19:31:25.3525821+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+2026-12-30T19:31:25.3525838+00:00 ContainerStream:    at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+2026-12-30T19:31:25.3525857+00:00 ContainerStream:    at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, TimeoutTimer timeout, SqlConnectionString connectionOptions, Boolean withFailover)
+2026-12-30T19:31:25.3525876+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+2026-12-30T19:31:25.3525917+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+2026-12-30T19:31:25.3525937+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+2026-12-30T19:31:25.3525965+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+2026-12-30T19:31:25.3525986+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+2026-12-30T19:31:25.3526005+00:00 ContainerStream:    at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+2026-12-30T19:31:25.3526022+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:31:25.3526040+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:31:25.3526061+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+2026-12-30T19:31:25.3526094+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+2026-12-30T19:31:25.3526107+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:31:25.3526125+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:31:25.3526342+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:31:25.3526361+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+2026-12-30T19:31:25.3526378+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:31:25.3526389+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:31:25.3526405+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:31:25.3526416+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:31:25.3526431+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:31:25.3526454+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:31:25.3526469+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+2026-12-30T19:31:25.3526482+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:31:25.3526499+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:31:25.3526517+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:31:25.3526535+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+2026-12-30T19:31:25.3526550+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+2026-12-30T19:31:25.3526565+00:00 ContainerStream:    at Program.<Main>$(String[] args) in /Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api/Program.cs:line 69
+2026-12-30T19:31:25.3526576+00:00 ContainerStream:    at Program.<Main>(String[] args)
+2026-12-30T19:31:25.3526588+00:00 ContainerStream: ClientConnectionId:00000000-0000-0000-0000-000000000000
+2026-12-30T19:31:25.3526599+00:00 ContainerStream: Error Number:10049,State:0,Class:20
+2026-12-30T19:31:35.8317927+00:00 ContainerStream: /opt/startup/startup.sh: line 20:  1880 Aborted                 (core dumped) dotnet "TrackPulse.Api.dll"
+2026-12-30T19:31:36.0022523+00:00 ContainerStatus: Container has finished running with exit code: 134.
+2026-12-30T19:31:36.0023292+00:00 ContainerStatus: Container is terminating. Grace period: 5 seconds.
+2026-12-30T19:31:36.0410118+00:00 ContainerStatus: Stop and delete container. Retry count = 0
+2026-12-30T19:31:36.0410777+00:00 ContainerStatus: Stopping container: 0c42bd48cd6a_trackpulse-api-jaeyoung.
+2026-12-30T19:31:36.1798891+00:00 ContainerStatus: Deleting container: 0c42bd48cd6a_trackpulse-api-jaeyoung. Retry count = 0
+2026-12-30T19:31:36.9898067+00:00 ContainerStatus: Container spec TerminationMessagePolicy  path 
+2026-12-30T19:31:37.0097348+00:00 ContainerStatus: Container is terminated. Total time elapsed: 1007 ms.
+2026-12-30T19:31:37.0098299+00:00 ContainerStatus: Site container: trackpulse-api-jaeyoung terminated during site startup.
+2026-12-30T19:31:37.0300096+00:00 ContainerStatus: State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:29:08, LastErrorDetails: Container exited with exit code 134 during startup after 72.0s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:31:37.1115510+00:00 ContainerStatus: Site startup probe failed after 76.2281375 seconds.
+2026-12-30T19:31:37.7397974+00:00 ContainerStatus: State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:31:37.7614569+00:00 ContainerStatus: Failed to start site. Revert by stopping site.
+2026-12-30T19:31:37.7615936+00:00 ContainerStatus: State: Stopping, Action: StoppingSite, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:31:37.7625721+00:00 ContainerStatus: State: Stopping, Action: StoppingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:31:37.7917597+00:00 ContainerStatus: Site: trackpulse-api-jaeyoung stopped.
+========== New Cold Start Attempt (2026-12-30T19:33:08.4329471+00:00) ==========
+2026-12-30T19:33:08.4329471+00:00 ContainerStatus: State: Starting, Action: EstablishingSiteNetworks, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:32:39, DetailsLevel: WARN
+2026-12-30T19:33:13.3321946+00:00 ContainerStatus: State: Starting, Action: StartingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Site is blocked due to multiple, consecutive cold start failures. Site scheduled to be unblocked at 12/30/2026 19:32:39, DetailsLevel: WARN
+2026-12-30T19:33:13.3322353+00:00 ContainerStatus: Container start method called.
+2026-12-30T19:33:13.3322597+00:00 ContainerStatus: State: Starting, Action: PullingImage, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Pulling image 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:33:13.3322819+00:00 ContainerStatus: Establishing network.
+2026-12-30T19:33:13.3323398+00:00 ContainerStatus: Pulling image: appsvc/dotnetcore:10.0_20261209.2.tuxprod.
+2026-12-30T19:33:13.8500356+00:00 ContainerStatus: Container is starting.
+2026-12-30T19:33:13.8501134+00:00 ContainerStatus: State: Starting, Action: MountingVolumes, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Mounting volumes for trackpulse-api-jaeyoung., DetailsLevel: INFO
+2026-12-30T19:33:13.8501581+00:00 ContainerStatus: Establishing user namespace if not established already.
+2026-12-30T19:33:13.8504006+00:00 ContainerStatus: Establishing network if not established already.
+2026-12-30T19:33:13.8504647+00:00 ContainerStatus: Mounting volumes.
+2026-12-30T19:33:13.8505632+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:33:13.8715052+00:00 ContainerStatus: Nested mountpoint volatile/logs
+2026-12-30T19:33:13.9027858+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:33:13.9713726+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:33:13.9917567+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:33:14.1105384+00:00 ContainerStatus: Nested mountpoint 
+2026-12-30T19:33:15.1304485+00:00 ContainerStatus: State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Finished pulling container image and mounting volumes for trackpulse-api-jaeyoung. Allocatinng the rest of the container resources to finish container creation., DetailsLevel: INFO
+2026-12-30T19:33:15.1314795+00:00 ContainerStatus: Creating container.
+2026-12-30T19:33:15.1315395+00:00 ContainerStatus: Creating pipes for streaming container io.
+2026-12-30T19:33:15.1315905+00:00 ContainerStatus: Creating stdout named pipe at /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stdout_1aef605f2377403faf7db8281914717f.
+2026-12-30T19:33:15.1316899+00:00 ContainerStatus: Successfully created stdout named pipe at: /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stdout_1aef605f2377403faf7db8281914717f.
+2026-12-30T19:33:15.1317344+00:00 ContainerStatus: Opening named pipe /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stdout_1aef605f2377403faf7db8281914717f for reading in non-blocking mode.
+2026-12-30T19:33:15.1317851+00:00 ContainerStatus: Successfully opened named pipe: /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stdout_1aef605f2377403faf7db8281914717f.
+2026-12-30T19:33:15.1318262+00:00 ContainerStatus: Successfully removed non-blocking flag from /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stdout_1aef605f2377403faf7db8281914717f.
+2026-12-30T19:33:15.1508342+00:00 ContainerStatus: Creating stderr named pipe at /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stderr_9810065a6d6a40e99a541e33c522181f.
+2026-12-30T19:33:15.1509468+00:00 ContainerStatus: Successfully created stderr named pipe at: /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stderr_9810065a6d6a40e99a541e33c522181f.
+2026-12-30T19:33:15.1509899+00:00 ContainerStatus: Opening named pipe /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stderr_9810065a6d6a40e99a541e33c522181f for reading in non-blocking mode.
+2026-12-30T19:33:15.1519265+00:00 ContainerStatus: Successfully opened named pipe: /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stderr_9810065a6d6a40e99a541e33c522181f.
+2026-12-30T19:33:15.1520309+00:00 ContainerStatus: Successfully removed non-blocking flag from /podr/container/pipe/a33f195f8b48_trackpulse-api-jaeyoung/stderr_9810065a6d6a40e99a541e33c522181f.
+2026-12-30T19:33:15.1915421+00:00 ContainerStatus: Creating container with image: appsvc/dotnetcore:10.0_20261209.2.tuxprod from registry: 10.1.0.4:13209 and fully qualified image name: 10.1.0.4:13209/appsvc/dotnetcore:10.0_20261209.2.tuxprod
+2026-12-30T19:33:16.9997535+00:00 ContainerStatus: Starting container: a33f195f8b48_trackpulse-api-jaeyoung.
+2026-12-30T19:33:17.1996930+00:00 ContainerStatus: Starting watchers and probes.
+2026-12-30T19:33:17.2005380+00:00 ContainerStatus: Starting metrics collection.
+2026-12-30T19:33:17.2014839+00:00 ContainerStatus: Container is running.
+2026-12-30T19:33:17.2016951+00:00 ContainerStatus: State: Starting, Action: CreatingContainer, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:33:17.6806253+00:00 ContainerStatus: Container start method finished after 4348 ms.
+2026-12-30T19:33:17.6807272+00:00 ContainerStatus: State: Starting, Action: InitiatingSiteWarmUpProbe, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Container trackpulse-api-jaeyoung successfully created and is running., DetailsLevel: INFO
+2026-12-30T19:33:17.6807395+00:00 ContainerStatus: State: Starting, Action: WaitingForSiteWarmUpProbeSuccess, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Pinging warmup path to ensure container is ready to receive requests., DetailsLevel: INFO
+2026-12-30T19:33:17.8904887+00:00 ContainerStream:    _____                               
+2026-12-30T19:33:17.8906143+00:00 ContainerStream:   /  _  \ __________ _________   ____  
+2026-12-30T19:33:17.8906187+00:00 ContainerStream:  /  /_\  \\___   /  |  \_  __ \_/ __ \ 
+2026-12-30T19:33:17.8906203+00:00 ContainerStream: /    |    \/    /|  |  /|  | \/\  ___/ 
+2026-12-30T19:33:17.8906217+00:00 ContainerStream: \____|__  /_____ \____/ |__|    \___  >
+2026-12-30T19:33:17.8906235+00:00 ContainerStream:         \/      \/                  \/ 
+2026-12-30T19:33:17.8906270+00:00 ContainerStream: A P P   S E R V I C E   O N   L I N U X
+2026-12-30T19:33:17.8906287+00:00 ContainerStream: 
+2026-12-30T19:33:17.8906310+00:00 ContainerStream: Documentation       : http://aka.ms/webapp-linux
+2026-12-30T19:33:17.8906328+00:00 ContainerStream: Dotnet quickstart   : https://aka.ms/dotnet-qs
+2026-12-30T19:33:17.8906344+00:00 ContainerStream: ASP .NETCore Version: 10.0.16
+2026-12-30T19:33:17.8906359+00:00 ContainerStream: Instance Name       : lw1sdlwk0000RG
+2026-12-30T19:33:17.8906378+00:00 ContainerStream: Instance Id         : 2ddfe000eff0bb6d5bb720dd46b4fad2eb66dc2e98028de27fd84bd7a2d9b486
+2026-12-30T19:33:17.8906400+00:00 ContainerStream: 
+2026-12-30T19:33:17.8906416+00:00 ContainerStream: Note: Any data outside '/home' is not persisted
+2026-12-30T19:33:27.5387688+00:00 ContainerStream:  * Starting OpenBSD Secure Shell server sshd
+2026-12-30T19:33:27.7890921+00:00 ContainerStream:    ...done.
+2026-12-30T19:33:27.8498809+00:00 ContainerStream: WEBSITES_INCLUDE_CLOUD_CERTS is not set to true.
+2026-12-30T19:33:27.9982894+00:00 ContainerStream: Updating certificates in /etc/ssl/certs...
+2026-12-30T19:33:49.1917336+00:00 ContainerStream: rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-ECC.pem
+2026-12-30T19:33:49.1925165+00:00 ContainerStream: rehash: warning: skipping duplicate certificate in SSLcom-TLS-Root-2022-RSA.pem
+2026-12-30T19:33:49.4435154+00:00 ContainerStream: rehash: warning: skipping ca-certificates.crt,it does not contain exactly one certificate or CRL
+2026-12-30T19:33:49.4727934+00:00 ContainerStream: 4 added, 0 removed; done.
+2026-12-30T19:33:49.4733882+00:00 ContainerStream: Running hooks in /etc/ca-certificates/update.d...
+2026-12-30T19:33:49.4824217+00:00 ContainerStream: done.
+2026-12-30T19:33:49.5028529+00:00 ContainerStream: CA certificates copied and updated successfully.
+2026-12-30T19:33:49.6444244+00:00 ContainerStream:  * Starting periodic command scheduler cron
+2026-12-30T19:33:49.6733653+00:00 ContainerStream:    ...done.
+2026-12-30T19:33:49.7234820+00:00 ContainerStream: Running oryx create-script -appPath /home/site/wwwroot -output /opt/startup/startup.sh -defaultAppFilePath /defaulthome/hostingstart/hostingstart.dll     -bindPort 8080 -bindPort2 '' -userStartupCommand '' 
+2026-12-30T19:33:49.9732987+00:00 ContainerStream: Could not find build manifest file at '/home/site/wwwroot/oryx-manifest.toml'
+2026-12-30T19:33:49.9737534+00:00 ContainerStream: Could not find operation ID in manifest. Generating an operation id...
+2026-12-30T19:33:49.9743729+00:00 ContainerStream: Build Operation ID: 88e4b97e-e4eb-405f-829d-9348a1562dab
+2026-12-30T19:33:50.4527902+00:00 ContainerStream: 
+2026-12-30T19:33:50.4533551+00:00 ContainerStream: Agent extension 
+2026-12-30T19:33:50.4537708+00:00 ContainerStream: Before if loop >> DotNet Runtime 
+2026-12-30T19:33:50.5114897+00:00 ContainerStream: DotNet Runtime 10.0Writing output script to '/opt/startup/startup.sh'
+2026-12-30T19:33:50.5818879+00:00 ContainerStream: Trying to find the startup DLL name...
+2026-12-30T19:33:50.5824502+00:00 ContainerStream: Found the startup D name: TrackPulse.Api.dll
+2026-12-30T19:33:50.5829256+00:00 ContainerStream: Running the command: dotnet "TrackPulse.Api.dll"
+2026-12-30T19:34:13.2485578+00:00 ContainerStream: Unhandled exception. Microsoft.Data.SqlClient.SqlException (0x80131904): A network-related or instance-specific error occurred while establishing a connection to SQL Server. The server was not found or was not accessible. Verify that the instance name is correct and that SQL Server is configured to allow remote connections. (provider: TCP Provider, error: 35 - An internal exception was caught)
+2026-12-30T19:34:13.2486033+00:00 ContainerStream:  ---> System.Net.Sockets.SocketException (99): Cannot assign requested address [::1]:1434
+2026-12-30T19:34:13.2486067+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle.Connect(String serverName, Int32 port, TimeoutTimer timeout, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo)
+2026-12-30T19:34:13.2486100+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ManagedSni.SniTcpHandle..ctor(String serverName, Int32 port, TimeoutTimer timeout, Boolean parallel, SqlConnectionIPAddressPreference ipPreference, String cachedFQDN, SQLDNSInfo& pendingDNSInfo, Boolean tlsFirst, String hostNameInCertificate, String serverCertificateFilename)
+2026-12-30T19:34:13.2486194+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnection.OnError(SqlException exception, Boolean breakConnection, Action`1 wrapCloseInAction)
+2026-12-30T19:34:13.2486218+00:00 ContainerStream:    at Microsoft.Data.SqlClient.TdsParser.ThrowExceptionAndWarning(TdsParserStateObject stateObj, SqlCommand command, Boolean callerHasConnectionLock, Boolean asyncClose)
+2026-12-30T19:34:13.2486243+00:00 ContainerStream:    at Microsoft.Data.SqlClient.TdsParser.Connect(ServerInfo serverInfo, SqlInternalConnectionTds connHandler, TimeoutTimer timeout, SqlConnectionString connectionOptions, Boolean withFailover)
+2026-12-30T19:34:13.2486265+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.AttemptOneLogin(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, TimeoutTimer timeout, Boolean withFailover)
+2026-12-30T19:34:13.2486308+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.LoginNoFailover(ServerInfo serverInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString connectionOptions, SqlCredential credential, TimeoutTimer timeout)
+2026-12-30T19:34:13.2486334+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds.OpenLoginEnlist(TimeoutTimer timeout, SqlConnectionString connectionOptions, SqlCredential credential, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance)
+2026-12-30T19:34:13.2486368+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlInternalConnectionTds..ctor(DbConnectionPoolIdentity identity, SqlConnectionString connectionOptions, SqlCredential credential, Object providerInfo, String newPassword, SecureString newSecurePassword, Boolean redirectedUserInstance, SqlConnectionString userConnectionOptions, SessionData reconnectSessionData, Boolean applyTransientFaultHandling, String accessToken, IDbConnectionPool pool, Func`3 accessTokenCallback)
+2026-12-30T19:34:13.2486395+00:00 ContainerStream:    at Microsoft.Data.SqlClient.SqlConnectionFactory.CreateConnection(DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionPoolGroupProviderInfo poolGroupProviderInfo, IDbConnectionPool pool, DbConnection owningConnection, DbConnectionOptions userOptions)
+2026-12-30T19:34:13.2486431+00:00 ContainerStream:    at Microsoft.Data.ProviderBase.DbConnectionFactory.CreatePooledConnection(IDbConnectionPool pool, DbConnection owningObject, DbConnectionOptions options, DbConnectionPoolKey poolKey, DbConnectionOptions userOptions)
+2026-12-30T19:34:13.2486500+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.CreateObject(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:34:13.2486525+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.UserCreateRequest(DbConnection owningObject, DbConnectionOptions userOptions, DbConnectionInternal oldConnection)
+2026-12-30T19:34:13.2486551+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.TryGetConnection(DbConnection owningObject, UInt32 waitForMultipleObjectsTimeout, Boolean allowCreate, Boolean onlyOneCheckConnection, DbConnectionOptions userOptions, DbConnectionInternal& connection)
+2026-12-30T19:34:13.2486579+00:00 ContainerStream:    at Microsoft.Data.SqlClient.ConnectionPool.WaitHandleDbConnectionPool.WaitForPendingOpen()
+2026-12-30T19:34:13.2486609+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2486631+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2486811+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenInternalAsync(Boolean errorsExpected, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2486842+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.RelationalConnection.OpenAsync(CancellationToken cancellationToken, Boolean errorsExpected)
+2026-12-30T19:34:13.2486864+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:34:13.2486881+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2486901+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:34:13.2486919+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2486939+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.SqlServer.Storage.Internal.SqlServerDatabaseCreator.<>c__DisplayClass20_0.<<ExistsAsync>b__0>d.MoveNext()
+2026-12-30T19:34:13.2486966+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2486985+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.<>c__DisplayClass30_0`2.<<ExecuteAsync>b__0>d.MoveNext()
+2026-12-30T19:34:13.2487003+00:00 ContainerStream: --- End of stack trace from previous location ---
+2026-12-30T19:34:13.2487025+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2487049+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteImplementationAsync[TState,TResult](Func`4 operation, Func`4 verifySucceeded, TState state, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2487080+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Storage.ExecutionStrategy.ExecuteAsync[TState,TResult](TState state, Func`4 operation, Func`4 verifySucceeded, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2487168+00:00 ContainerStream:    at Microsoft.EntityFrameworkCore.Migrations.Internal.Migrator.MigrateAsync(String targetMigration, CancellationToken cancellationToken)
+2026-12-30T19:34:13.2487193+00:00 ContainerStream:    at Program.<Main>$(String[] args) in /Users/jaeyoungkim/GitHub/trackpulse-gps/backend/TrackPulse.Api/Program.cs:line 69
+2026-12-30T19:34:13.2487210+00:00 ContainerStream:    at Program.<Main>(String[] args)
+2026-12-30T19:34:13.2487238+00:00 ContainerStream: ClientConnectionId:00000000-0000-0000-0000-000000000000
+2026-12-30T19:34:13.2867011+00:00 ContainerStream: Error Number:10049,State:0,Class:20
+2026-12-30T19:34:17.3506888+00:00 ContainerStream: /opt/startup/startup.sh: line 20:  1880 Aborted                 (core dumped) dotnet "TrackPulse.Api.dll"
+2026-12-30T19:34:17.4011236+00:00 ContainerStatus: Container has finished running with exit code: 134.
+2026-12-30T19:34:17.4011995+00:00 ContainerStatus: Container is terminating. Grace period: 5 seconds.
+2026-12-30T19:34:17.4564935+00:00 ContainerStatus: Stop and delete container. Retry count = 0
+2026-12-30T19:34:17.4607471+00:00 ContainerStatus: Stopping container: a33f195f8b48_trackpulse-api-jaeyoung.
+2026-12-30T19:34:17.5226924+00:00 ContainerStatus: Deleting container: a33f195f8b48_trackpulse-api-jaeyoung. Retry count = 0
+2026-12-30T19:34:17.8084473+00:00 ContainerStatus: Container spec TerminationMessagePolicy  path 
+2026-12-30T19:34:17.8087490+00:00 ContainerStatus: Container is terminated. Total time elapsed: 382 ms.
+2026-12-30T19:34:17.8087953+00:00 ContainerStatus: Site container: trackpulse-api-jaeyoung terminated during site startup.
+2026-12-30T19:34:17.8188995+00:00 ContainerStatus: State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:31:37, LastErrorDetails: Container exited with exit code 134 during startup after 76.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:34:17.8703247+00:00 ContainerStatus: Site startup probe failed after 60.1890217 seconds.
+2026-12-30T19:34:18.0287769+00:00 ContainerStatus: State: Stopping, Action: CancellingStartup, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:34:18, LastErrorDetails: Container exited with exit code 134 during startup after 60.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:34:18.0476546+00:00 ContainerStatus: Failed to start site. Revert by stopping site.
+2026-12-30T19:34:18.0482855+00:00 ContainerStatus: State: Stopping, Action: StoppingSite, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:34:18, LastErrorDetails: Container exited with exit code 134 during startup after 60.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:34:18.0578178+00:00 ContainerStatus: State: Stopping, Action: StoppingSiteContainers, LastError: ContainerStartupFailure, LastErrorTimestamp: 12/30/2026 19:34:18, LastErrorDetails: Container exited with exit code 134 during startup after 60.6s. Please inspect your container logs for more details., Details: Site container: trackpulse-api-jaeyoung terminated during site startup. Cancelling site startup., DetailsLevel: ERR
+2026-12-30T19:34:18.0578492+00:00 ContainerStatus: Site: trackpulse-api-jaeyoung stopped.
