@@ -86,3 +86,13 @@ export interface CreateVehicleRequest {
   fuelOrBatteryPercent: number;
   odometerKm: number;
 }
+
+export interface UpdateVehicleRequest {
+  assetCode: string;
+  name: string;
+  driverName: string;
+  fuelType: 'EV' | 'Diesel' | 'Gasoline' | 'Hybrid';
+  routeIndex?: number | null;
+  fuelOrBatteryPercent?: number;
+  odometerKm?: number;
+}

@@ -11,6 +11,7 @@ import {
   DispatchCandidateDto,
   GeofenceZone,
   TelemetryBreadcrumb,
+  UpdateVehicleRequest,
   VehicleDto,
   VehicleStatus,
 } from '../models/fleet.models';
@@ -29,6 +30,14 @@ export class FleetApiService {
 
   createVehicle(payload: CreateVehicleRequest): Observable<VehicleDto> {
     return this.http.post<VehicleDto>(`${this.baseUrl}/vehicles`, payload);
+  }
+
+  updateVehicle(vehicleId: number, payload: UpdateVehicleRequest): Observable<VehicleDto> {
+    return this.http.put<VehicleDto>(`${this.baseUrl}/vehicles/${vehicleId}`, payload);
+  }
+
+  deleteVehicle(vehicleId: number): Observable<void> {
+    return this.http.delete<void>(`${this.baseUrl}/vehicles/${vehicleId}`);
   }
 
   getBreadcrumbs(vehicleId: number, limit = 200): Observable<TelemetryBreadcrumb[]> {

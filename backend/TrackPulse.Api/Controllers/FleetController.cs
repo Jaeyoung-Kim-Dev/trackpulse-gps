@@ -249,25 +249,22 @@ public class FleetController(
         await stateCoordinator.Lock.WaitAsync(ct);
         try
         {
-            var vehicle = await db.Vehicles.FirstOrDefaultAsync(v => v.Id == id, ct);
-            if (vehicle is null)
+            bool exists = await db.Vehicles.AnyAsync(v => v.Id == id, ct);
+            if (!exists)
                 return NotFound(new { message = "Vehicle not found." });
 
-            // Explicitly delete dependent records before decommissioning the asset
-            var telemetryPoints = await db.TelemetryPoints
+            // Set-based SQL DELETE: 수만 건의 TelemetryPoints를 메모리 로딩 없이 즉시 삭제
+            await db.TelemetryPoints
                 .Where(t => t.VehicleId == id)
-                .ToListAsync(ct);
-            var alerts = await db.Alerts
+                .ExecuteDeleteAsync(ct);
+
+            await db.Alerts
                 .Where(a => a.VehicleId == id)
-                .ToListAsync(ct);
+                .ExecuteDeleteAsync(ct);
 
-            if (telemetryPoints.Count > 0)
-                db.TelemetryPoints.RemoveRange(telemetryPoints);
-            if (alerts.Count > 0)
-                db.Alerts.RemoveRange(alerts);
-
-            db.Vehicles.Remove(vehicle);
-            await db.SaveChangesAsync(ct);
+            await db.Vehicles
+                .Where(v => v.Id == id)
+                .ExecuteDeleteAsync(ct);
 
             await hubContext.Clients.All.SendAsync("VehicleDeleted", id, ct);
 
