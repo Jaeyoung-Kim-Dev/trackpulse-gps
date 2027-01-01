@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("TrackPulse.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+dbcb31a15266c29cb3c3af87faa0c3250dc7a2cd")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+56549ac531b81c75662facbb15192c08d151b7e5")]
 [assembly: System.Reflection.AssemblyProductAttribute("TrackPulse.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("TrackPulse.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

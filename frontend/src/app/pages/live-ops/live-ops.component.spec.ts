@@ -258,4 +258,18 @@ describe('LiveOpsComponent', () => {
     expect(component.selectedVehicleId()).toBeNull();
     expect(component.vehicles().some((v) => v.id === 1)).toBeFalse();
   });
+
+  it('closes Add/Edit and Decommission modals when pressing Escape', () => {
+    component.openAddVehicleModal();
+    expect(component.showAddModal()).toBeTrue();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(component.showAddModal()).toBeFalse();
+
+    component.openDecommissionModal(sampleVehicles[0]);
+    expect(component.decommissionTarget()).not.toBeNull();
+
+    document.dispatchEvent(new KeyboardEvent('keydown', { key: 'Escape' }));
+    expect(component.decommissionTarget()).toBeNull();
+  });
 });

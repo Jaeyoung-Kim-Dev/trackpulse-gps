@@ -24,6 +24,9 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
   selector: 'app-live-ops',
   standalone: true,
   imports: [CommonModule, FormsModule, FleetMapComponent],
+  host: {
+    '(document:keydown.escape)': 'onEscapeKey()',
+  },
   template: `
     <div class="ops-layout">
       <!-- Screen-reader live announcements for critical alerts (WCAG 2.1 AA) -->
@@ -1134,6 +1137,17 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
   closeDecommissionModal(): void {
     if (this.decommissioning()) return;
     this.decommissionTarget.set(null);
+  }
+
+  onEscapeKey(): void {
+    if (this.decommissionTarget()) {
+      this.closeDecommissionModal();
+      return;
+    }
+
+    if (this.showAddModal()) {
+      this.closeAddVehicleModal();
+    }
   }
 
   confirmDecommission(): void {
