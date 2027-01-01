@@ -4,6 +4,8 @@
 
 It combines a **.NET 10 + SignalR + SQL Server** backend with an **Angular 20 (Zoneless) + Esri ArcGIS Maps SDK** frontend to stream live road-snapped vehicle telemetry, enforce safety-critical alert locks, rank nearest eligible dispatch candidates, and provide human-in-the-loop AI incident triage.
 
+<img width="1865" height="1031" alt="Screenshot 2026-12-31 at 10 23 52 PM" src="https://github.com/user-attachments/assets/1ff9d7c6-c26a-41e6-be28-b5d859fe9f58" />
+
 ---
 
 ## Key Features
