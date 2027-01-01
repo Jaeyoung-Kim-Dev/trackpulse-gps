@@ -13,6 +13,7 @@ import {
   DispatchCandidateDto,
   GeofenceZone,
   TelemetryBreadcrumb,
+  UpdateVehicleRequest,
   VehicleDto,
   VehicleStatus,
 } from '../../models/fleet.models';
@@ -406,6 +407,22 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
               >
                 {{ triageLoading() ? 'Analyzing...' : 'AI Triage Analysis' }}
               </button>
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                [disabled]="isVehiclePending(v.id)"
+                (click)="openEditVehicleModal(v)"
+              >
+                Edit
+              </button>
+              <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                [disabled]="isVehiclePending(v.id)"
+                (click)="openDecommissionModal(v)"
+              >
+                Decommission
+              </button>
               <button class="btn btn-secondary btn-sm" (click)="closeDrawer()">Close</button>
             </div>
           </div>
@@ -448,18 +465,20 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
         </section>
       }
 
-      <!-- Add Vehicle Modal -->
+      <!-- Add / Edit Vehicle Modal -->
       @if (showAddModal()) {
         <div
           class="modal-backdrop"
           role="dialog"
           aria-modal="true"
-          aria-labelledby="add-vehicle-title"
+          aria-labelledby="vehicle-modal-title"
           (click)="closeAddVehicleModal()"
         >
           <div class="modal-card" (click)="$event.stopPropagation()">
             <div class="modal-header">
-              <h3 id="add-vehicle-title">Add Fleet Vehicle</h3>
+              <h3 id="vehicle-modal-title">
+                {{ editingVehicleId() !== null ? 'Edit Fleet Vehicle' : 'Add Fleet Vehicle' }}
+              </h3>
               <button
                 type="button"
                 class="btn btn-secondary btn-xs"
@@ -469,8 +488,8 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
               </button>
             </div>
 
-            @if (addVehicleError(); as addErr) {
-              <div class="modal-error" role="alert">{{ addErr }}</div>
+            @if (addVehicleError(); as modalErr) {
+              <div class="modal-error" role="alert">{{ modalErr }}</div>
             }
 
             <form class="modal-form" (ngSubmit)="submitNewVehicle()">
@@ -521,9 +540,12 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
                   />
                 </label>
 
-                <label class="form-field">
+                <label class="form-field" [class.form-field-full]="editingVehicleId() !== null">
                   <span>Calgary Route Loop</span>
                   <select class="input" name="routeIndex" [(ngModel)]="newVehicleForm.routeIndex">
+                    @if (editingVehicleId() !== null) {
+                      <option [ngValue]="null">Keep current route</option>
+                    }
                     <option [ngValue]="0">Loop #1</option>
                     <option [ngValue]="1">Loop #2</option>
                     <option [ngValue]="2">Loop #3</option>
@@ -532,14 +554,16 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
                   </select>
                 </label>
 
-                <label class="form-field">
-                  <span>Initial Status</span>
-                  <select class="input" name="status" [(ngModel)]="newVehicleForm.status">
-                    <option value="Moving">Moving</option>
-                    <option value="Idling">Idling</option>
-                    <option value="Offline">Offline</option>
-                  </select>
-                </label>
+                @if (editingVehicleId() === null) {
+                  <label class="form-field">
+                    <span>Initial Status</span>
+                    <select class="input" name="status" [(ngModel)]="newVehicleForm.status">
+                      <option value="Moving">Moving</option>
+                      <option value="Idling">Idling</option>
+                      <option value="Offline">Offline</option>
+                    </select>
+                  </label>
+                }
 
                 <label class="form-field">
                   <span>Fuel / Battery (%)</span>
@@ -578,10 +602,73 @@ import { FleetSignalRService } from '../../services/fleet-signalr.service';
                   class="btn btn-primary btn-sm"
                   [disabled]="addingVehicle()"
                 >
-                  {{ addingVehicle() ? 'Adding...' : 'Add to Fleet' }}
+                  @if (editingVehicleId() !== null) {
+                    {{ addingVehicle() ? 'Saving...' : 'Save Changes' }}
+                  } @else {
+                    {{ addingVehicle() ? 'Adding...' : 'Add to Fleet' }}
+                  }
                 </button>
               </div>
             </form>
+          </div>
+        </div>
+      }
+
+      <!-- Decommission Confirmation Modal -->
+      @if (decommissionTarget(); as target) {
+        <div
+          class="modal-backdrop"
+          role="dialog"
+          aria-modal="true"
+          aria-labelledby="decommission-modal-title"
+          (click)="closeDecommissionModal()"
+        >
+          <div class="modal-card modal-card-sm" (click)="$event.stopPropagation()">
+            <div class="modal-header">
+              <h3 id="decommission-modal-title">Decommission Vehicle</h3>
+              <button
+                type="button"
+                class="btn btn-secondary btn-xs"
+                (click)="closeDecommissionModal()"
+              >
+                Close
+              </button>
+            </div>
+
+            <p class="modal-body-text">
+              Are you sure you want to permanently remove
+              <strong>{{ target.assetCode }}</strong> ({{ target.name }}) driven by
+              <strong>{{ target.driverName }}</strong>?
+            </p>
+
+            @if (target.activeAlertCount > 0) {
+              <div class="modal-warning" role="status">
+                This asset currently has {{ target.activeAlertCount }} active alert(s). All associated
+                alerts and telemetry history will also be removed.
+              </div>
+            }
+
+            @if (decommissionError(); as delErr) {
+              <div class="modal-error" role="alert">{{ delErr }}</div>
+            }
+
+            <div class="modal-actions">
+              <button
+                type="button"
+                class="btn btn-secondary btn-sm"
+                (click)="closeDecommissionModal()"
+              >
+                Cancel
+              </button>
+              <button
+                type="button"
+                class="btn btn-danger btn-sm"
+                [disabled]="decommissioning()"
+                (click)="confirmDecommission()"
+              >
+                {{ decommissioning() ? 'Decommissioning...' : 'Confirm Decommission' }}
+              </button>
+            </div>
           </div>
         </div>
       }
@@ -616,11 +703,18 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
   errorMessage = signal<string | null>(null);
   screenReaderAnnouncement = signal('');
 
-  // Add Vehicle modal state
+  // Add / Edit Vehicle modal state
   showAddModal = signal(false);
+  editingVehicleId = signal<number | null>(null);
   addingVehicle = signal(false);
   addVehicleError = signal<string | null>(null);
-  newVehicleForm: CreateVehicleRequest = this.createEmptyVehicleForm();
+  newVehicleForm: Omit<CreateVehicleRequest, 'routeIndex'> & { routeIndex: number | null } =
+    this.createEmptyVehicleForm();
+
+  // Decommission confirmation modal state
+  decommissionTarget = signal<VehicleDto | null>(null);
+  decommissioning = signal(false);
+  decommissionError = signal<string | null>(null);
 
   // Derived Signals (Angular 20 computed)
   totalCount = computed(() => this.vehicles().length);
@@ -711,6 +805,15 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
       this.vehicles.update((list) =>
         list.map((v) => (v.id === updated.id ? updated : v))
       );
+    });
+
+    this.signalR.vehicleUpdated$.pipe(takeUntilDestroyed()).subscribe((updated) => {
+      this.upsertVehicle(updated);
+      this.syncVehicleMetadataInAlerts(updated);
+    });
+
+    this.signalR.vehicleDeleted$.pipe(takeUntilDestroyed()).subscribe((vehicleId) => {
+      this.removeVehicleFromState(vehicleId);
     });
 
     this.signalR.reconnected$.pipe(takeUntilDestroyed()).subscribe(() => {
@@ -889,8 +992,54 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
     });
   }
 
+  private syncVehicleMetadataInAlerts(vehicle: VehicleDto): void {
+    this.alerts.update((list) =>
+      list.map((a) =>
+        a.vehicleId === vehicle.id
+          ? { ...a, vehicleAssetCode: vehicle.assetCode, vehicleName: vehicle.name }
+          : a
+      )
+    );
+  }
+
+  private removeVehicleFromState(vehicleId: number): void {
+    this.vehicles.update((list) => list.filter((v) => v.id !== vehicleId));
+    this.alerts.update((list) => list.filter((a) => a.vehicleId !== vehicleId));
+    this.dispatchCandidates.update((list) => list.filter((c) => c.vehicleId !== vehicleId));
+    if (this.selectedVehicleId() === vehicleId) {
+      this.closeDrawer();
+    }
+  }
+
   openAddVehicleModal(): void {
+    this.editingVehicleId.set(null);
     this.newVehicleForm = this.createEmptyVehicleForm();
+    this.addVehicleError.set(null);
+    this.showAddModal.set(true);
+  }
+
+  openEditVehicleModal(vehicle: VehicleDto): void {
+    const validFuelTypes: CreateVehicleRequest['fuelType'][] = [
+      'EV',
+      'Diesel',
+      'Gasoline',
+      'Hybrid',
+    ];
+    const fuelType = validFuelTypes.includes(vehicle.fuelType as CreateVehicleRequest['fuelType'])
+      ? (vehicle.fuelType as CreateVehicleRequest['fuelType'])
+      : 'EV';
+
+    this.editingVehicleId.set(vehicle.id);
+    this.newVehicleForm = {
+      assetCode: vehicle.assetCode,
+      name: vehicle.name,
+      driverName: vehicle.driverName,
+      fuelType,
+      routeIndex: null, // Null preserves current Calgary route loop
+      status: vehicle.status === 'Alerting' ? 'Idling' : vehicle.status,
+      fuelOrBatteryPercent: Math.round(vehicle.fuelOrBatteryPercent),
+      odometerKm: vehicle.odometerKm,
+    };
     this.addVehicleError.set(null);
     this.showAddModal.set(true);
   }
@@ -898,14 +1047,15 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
   closeAddVehicleModal(): void {
     if (this.addingVehicle()) return;
     this.showAddModal.set(false);
+    this.editingVehicleId.set(null);
   }
 
   submitNewVehicle(): void {
-    if (
-      !this.newVehicleForm.assetCode.trim() ||
-      !this.newVehicleForm.name.trim() ||
-      !this.newVehicleForm.driverName.trim()
-    ) {
+    const assetCode = this.newVehicleForm.assetCode.trim().toUpperCase();
+    const name = this.newVehicleForm.name.trim();
+    const driverName = this.newVehicleForm.driverName.trim();
+
+    if (!assetCode || !name || !driverName) {
       this.addVehicleError.set('Please fill in Asset Code, Vehicle Name, and Driver Name.');
       return;
     }
@@ -913,18 +1063,55 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
     this.addingVehicle.set(true);
     this.addVehicleError.set(null);
 
+    const editId = this.editingVehicleId();
+    if (editId !== null) {
+      const payload: UpdateVehicleRequest = {
+        assetCode,
+        name,
+        driverName,
+        fuelType: this.newVehicleForm.fuelType,
+        routeIndex: this.newVehicleForm.routeIndex,
+        fuelOrBatteryPercent: this.newVehicleForm.fuelOrBatteryPercent,
+        odometerKm: this.newVehicleForm.odometerKm,
+      };
+
+      this.setVehiclePending(editId, true);
+      this.api
+        .updateVehicle(editId, payload)
+        .pipe(
+          finalize(() => {
+            this.addingVehicle.set(false);
+            this.setVehiclePending(editId, false);
+          })
+        )
+        .subscribe({
+          next: (updated) => {
+            this.upsertVehicle(updated);
+            this.syncVehicleMetadataInAlerts(updated);
+            this.showAddModal.set(false);
+            this.editingVehicleId.set(null);
+          },
+          error: (err) => {
+            this.addVehicleError.set(
+              err?.error?.message ?? 'Failed to update vehicle details.'
+            );
+          },
+        });
+      return;
+    }
+
     this.api
       .createVehicle({
         ...this.newVehicleForm,
-        assetCode: this.newVehicleForm.assetCode.trim().toUpperCase(),
-        name: this.newVehicleForm.name.trim(),
-        driverName: this.newVehicleForm.driverName.trim(),
+        assetCode,
+        name,
+        driverName,
+        routeIndex: this.newVehicleForm.routeIndex ?? 0,
       })
       .pipe(finalize(() => this.addingVehicle.set(false)))
       .subscribe({
         next: (created) => {
           this.upsertVehicle(created);
-          // Clear status filter if it would hide the newly added vehicle
           if (this.statusFilter() && this.statusFilter() !== created.status) {
             this.statusFilter.set('');
           }
@@ -938,4 +1125,44 @@ export class LiveOpsComponent implements OnInit, OnDestroy {
         },
       });
   }
+
+  openDecommissionModal(vehicle: VehicleDto): void {
+    this.decommissionTarget.set(vehicle);
+    this.decommissionError.set(null);
+  }
+
+  closeDecommissionModal(): void {
+    if (this.decommissioning()) return;
+    this.decommissionTarget.set(null);
+  }
+
+  confirmDecommission(): void {
+    const target = this.decommissionTarget();
+    if (!target) return;
+
+    this.decommissioning.set(true);
+    this.decommissionError.set(null);
+    this.setVehiclePending(target.id, true);
+
+    this.api
+      .deleteVehicle(target.id)
+      .pipe(
+        finalize(() => {
+          this.decommissioning.set(false);
+          this.setVehiclePending(target.id, false);
+        })
+      )
+      .subscribe({
+        next: () => {
+          this.removeVehicleFromState(target.id);
+          this.decommissionTarget.set(null);
+        },
+        error: (err) => {
+          this.decommissionError.set(
+            err?.error?.message ?? 'Failed to decommission vehicle.'
+          );
+        },
+      });
+  }
+
 }

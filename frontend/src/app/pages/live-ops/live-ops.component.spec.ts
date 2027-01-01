@@ -34,6 +34,7 @@ describe('LiveOpsComponent', () => {
   const alertsBatchUpdated$ = new Subject<AlertDto[]>();
   const vehicleCreated$ = new Subject<VehicleDto>();
   const vehicleUpdated$ = new Subject<VehicleDto>();
+  const vehicleDeleted$ = new Subject<number>();
   const reconnected$ = new Subject<void>();
 
   const sampleVehicles: VehicleDto[] = [
@@ -75,6 +76,7 @@ describe('LiveOpsComponent', () => {
 
   const apiSpy = jasmine.createSpyObj<FleetApiService>('FleetApiService', [
     'createVehicle',
+    'deleteVehicle',
     'getVehicles',
     'getAlerts',
     'getGeofences',
@@ -82,6 +84,7 @@ describe('LiveOpsComponent', () => {
     'getNearestDispatch',
     'updateAlertStatus',
     'resolveAllVehicleAlerts',
+    'updateVehicle',
     'updateVehicleStatus',
     'runAiTriage',
   ]);
@@ -93,6 +96,7 @@ describe('LiveOpsComponent', () => {
     alertUpdated$,
     alertsBatchUpdated$,
     vehicleCreated$,
+    vehicleDeleted$,
     vehicleUpdated$,
     reconnected$,
     start: jasmine.createSpy('start'),
@@ -216,5 +220,42 @@ describe('LiveOpsComponent', () => {
 
     const matches = component.vehicles().filter((v) => v.id === 4);
     expect(matches.length).toBe(1);
+  });
+
+  it('edits an existing vehicle and updates its driver and model', () => {
+    const updatedVehicle: VehicleDto = {
+      ...sampleVehicles[0],
+      name: 'Ford E-Transit Extended',
+      driverName: 'Jordan Park',
+    };
+    apiSpy.updateVehicle.and.returnValue(of(updatedVehicle));
+
+    component.openEditVehicleModal(sampleVehicles[0]);
+    component.newVehicleForm.name = 'Ford E-Transit Extended';
+    component.newVehicleForm.driverName = 'Jordan Park';
+    component.submitNewVehicle();
+
+    expect(apiSpy.updateVehicle).toHaveBeenCalledWith(
+      1,
+      jasmine.objectContaining({
+        name: 'Ford E-Transit Extended',
+        driverName: 'Jordan Park',
+      })
+    );
+    expect(component.showAddModal()).toBeFalse();
+    expect(component.vehicles().find((v) => v.id === 1)?.driverName).toBe('Jordan Park');
+  });
+
+  it('decommissions a vehicle, closes its drawer, and removes it from the list', () => {
+    apiSpy.deleteVehicle.and.returnValue(of(void 0));
+
+    component.selectVehicle(1);
+    component.openDecommissionModal(sampleVehicles[0]);
+    component.confirmDecommission();
+
+    expect(apiSpy.deleteVehicle).toHaveBeenCalledWith(1);
+    expect(component.decommissionTarget()).toBeNull();
+    expect(component.selectedVehicleId()).toBeNull();
+    expect(component.vehicles().some((v) => v.id === 1)).toBeFalse();
   });
 });
